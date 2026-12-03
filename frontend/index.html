@@ -10382,10 +10382,9 @@ function tarjetaFormularioHTML(nombre, campos, salidaTemplate, formId, iconPrefi
     : '';
   // El Asistente Clínico (IA) solo aplica a estos 3 formularios, como se
   // acordó — no a Fallecido, Remisión, Procedimientos, etc.
-  const tieneAsistenteIA = ['Historia Clínica', 'Evolución Médica', 'Análisis de Salida'].includes(nombre);
-  const btnIA = tieneAsistenteIA
-    ? `<button class="btn btn-outline" id="${formId}_ia_btn" onclick="analizarConIA('${formId}','${nombre}')" style="border-color:#7c3aed;color:#7c3aed">🤖 Analizar con IA</button>`
-    : '';
+  // (Botón "Analizar con IA" retirado de los formularios por decisión del administrador)
+  const tieneAsistenteIA = false;
+  const btnIA = '';
   return `
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px">
