@@ -722,8 +722,13 @@
     <h2>🩺 Exámenes Físicos</h2>
     <button id="ef-config-btn" onclick="abrirConfigEF()" style="display:none;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--text3);cursor:pointer">⚙️ Configurar</button>
   </div>
+  <div class="form-group" style="margin:0 0 10px"><label class="form-label" style="font-size:11px">Diagnóstico (al escribirlo se sugieren recomendaciones y códigos CIE-10)</label><input class="form-input" id="ex_dx" data-campo="dx" placeholder="Ej: gastritis aguda, lumbalgia..." oninput="detectarPlanesRecosEnDx('ex_dx')"></div>
   <div class="tabs" id="examen-tabs"></div>
   <div id="examen-content"></div>
+  <!-- Botones flotantes (mismos de los formularios): Antecedentes, Recomendaciones y Códigos CIE-10 -->
+  <button type="button" id="ex_antmodal_btn" onclick="abrirModalAntecedentes()" style="display:inline-flex;position:fixed;right:14px;bottom:114px;z-index:9990;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,.45);align-items:center;gap:6px"><span style="font-size:13px">📋</span><span>Antecedentes</span></button>
+  <button type="button" id="ex_dx_dxsug_btn" onclick="abrirModalPlanesRecosDx('ex_dx','ex')" style="display:inline-flex;position:fixed;right:14px;bottom:64px;z-index:9990;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(2,132,199,.45);align-items:center;gap:6px"><span style="font-size:13px">💡</span><span>Recomendaciones</span><span id="ex_dx_dxsug_badge" style="background:#fff;color:#0284c7;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
+  <button type="button" id="ex_codigos_btn" onclick="abrirModalCie10('ex','ex')" style="display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9990;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(234,88,12,.45);align-items:center;gap:6px"><span style="font-size:13px">📖</span><span>Códigos CIE-10</span><span id="ex_cie10_badge" style="background:#fff;color:#ea580c;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
 </div>
 
 <!-- TRIAGE -->
@@ -1612,6 +1617,7 @@ function resetSection(leaving) {
 }
 
 function showPage(id) {
+  try { cerrarModalPlanesRecosDx(); cerrarModalCie10(); cerrarModalAntecedentes(); } catch (e) {}
   resetSection(state.currentPage);
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -2419,6 +2425,59 @@ function agregarPlanAlCampoPlan(formId, texto) {
   planEl.value = planEl.value.trim() ? `${planEl.value.trim()}\n${texto}` : texto;
   detectarCodigosEnPlan(`${formId}_plan`);
   showToast('✅ Plan agregado');
+}
+
+
+// =================== MODAL DE ANTECEDENTES (botón verde) ===================
+// Panel completo de antecedentes (el mismo widget ampliado). Los datos viven
+// solo en pantalla mientras el panel exista; "Generar y copiar" arma el texto y
+// lo copia para pegarlo donde quieras. No se guarda nada del paciente.
+function abrirModalAntecedentes() {
+  let ov = document.getElementById('antmodal-overlay');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'antmodal-overlay';
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9997;display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto';
+    ov.onmousedown = e => { if (e.target === ov) cerrarModalAntecedentes(); };
+    ov.innerHTML = `
+      <div style="background:var(--surface);border-radius:16px;width:100%;max-width:760px;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden">
+        <div style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+          <div style="font-size:15px;font-weight:700">📋 Antecedentes</div>
+          <button type="button" onclick="cerrarModalAntecedentes()" style="background:rgba(255,255,255,.25);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px">✕</button>
+        </div>
+        <div style="padding:14px 16px">
+          <div id="antmodal-ant-widget"></div>
+          <div class="btn-group" style="margin-top:12px">
+            <button class="btn btn-primary" onclick="generarAntecedentesModal()">📋 Generar y copiar</button>
+            <button class="btn btn-outline" onclick="limpiarAntecedentesModal()">🗑️ Limpiar</button>
+            <button class="btn btn-outline" onclick="cerrarModalAntecedentes()">Cerrar</button>
+          </div>
+          <div id="antmodal-out" onclick="copyToClipboard(this.dataset.texto || '', '✅ Antecedentes copiados')" style="display:none;margin-top:12px;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;white-space:pre-wrap;font-size:12.5px;line-height:1.45;cursor:pointer"></div>
+        </div>
+      </div>`;
+    document.body.appendChild(ov);
+    montarAntecedentesWidget('antmodal');
+  }
+  ov.style.display = 'flex';
+}
+function cerrarModalAntecedentes() {
+  const ov = document.getElementById('antmodal-overlay');
+  if (ov) ov.style.display = 'none';   // se oculta (no se destruye) para no perder lo escrito
+}
+function generarAntecedentesModal() {
+  const texto = leerAntecedentesWidget('antmodal') || '';
+  const out = document.getElementById('antmodal-out');
+  if (!out) return;
+  if (!texto.trim()) { out.style.display = 'block'; out.dataset.texto = ''; out.textContent = 'No hay antecedentes escritos todavía.'; return; }
+  out.dataset.texto = texto;
+  out.textContent = texto;
+  out.style.display = 'block';
+  copyToClipboard(texto, '✅ Antecedentes copiados');
+}
+function limpiarAntecedentesModal() {
+  limpiarAntecedentesWidget('antmodal');
+  const out = document.getElementById('antmodal-out');
+  if (out) { out.style.display = 'none'; out.dataset.texto = ''; out.textContent = ''; }
 }
 
 // =================== CÓDIGOS CIE-10 (botón naranja) ===================
@@ -3507,6 +3566,31 @@ function restoreEvol(id) {
 // Genera el mismo bloque desplegable del módulo Antecedentes, pero minimalista,
 // para insertar dentro de Historia Clínica, Evolución Médica o formularios del constructor.
 // prefijo: ej 'hc' o 'ev' — genera ids como hc-ant-patologicos, hc-ant-gine-aplica, etc.
+// Campos ginecológicos ADICIONALES (solo se generan si tienen contenido)
+const GINE_EXTRA = [
+  { id: 'ciclos', label: 'Ciclos menstruales', opts: ['', 'REGULARES', 'IRREGULARES'] },
+  { id: 'dur-mens', label: 'Duración de la menstruación', ph: 'Ej: 5 días' },
+  { id: 'dismenorrea', label: 'Dismenorrea', opts: ['', 'SI', 'NO'] },
+  { id: 'sub', label: 'Sangrado uterino anormal', opts: ['', 'SI', 'NO'] },
+  { id: 'hijos-vivos', label: 'Hijos vivos', ph: 'Nº' },
+  { id: 'embarazo-actual', label: 'Embarazo actual', opts: ['', 'SI', 'NO'] },
+  { id: 'edad-gest', label: 'Edad gestacional / FPP', ph: 'Ej: 32 sem / FPP 10-02' },
+  { id: 'ctrl-prenatal', label: 'Controles prenatales', opts: ['', 'SI', 'NO'] },
+  { id: 'comp-obst', label: 'Complicaciones obstétricas', ph: 'Ej: preeclampsia, DMG...' },
+  { id: 'citologia', label: 'Última citología', ph: 'Fecha / resultado' },
+  { id: 'mamografia', label: 'Última mamografía', ph: 'Fecha / resultado' },
+  { id: 'menopausia', label: 'Menopausia (edad)', ph: 'Edad...' },
+  { id: 'terapia-horm', label: 'Terapia hormonal', ph: 'Cuál / desde cuándo' },
+  { id: 'its', label: 'ITS previas', ph: 'Ej: niega / VPH...' },
+  { id: 'cirugia-gine', label: 'Cirugías ginecológicas', ph: 'Ej: histerectomía, ooforectomía...' },
+  { id: 'otras-gine', label: 'Otras patologías gineco', ph: 'Ej: miomas, endometriosis, SOP...' },
+];
+function ginExtraHTML(prefijo) {
+  return GINE_EXTRA.map(f => `<div class="form-group" style="margin:0"><label class="form-label" style="font-size:10px">${f.label}</label>` +
+    (f.opts ? `<select class="form-input" id="${prefijo}-ant-gx-${f.id}">${f.opts.map(o => `<option>${o}</option>`).join('')}</select>`
+            : `<input class="form-input" id="${prefijo}-ant-gx-${f.id}" placeholder="${f.ph || ''}">`) + `</div>`).join('');
+}
+
 function renderAntecedentesWidget(prefijo) {
   return `
   <div class="form-group" style="margin-bottom:6px"><label class="form-label" style="font-size:11px">Antecedentes</label></div>
@@ -3515,6 +3599,14 @@ function renderAntecedentesWidget(prefijo) {
     <div class="form-group" style="margin:0"><label class="form-label" style="font-size:11px">Farmacológicos</label><input class="form-input" id="${prefijo}-ant-farmacologicos" placeholder="Ej: Enalapril..."></div>
     <div class="form-group" style="margin:0"><label class="form-label" style="font-size:11px">Alérgicos</label><input class="form-input" id="${prefijo}-ant-alergicos" placeholder="Ej: Penicilina..."></div>
     <div class="form-group" style="margin:0"><label class="form-label" style="font-size:11px">Quirúrgicos</label><input class="form-input" id="${prefijo}-ant-quirurgicos" placeholder="Ej: Apendicectomía..."></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+    <div class="form-group" style="margin:0"><label class="form-label" style="font-size:11px">Tóxicos / hábitos</label><input class="form-input" id="${prefijo}-ant-toxicos" placeholder="Ej: Tabaquismo, alcohol, SPA..."></div>
+    <div class="form-group" style="margin:0"><label class="form-label" style="font-size:11px">Hospitalarios</label><input class="form-input" id="${prefijo}-ant-hospitalarios" placeholder="Ej: Hospitalización por neumonía 2023..."></div>
+    <div class="form-group" style="margin:0"><label class="form-label" style="font-size:11px">Traumáticos</label><input class="form-input" id="${prefijo}-ant-traumaticos" placeholder="Ej: Fractura de radio..."></div>
+    <div class="form-group" style="margin:0"><label class="form-label" style="font-size:11px">Transfusionales</label><input class="form-input" id="${prefijo}-ant-transfusionales" placeholder="Ej: Niega / transfusión 2021..."></div>
+    <div class="form-group" style="margin:0"><label class="form-label" style="font-size:11px">Familiares</label><input class="form-input" id="${prefijo}-ant-familiares" placeholder="Ej: Madre HTA, padre DM..."></div>
+    <div class="form-group" style="margin:0"><label class="form-label" style="font-size:11px">Inmunológicos / vacunación</label><input class="form-input" id="${prefijo}-ant-inmunologicos" placeholder="Ej: Esquema completo, COVID 3 dosis..."></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">
     <div class="form-group" style="margin:0">
@@ -3545,6 +3637,8 @@ function renderAntecedentesWidget(prefijo) {
       <div class="form-group" style="margin:0"><label class="form-label" style="font-size:10px">Fecha Último Parto</label><input class="form-input" id="${prefijo}-ant-ultimo-parto" placeholder="Fecha..."></div>
       <div class="form-group" style="margin:0"><label class="form-label" style="font-size:10px">Inicio Vida Sexual</label><input class="form-input" id="${prefijo}-ant-ivsa" placeholder="Edad..."></div>
     </div>
+    <div style="font-size:10.5px;font-weight:800;color:var(--primary);text-transform:uppercase;margin:10px 0 4px">Más ginecológicos (opcional)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${ginExtraHTML(prefijo)}</div>
   </div>
   <div id="${prefijo}-ant-covid-campos" style="display:none;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:10px;margin-top:6px">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
@@ -3683,6 +3777,12 @@ function leerAntecedentesWidget(prefijo) {
     linea('FARMACOLÓGICOS', g(`${prefijo}-ant-farmacologicos`)),
     linea('ALÉRGICOS', g(`${prefijo}-ant-alergicos`)),
     linea('QUIRÚRGICOS', g(`${prefijo}-ant-quirurgicos`)),
+    linea('TÓXICOS/HÁBITOS', g(`${prefijo}-ant-toxicos`)),
+    linea('HOSPITALARIOS', g(`${prefijo}-ant-hospitalarios`)),
+    linea('TRAUMÁTICOS', g(`${prefijo}-ant-traumaticos`)),
+    linea('TRANSFUSIONALES', g(`${prefijo}-ant-transfusionales`)),
+    linea('FAMILIARES', g(`${prefijo}-ant-familiares`)),
+    linea('INMUNOLÓGICOS/VACUNACIÓN', g(`${prefijo}-ant-inmunologicos`)),
   ];
   if (sel(`${prefijo}-ant-gine-aplica`) === 'si') {
     const metodoPlan = g(prefijo+'-ant-metodo-planifica');
@@ -3692,6 +3792,7 @@ function leerAntecedentesWidget(prefijo) {
     gineTexto += ` - GESTACIONES: ${g(prefijo+'-ant-gestaciones')} - ABORTOS: ${g(prefijo+'-ant-abortos')} - PARTOS: ${g(prefijo+'-ant-partos')} - CESÁREA: ${g(prefijo+'-ant-cesarea')}`;
     if (otroGine) gineTexto += ` - OTRO: ${otroGine}`;
     gineTexto += ` - MENARQUÍA: ${g(prefijo+'-ant-menarquia')} - FECHA ÚLTIMO PARTO: ${g(prefijo+'-ant-ultimo-parto')} - INICIO VIDA SEXUAL: ${g(prefijo+'-ant-ivsa')}`;
+    GINE_EXTRA.forEach(f => { const v = g(`${prefijo}-ant-gx-${f.id}`); if (v) gineTexto += ` - ${f.label.toUpperCase()}: ${v}`; });
     partes.push(linea('GINECOLÓGICOS', gineTexto));
   }
   if (sel(`${prefijo}-ant-covid-aplica`) === 'si') {
@@ -3773,10 +3874,11 @@ function leerAntecedentesWidget(prefijo) {
 
 // Limpia todos los campos del widget de un prefijo
 function limpiarAntecedentesWidget(prefijo) {
-  ['ant-patologicos','ant-farmacologicos','ant-alergicos','ant-quirurgicos','ant-fum','ant-metodo-planifica','ant-gestaciones','ant-abortos','ant-partos','ant-cesarea','ant-gine-otro','ant-menarquia','ant-ultimo-parto','ant-ivsa','ant-covid-dx',
+  ['ant-patologicos','ant-farmacologicos','ant-alergicos','ant-quirurgicos','ant-toxicos','ant-hospitalarios','ant-traumaticos','ant-transfusionales','ant-familiares','ant-inmunologicos','ant-fum','ant-metodo-planifica','ant-gestaciones','ant-abortos','ant-partos','ant-cesarea','ant-gine-otro','ant-menarquia','ant-ultimo-parto','ant-ivsa','ant-covid-dx',
    'ant-aiepi-embarazo','ant-aiepi-edad-madre','ant-aiepi-controles','ant-aiepi-motivo-cesarea','ant-aiepi-semanas','ant-aiepi-peso','ant-aiepi-talla','ant-aiepi-neurodesarrollo','ant-aiepi-barrio','ant-aiepi-casa','ant-aiepi-techo','ant-aiepi-piso','ant-aiepi-habitaciones','ant-aiepi-banos','ant-aiepi-adultos','ant-aiepi-ninos','ant-aiepi-zoo-cuales','ant-aiepi-grupo-materno','ant-aiepi-grupo-paterno'].forEach(suf => {
     const el = document.getElementById(`${prefijo}-${suf}`); if (el) el.value = '';
   });
+  GINE_EXTRA.forEach(f => { const el = document.getElementById(`${prefijo}-ant-gx-${f.id}`); if (el) { if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = ''; } });
   ['ant-gine-aplica','ant-covid-aplica','ant-vsa','ant-planifica','ant-covid-nexos',
    'ant-aiepi-aplica','ant-aiepi-via-parto','ant-aiepi-hosp-nacer','ant-aiepi-vacunas','ant-aiepi-carnet','ant-aiepi-alimentacion','ant-aiepi-servicios','ant-aiepi-zoo','ant-aiepi-fumadores','ant-aiepi-sustancias','ant-aiepi-fabricas','ant-aiepi-basuras','ant-aiepi-arroyos-noxa','ant-aiepi-fam-materna','ant-aiepi-fam-paterna','ant-aiepi-fam-hermanos'].forEach(suf => {
     const el = document.getElementById(`${prefijo}-${suf}`); if (el) el.selectedIndex = 0;
@@ -9906,6 +10008,7 @@ function construirCamposHTML(campos, formId) {
       return `
       <div class="form-group"><label class="form-label">${c.icon||''} ${label}${req}</label>
         <textarea id="${fid}" data-campo="${c.id}" rows="3" placeholder="${CAMPO_DEFS[c.id]?.placeholder||''}"${esPlan?` oninput="detectarCodigosEnPlan('${fid}')"`:''}${esDx?` oninput="detectarPlanesRecosEnDx('${fid}')"`:''}>${c.valorFijo||''}</textarea>
+        ${esPlan ? `<button type="button" id="${fid}_antmodal_btn" onclick="abrirModalAntecedentes()" style="display:inline-flex;position:fixed;right:14px;bottom:114px;z-index:9990;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,.45);align-items:center;gap:6px"><span style="font-size:13px">📋</span><span>Antecedentes</span></button>` : ''}
         ${esPlan ? `<button type="button" id="${fid}_codigos_btn" onclick="abrirModalCie10('${fid}','${formId}')" style="display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9990;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;border-radius:20px;padding:7px 12px;cursor:pointer;font-size:11.5px;font-weight:600;box-shadow:0 3px 10px rgba(249,115,22,0.35);align-items:center;gap:6px;user-select:none">
           <span style="font-size:13px">📖</span>
           <span>Códigos CIE-10</span>
