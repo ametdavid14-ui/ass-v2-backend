@@ -5470,6 +5470,8 @@ function clasificarDengue() {
     if (h0 > 0 && h1 >= h0 * 1.2 && !alarmas.some(a => a.startsWith('AUMENTO DEL HEMATOCRITO'))) { const t = 'AUMENTO DEL HEMATOCRITO ≥ 20 % (POR LABORATORIO)'; alarmas.push(t); porLab.push(t); }
   }
   if (conPlaq.some(r => r.plaq < 100000) && !alarmas.some(a => a.startsWith('CAÍDA DE PLAQUETAS'))) { const t = 'CAÍDA DE PLAQUETAS (<100.000) (POR LABORATORIO)'; alarmas.push(t); porLab.push(t); }
+  // PAM baja (< 65 mmHg) = hipotensión = signo de alarma
+  if (typeof hipotensionDengue === 'function' && hipotensionDengue() && !alarmas.some(a => a.startsWith('HIPOTENSIÓN'))) { const t = `HIPOTENSIÓN: PAM BAJA ${pamDengue().pam} MMHG (POR PRESIÓN ARTERIAL)`; alarmas.push(t); porLab.push(t); }
   const hepatico = res.find(r => (r.ast !== null && r.ast >= 1000) || (r.alt !== null && r.alt >= 1000));
   if (hepatico && !graves.some(g => g.startsWith('COMPROMISO DE ÓRGANOS'))) { const t = 'COMPROMISO DE ÓRGANOS: AST/ALT ≥ 1000 (POR LABORATORIO)'; graves.push(t); porLab.push(t); }
   // La parte epidemiológica (incluido vivir lejos de un centro médico) NO interviene en la clasificación ni en el diagnóstico.
@@ -5518,6 +5520,7 @@ function calcularPamDengue() {
     el.style.color = r.pam && r.pam < 65 ? '#dc2626' : 'var(--primary)';
     el.style.borderColor = r.pam && r.pam < 65 ? '#dc2626' : '';
   }
+  actualizarClasificacionDengue();
   actualizarEncabezadoDengue();
 }
 function construirEncabezadoAnalisisDengue() {
