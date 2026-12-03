@@ -5128,7 +5128,8 @@ function renderDengueForm() {
       + `<div class="form-group" style="margin-top:8px">${lbl('Antecedentes relevantes (opcional)')}<textarea class="form-input" id="den-ant" rows="2"></textarea></div>`)
   + seccion('6. PARACLÍNICOS (hemograma y otros — hasta 5 resultados, cada uno con su fecha)',
       `<div id="den-resultados">${dengueBloqueResultado(DENGUE_N_RESULTADOS++)}</div>
-       <button class="btn btn-outline btn-sm" id="den-btn-add-res" onclick="agregarResultadoDengue()">+ Agregar otro hemograma / resultado (máx. 5)</button>`)
+       <button class="btn btn-outline btn-sm" id="den-btn-add-res" onclick="agregarResultadoDengue()">+ Agregar otro hemograma / resultado (máx. 5)</button>
+       <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;margin-top:10px"><input type="checkbox" id="den-lab-analisis" checked> Incluir análisis de paraclínicos (descenso / aumento / límites normales respecto a los anteriores)</label>`)
   + `<div class="card" id="den-clasificacion" style="margin-bottom:12px;border:2px solid var(--primary)"></div>`
   + seccion('7. ANÁLISIS Y PLAN',
       `<div class="form-group" style="margin:0 0 10px">${lbl('Diagnóstico (se llena solo con la clasificación; al editarlo se sugieren recomendaciones y CIE-10)')}<input class="form-input" id="den_dx" data-campo="dx" placeholder="Ej: dengue sin signos de alarma" oninput="this.dataset.editado='1';detectarPlanesRecosEnDx('den_dx')"></div>
@@ -5553,6 +5554,50 @@ function actualizarEncabezadoDengue() {
   if (el) el.textContent = construirEncabezadoAnalisisDengue();
 }
 
+// ---------- Análisis comparativo de paraclínicos (opcional) ----------
+// Rangos de referencia de ADULTO (se anotan en el texto). Con 2 o más resultados de un mismo
+// parámetro compara contra el anterior: descenso / aumento / sin cambios, y si están en límites normales.
+const DENGUE_LAB_REF = [
+  { id: 'hto', n: 'HEMATOCRITO', u: ' %', min: 36, max: 52, dec: true },
+  { id: 'hb', n: 'HEMOGLOBINA', u: ' G/DL', min: 12, max: 17.5, dec: true },
+  { id: 'leu', n: 'LEUCOCITOS', u: '/MM3', min: 4500, max: 11000 },
+  { id: 'plaq', n: 'PLAQUETAS', u: '/MM3', min: 150000, max: 450000 },
+  { id: 'ast', n: 'AST', u: ' U/L', min: 0, max: 40 },
+  { id: 'alt', n: 'ALT', u: ' U/L', min: 0, max: 41 }
+];
+function _numLab(raw, dec) {
+  let t = String(raw || '').trim();
+  if (!t) return null;
+  t = dec ? t.replace(',', '.') : t.replace(/\./g, '').replace(',', '.');
+  const n = parseFloat(t);
+  return isNaN(n) ? null : n;
+}
+function analisisParaclinicosDengue() {
+  const bl = dengueBloques().map((b, i) => {
+    const n = b.dataset.n;
+    return { i, n, fecha: parseFechaDengue(`den-r${n}-fecha`) };
+  }).sort((a, b) => (a.fecha && b.fecha) ? (a.fecha - b.fecha) : (a.i - b.i));
+  const fmt = (v, d) => (d ? String(v).replace('.', ',') : Math.round(v).toLocaleString('es-CO'));
+  const lineas = [];
+  DENGUE_LAB_REF.forEach(p => {
+    const vals = bl.map(b => _numLab(document.getElementById(`den-r${b.n}-${p.id}`)?.value, p.dec)).filter(v => v !== null);
+    if (vals.length < 2) return;
+    const ult = vals[vals.length - 1], ant = vals[vals.length - 2];
+    const normal = v => v >= p.min && v <= p.max;
+    const todosNormales = vals.every(normal);
+    const serie = vals.map(v => fmt(v, p.dec)).join(' → ') + p.u;
+    const tol = Math.abs(ant) * 0.05;               // cambios < 5 % se consideran sin variación significativa
+    const dir = Math.abs(ult - ant) <= tol ? 0 : (ult > ant ? 1 : -1);
+    const progresivo = vals.length > 2 && vals.every((v, k) => k === 0 || (dir > 0 ? v > vals[k - 1] : dir < 0 ? v < vals[k - 1] : false));
+    let t = `${p.n}: ${serie} — `;
+    t += dir === 0 ? 'SIN CAMBIOS SIGNIFICATIVOS' : dir > 0 ? (progresivo ? 'EN AUMENTO PROGRESIVO' : 'EN AUMENTO RESPECTO AL ANTERIOR') : (progresivo ? 'EN DESCENSO PROGRESIVO' : 'EN DESCENSO RESPECTO AL ANTERIOR');
+    if (todosNormales) t += `, ${vals.length === 2 ? 'AMBOS' : 'TODOS'} EN LÍMITES NORMALES`;
+    else if (normal(ult)) t += ', ÚLTIMO VALOR EN LÍMITES NORMALES';
+    else t += ult < p.min ? ', ÚLTIMO VALOR POR DEBAJO DEL LÍMITE NORMAL' : ', ÚLTIMO VALOR POR ENCIMA DEL LÍMITE NORMAL';
+    lineas.push(t + '.');
+  });
+  return lineas;
+}
 function generarNotaDengue() {
   const v = id => (document.getElementById(id)?.value || '').trim().toUpperCase();
   const c = clasificarDengue();
@@ -5588,6 +5633,10 @@ function generarNotaDengue() {
     return `${r.fecha ? fmtFechaDengue(r.fecha) : 'SIN FECHA'}: ${partes.join(' - ')}`;
   });
   add('PARACLÍNICOS', lab.join('\n'));
+  if (document.getElementById('den-lab-analisis')?.checked) {
+    const an = analisisParaclinicosDengue();
+    if (an.length) add('ANÁLISIS DE PARACLÍNICOS (REFERENCIA ADULTO)', an.join('\n'));
+  }
 
   // 3. SIGNOS DE ALARMA Y GRAVEDAD (HALLAZGOS)
   const hall = [];
