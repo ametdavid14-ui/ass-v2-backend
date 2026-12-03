@@ -5498,10 +5498,16 @@ function pamDengue() {
   if (!(pas > 0) || !(pad > 0)) return { pas: pas > 0 ? pas : null, pad: pad > 0 ? pad : null, pam: null };
   return { pas, pad, pam: Math.round((pas + 2 * pad) / 3) };
 }
+// PAM baja (< 65 mmHg) = rango de hipotensión
+function hipotensionDengue() { const r = pamDengue(); return !!(r.pam && r.pam < 65); }
 function calcularPamDengue() {
   const r = pamDengue();
   const el = document.getElementById('den-pam');
-  if (el) el.value = r.pam ? `${r.pam} mmHg` : '';
+  if (el) {
+    el.value = r.pam ? `${r.pam} mmHg${r.pam < 65 ? ' ⚠️ BAJA' : ''}` : '';
+    el.style.color = r.pam && r.pam < 65 ? '#dc2626' : 'var(--primary)';
+    el.style.borderColor = r.pam && r.pam < 65 ? '#dc2626' : '';
+  }
   actualizarEncabezadoDengue();
 }
 function construirEncabezadoAnalisisDengue() {
@@ -5517,6 +5523,7 @@ function construirEncabezadoAnalisisDengue() {
   const pa = pamDengue();
   if (pa.pas && pa.pad) a += ` TENSIÓN ARTERIAL ${pa.pas}/${pa.pad} MMHG, PRESIÓN ARTERIAL MEDIA (PAM) ${pa.pam} MMHG.`;
   else if (pa.pas || pa.pad) a += ` TENSIÓN ARTERIAL ${pa.pas || '?'}/${pa.pad || '?'} MMHG.`;
+  if (hipotensionDengue()) a += ' CIFRAS TENSIONALES CON TENSIÓN ARTERIAL MEDIA BAJA, EN RANGO DE HIPOTENSIÓN.';
   const epiPos = [];
   if (v('den-nexo') === 'SI') epiPos.push('NEXO EPIDEMIOLÓGICO POSITIVO');
   if (v('den-viajes') === 'SI') epiPos.push(`VIAJE RECIENTE A ZONA ENDÉMICA${v('den-destino') ? ' (' + v('den-destino') + ')' : ''}`);
@@ -5610,6 +5617,7 @@ function generarNotaDengue() {
     const esq = esquemaLiquidosDengue(c, 'plan');
     if (esq) partes.push(esq);
   }
+  if (hipotensionDengue()) partes.push('SE INDICA MANEJO HÍDRICO POR HIPOTENSIÓN Y, SEGÚN EVOLUCIÓN, REVALORAR.');
   const ace = lineaAcetaminofenDengue();
   if (ace && ace.texto) partes.push(ace.texto);
   const txtPlan = v('den-plan');
