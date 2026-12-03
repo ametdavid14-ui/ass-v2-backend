@@ -867,7 +867,6 @@ body{background:var(--bg);background-image:radial-gradient(900px 500px at 85% -1
     <h2>🩺 Exámenes Físicos</h2>
     <button id="ef-config-btn" onclick="abrirConfigEF()" style="display:none;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--text3);cursor:pointer">⚙️ Configurar</button>
   </div>
-  <div class="form-group" style="margin:0 0 10px"><label class="form-label" style="font-size:11px">Diagnóstico (al escribirlo se sugieren recomendaciones y códigos CIE-10)</label><input class="form-input" id="ex_dx" data-campo="dx" placeholder="Ej: gastritis aguda, lumbalgia..." oninput="detectarPlanesRecosEnDx('ex_dx')"></div>
   <div class="tabs" id="examen-tabs"></div>
   <div id="examen-content"></div>
   <!-- Botones flotantes (mismos de los formularios): Antecedentes, Recomendaciones y Códigos CIE-10 -->
