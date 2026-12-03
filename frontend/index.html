@@ -5134,7 +5134,8 @@ function renderDengueForm() {
       `<div class="form-group" style="margin:0 0 10px">${lbl('Diagnóstico (se llena solo con la clasificación; al editarlo se sugieren recomendaciones y CIE-10)')}<input class="form-input" id="den_dx" data-campo="dx" placeholder="Ej: dengue sin signos de alarma" oninput="this.dataset.editado='1';detectarPlanesRecosEnDx('den_dx')"></div>
        <div style="background:var(--surface2);border:1.5px solid var(--primary);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="font-size:10px;font-weight:800;color:var(--primary);text-transform:uppercase;margin-bottom:4px">Encabezado del análisis (automático — así va quedando)</div><div id="den-encabezado" style="font-size:12.5px;line-height:1.4"></div></div>
        <div class="form-group">${lbl('Análisis (continúa aquí lo que quieras agregar)')}<textarea class="form-input" id="den-analisis" rows="3"></textarea></div>
-       <div style="border:1.5px solid var(--primary);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="font-size:10px;font-weight:800;color:var(--primary);text-transform:uppercase;margin-bottom:6px">💧 Esquema de líquidos (se calcula con el peso)</div><div id="den-deshid-wrap" style="display:none;margin-bottom:8px"><label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;font-weight:700;cursor:pointer;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:6px 8px"><input type="checkbox" id="den-deshid" onchange="actualizarClasificacionDengue()" style="margin-top:2px"><span>PACIENTE DESHIDRATADO / NO TOLERA VÍA ORAL (requiere líquidos IV, sin signos de alarma)</span></label><div id="den-deshid-grado-wrap" style="display:none;margin-top:6px;align-items:center;gap:8px;font-size:12px"><span style="font-weight:700">Grado de deshidratación:</span><select class="form-input" id="den-deshid-grado" style="width:auto;padding:5px 8px;font-size:12px" onchange="actualizarClasificacionDengue()"><option>LEVE</option><option>MODERADA</option><option>GRAVE</option></select></div></div><div id="den-liq-panel"></div></div>
+       <div style="border:1.5px solid var(--primary);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="font-size:10px;font-weight:800;color:var(--primary);text-transform:uppercase;margin-bottom:6px">💧 Esquema de líquidos (se calcula con el peso)</div><div id="den-bolo-wrap" style="display:none;margin-bottom:8px"><label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;font-weight:700;cursor:pointer;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:6px 8px"><input type="checkbox" id="den-bolo10" onchange="actualizarClasificacionDengue()" style="margin-top:2px"><span>PASAR BOLO DE LÍQUIDOS 10 CC/KG EN 1 HORA <span style="font-weight:500;color:var(--text2)">(sin signos de alarma que requieren hidratación)</span></span></label></div>
+       <div id="den-deshid-wrap" style="display:none;margin-bottom:8px"><label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;font-weight:700;cursor:pointer;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:6px 8px"><input type="checkbox" id="den-deshid" onchange="actualizarClasificacionDengue()" style="margin-top:2px"><span>PACIENTE DESHIDRATADO / NO TOLERA VÍA ORAL (requiere líquidos IV, sin signos de alarma)</span></label><div id="den-deshid-grado-wrap" style="display:none;margin-top:6px;align-items:center;gap:8px;font-size:12px"><span style="font-weight:700">Grado de deshidratación:</span><select class="form-input" id="den-deshid-grado" style="width:auto;padding:5px 8px;font-size:12px" onchange="actualizarClasificacionDengue()"><option>LEVE</option><option>MODERADA</option><option>GRAVE</option></select></div></div><div id="den-liq-panel"></div></div>
        <div style="border:1.5px solid var(--primary);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="font-size:10px;font-weight:800;color:var(--primary);text-transform:uppercase;margin-bottom:6px">💊 Acetaminofén</div>
          <select class="form-input" id="den-ace-via" style="width:auto;padding:5px 8px;font-size:12px" onchange="toggleAcetaminofenDengue()"><option value="NO">NO INCLUIR</option><option value="PASTILLAS">PASTILLAS</option><option value="JARABE">JARABE (solo hasta 30 KG)</option><option value="INYECTADO">INYECTADO (IV)</option></select>
          <div id="den-ace-campos" style="display:none;margin-top:8px">
@@ -5182,7 +5183,7 @@ function calcularDiasFiebreDengue() {
   const el = document.getElementById('den-dias-info'); if (!el) return;
   const t = [];
   if (f.diasEvol !== null) t.push(`${f.diasEvol} DÍAS DESDE EL INICIO DE LA FIEBRE`);
-  if (f.diasSinFiebre !== null) t.push(f.diasSinFiebre === 0 ? 'FIEBRE HOY' : `SIN FIEBRE HACE ${f.diasSinFiebre} DÍA(S)`);
+  if (f.diasSinFiebre !== null) t.push(f.diasSinFiebre === 0 ? 'FIEBRE HOY' : `SIN FIEBRE HACE ${f.diasSinFiebre === 1 ? '1 DÍA' : f.diasSinFiebre + ' DÍAS'}`);
   el.textContent = t.join(' · ');
 }
 
@@ -5253,7 +5254,7 @@ function pasosLiquidosDengue(c) {
 }
 
 // Lee un paso desde el panel y calcula; devuelve { linea, dose, total, rate }
-function calcularPasoLiquidoDengue(st, kg, n) {
+function calcularPasoLiquidoDengue(st, kg, n, plan) {
   const sel = document.getElementById(`den-liq-${st.k}`);
   const val = sel ? sel.value : String(st.def);
   const otro = val === 'OTRO';
@@ -5266,6 +5267,7 @@ function calcularPasoLiquidoDengue(st, kg, n) {
     const total = otro ? (isNaN(mlEsc) ? 0 : mlEsc) : parseFloat(val) * kg;
     const dose = otro ? total / kg : parseFloat(val);
     const dur = min === 60 ? 'EN LA PRIMERA HORA' : `EN ${min} MINUTOS`;
+    if (plan) return { linea: `${n}. SE INDICA BOLO DE HARTMANN ${_fmtN(dose)} CC/KG = ${_r5(total)} CC ${dur}. REEVALUAR.` };
     return { linea: `${n}. ${st.ini === 'BOLO INICIAL' ? 'BOLO DE ' : ''}${LR} ${_fmtN(dose)} ML/KG = ${_r5(total)} ML ${dur}. REEVALUAR.` };
   }
   if (st.tipo === 'tasa') {
@@ -5273,10 +5275,12 @@ function calcularPasoLiquidoDengue(st, kg, n) {
     let total, rate, dose;
     if (otro) { total = isNaN(mlEsc) ? 0 : mlEsc; rate = total / h; dose = rate / kg; }
     else { dose = parseFloat(val); rate = dose * kg; total = rate * h; }
+    if (plan) return { linea: `${n}. ${/^LÍQUIDOS IV/.test(st.ini) ? '' : st.ini + ': '}SE INDICA HARTMANN A ${_r5(rate)} CC/H.` };
     return { linea: `${n}. ${st.ini}: ${LR} ${_fmtN(dose)} ML/KG/H = ${_r5(rate)} ML/H POR ${h} HORA(S) (TOTAL ${_r5(total)} ML).` };
   }
   if (st.tipo === 'ivdia') {
     const tot = otro ? (isNaN(mlEsc) ? 0 : mlEsc) : parseFloat(val);
+    if (plan) return { linea: `${n}. SE INDICA HARTMANN A ${_r5(tot)} CC.` };
     return { linea: `${n}. ${LR} ${_r5(tot)} ML/DÍA (HOLLIDAY-SEGAR${otro ? ' / OTRO' : ''}) = ${_r5(tot / 24)} ML/H IV (${_fmtN(tot / kg)} ML/KG/DÍA).` };
   }
   // oral: mL/día
@@ -5292,6 +5296,7 @@ function asegurarPanelLiquidosDengue(c) {
   const wrap = document.getElementById('den-deshid-wrap');
   const esA = c.cie10 === 'A970';
   if (wrap) wrap.style.display = esA ? '' : 'none';
+  const bw = document.getElementById('den-bolo-wrap'); if (bw) bw.style.display = esA ? '' : 'none';
   const gw = document.getElementById('den-deshid-grado-wrap');
   if (gw) gw.style.display = (esA && document.getElementById('den-deshid')?.checked) ? 'flex' : 'none';
   const { key, pasos } = pasosLiquidosDengue(c);
@@ -5390,8 +5395,12 @@ function esquemaLiquidosDengue(c, modo) {
   const kg = numDengue('den-peso');
   if (!kg || kg <= 0) return null;
   const { key, pasos } = pasosLiquidosDengue(c);
-  const lineas = pasos.map((st, i) => calcularPasoLiquidoDengue(st, kg, i + 1).linea);
-  const LR = 'LACTATO DE RINGER';
+  const esPlan = modo === 'plan';
+  const boloA = (key === 'A' || key === 'AIV') && document.getElementById('den-bolo10')?.checked;
+  const off = key === 'AIV' && boloA ? 1 : 0;
+  const lineas = pasos.map((st, i) => calcularPasoLiquidoDengue(st, kg, i + 1 + off, esPlan).linea);
+  if (key === 'AIV' && boloA) lineas.unshift(`1. SE INDICA BOLO DE HARTMANN 10 CC/KG = ${_r5(10 * kg)} CC EN 1 HORA.`);
+  const LR = esPlan ? 'HARTMANN' : 'LACTATO DE RINGER';
   const L = [];
   const obes = 'EN OBESIDAD CALCULAR CON PESO IDEAL/AJUSTADO.';
   if (key === 'C') {
@@ -5417,6 +5426,7 @@ function esquemaLiquidosDengue(c, modo) {
     L.push('BALANCE DE LÍQUIDOS. REINICIAR VÍA ORAL TAN PRONTO SEA POSIBLE.');
   } else {
     L.push(`ESQUEMA DE LÍQUIDOS (PESO ${_fmtN(kg)} KG) — ${c.grupo}:`);
+    if (boloA) L.push(`SE INDICA BOLO DE HARTMANN 10 CC/KG = ${_r5(10 * kg)} CC EN 1 HORA.`);
     lineas.forEach(x => L.push(x));
   }
   if (vista) L.push('ESQUEMA SEGÚN ALGORITMOS OPS (CLÍNICA GENERAL DEL NORTE) — AJUSTAR A LA RESPUESTA CLÍNICA.');
@@ -5516,7 +5526,7 @@ function construirEncabezadoAnalisisDengue() {
   const fi = infoFiebreDengue();
   let a = 'PACIENTE CON CUADRO CLÍNICO';
   if (fi.ini) a += ` DE ${fi.diasEvol} DÍAS DE EVOLUCIÓN, CON FIEBRE DESDE EL ${fmtFechaDengue(fi.ini)}`;
-  if (fi.ult) a += `${fi.ini ? ',' : ' CON'} ÚLTIMA FIEBRE EL ${fmtFechaDengue(fi.ult)}${fi.diasSinFiebre ? ` (SIN FIEBRE HACE ${fi.diasSinFiebre} DÍA(S), POSIBLE FASE CRÍTICA)` : ''}`;
+  if (fi.ult) a += `${fi.ini ? ',' : ' CON'} ÚLTIMA FIEBRE EL ${fmtFechaDengue(fi.ult)}${fi.diasSinFiebre ? ` (SIN FIEBRE HACE ${fi.diasSinFiebre === 1 ? '1 DÍA' : fi.diasSinFiebre + ' DÍAS'})` : ''}`;
   const otros = sint.filter(x => x !== 'FIEBRE');
   if (otros.length) a += `, ACOMPAÑADO DE ${otros.join(', ')}`;
   a += '.';
