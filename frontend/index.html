@@ -11179,19 +11179,19 @@ document.addEventListener('DOMContentLoaded', init);
     var p=document.getElementById('split-picker');
     if(!p){p=document.createElement('div');p.id='split-picker';document.body.appendChild(p);}
     if(p.classList.contains('open')){cerrarPicker();return;}
-    var cur=(window.state&&state.currentPage)||'home';
+    var cur=(typeof state!=='undefined'&&state.currentPage)||'home';
     p.innerHTML='<div class="sp-h">Abrir al lado</div>'+paginasDisponibles().filter(function(x){return x.id!==cur;}).map(function(x){
       return '<button onclick="abrirSplit(\''+x.id+'\')">'+x.label+'</button>';}).join('');
     p.classList.add('open');
   };
   window.abrirSplit=function(id){
     cerrarPicker();
-    var prev=(window.state&&state.currentPage)||'home';
+    var prev=(typeof state!=='undefined'&&state.currentPage)||'home';
     var pp=document.getElementById('page-'+prev), np=document.getElementById('page-'+id);
     if(!np||!pp) return;
     _show(id);                       // inicializa el módulo nuevo
     pp.classList.add('active');      // vuelve a mostrar el módulo anterior
-    if(window.state) state.currentPage=prev;
+    if(typeof state!=='undefined') state.currentPage=prev;
     np.classList.add('active','split-2');
     var bar=document.createElement('div'); bar.className='split-bar';
     var nm=(paginasDisponibles().filter(function(x){return x.id===id;})[0]||{label:id}).label;
@@ -11213,11 +11213,12 @@ document.addEventListener('DOMContentLoaded', init);
   // barra inferior móvil
   var dock=document.createElement('nav'); dock.id='bottom-dock';
   dock.innerHTML='<button data-p="home" onclick="showPage(\'home\')"><span>🏠</span>Inicio</button>'+
-    '<button data-p="buscador" onclick="showPage(\'buscador\')"><span>🔍</span>Buscar</button>'+
-    '<button data-p="favoritos" onclick="showPage(\'favoritos\')"><span>⭐</span>Favoritos</button>'+
+    '<button data-p="examen" onclick="showPage(\'examen\')"><span>👁️</span>Examen</button>'+
+    '<button data-p="salida" onclick="showPage(\'salida\')"><span>🚪</span>Salida</button>'+
+    '<button data-p="dengue" onclick="showPage(\'dengue\')"><span>🦟</span>Dengue</button>'+
     '<button data-p="menu" onclick="toggleSidebar()"><span>☰</span>Menú</button>';
   document.body.appendChild(dock);
-  function marcarDock(){var c=(window.state&&state.currentPage)||'home';dock.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.p===c);});}
+  function marcarDock(){var c=(typeof state!=='undefined'&&state.currentPage)||'home';dock.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.p===c);});}
   window.addEventListener('resize',function(){if(window.innerWidth<1100&&window.__splitId)cerrarSplit();});
   marcarDock();
 })();
