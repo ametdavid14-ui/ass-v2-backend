@@ -5102,7 +5102,10 @@ function renderDengueForm() {
     seccion('1. FIEBRE Y SÍNTOMAS',
       grid(`<div class="form-group" style="margin:0">${lbl('Fecha de inicio de la fiebre')}<input class="form-input" type="date" max="${hoy}" id="den-f-inicio" onchange="calcularDiasFiebreDengue()"></div>
             <div class="form-group" style="margin:0">${lbl('Fecha de la última fiebre')}<input class="form-input" type="date" max="${hoy}" id="den-f-ultima" onchange="calcularDiasFiebreDengue()"></div>
-            <div class="form-group" style="margin:0">${lbl('Peso del paciente (kg) *')}<input class="form-input" id="den-peso" inputmode="decimal" placeholder="Ej: 70" oninput="actualizarClasificacionDengue();actualizarAcetaminofenDengue()"></div>`)
+            <div class="form-group" style="margin:0">${lbl('Peso del paciente (kg) *')}<input class="form-input" id="den-peso" inputmode="decimal" placeholder="Ej: 70" oninput="actualizarClasificacionDengue();actualizarAcetaminofenDengue()"></div>
+            <div class="form-group" style="margin:0">${lbl('Presión arterial sistólica (PAS, mmHg)')}<input class="form-input" id="den-pas" inputmode="numeric" placeholder="Ej: 120" oninput="calcularPamDengue()"></div>
+            <div class="form-group" style="margin:0">${lbl('Presión arterial diastólica (PAD, mmHg)')}<input class="form-input" id="den-pad" inputmode="numeric" placeholder="Ej: 80" oninput="calcularPamDengue()"></div>
+            <div class="form-group" style="margin:0">${lbl('Presión arterial media (PAM) — automática')}<input class="form-input" id="den-pam" readonly placeholder="Se calcula sola" style="font-weight:800;color:var(--primary)"></div>`)
       + `<div id="den-dias-info" style="font-size:12px;font-weight:700;color:var(--primary);margin:6px 0"></div>
          <div style="font-size:11px;font-weight:700;color:var(--text2);margin:8px 0 6px">SÍNTOMAS PRESENTES</div>${checksGrid(dengueChecks('den-sint', DENGUE_SINTOMAS))}`)
   + seccion('2. PREGUNTAS EPIDEMIOLÓGICAS',
@@ -5115,6 +5118,7 @@ function renderDengueForm() {
         <div class="form-group" style="margin:0">${lbl('¿Tiene alberca o llantas destapadas en su casa?')}${sel('den-albercas', ['NO','SI'])}</div>
         <div class="form-group" style="margin:0">${lbl('¿Contacto con roedores cerca de la casa?')}${sel('den-roedores', ['NO','SI'])}</div>
         <div class="form-group" style="margin:0">${lbl('Dengue previo confirmado')}${sel('den-previo', ['NO','SI'])}</div>
+        <div class="form-group" style="margin:0">${lbl('Dirección de residencia')}<input class="form-input" id="den-direccion" placeholder="Calle / carrera / barrio"></div>
         <div class="form-group" style="margin:0">${lbl('Procedencia / residencia')}<input class="form-input" id="den-proc" placeholder="Barrio / municipio"></div>
         <div class="form-group" style="margin:0">${lbl('¿Dónde estudia o trabaja?')}<input class="form-input" id="den-lugar" placeholder="Colegio / empresa / ocupación y lugar"></div>`))
   + seccion('3. SIGNOS DE ALARMA', checksGrid(dengueChecks('den-alarma', DENGUE_ALARMA, 'actualizarClasificacionDengue()')))
@@ -5487,6 +5491,19 @@ function actualizarClasificacionDengue() {
 
 // Encabezado del análisis: SOLO evolución + síntomas + epidemiología.
 // El resto del análisis lo escribe el médico en "Análisis adicional".
+// Presión arterial media = (PAS + 2 x PAD) / 3
+function pamDengue() {
+  const pas = parseFloat((document.getElementById('den-pas')?.value || '').replace(',', '.'));
+  const pad = parseFloat((document.getElementById('den-pad')?.value || '').replace(',', '.'));
+  if (!(pas > 0) || !(pad > 0)) return { pas: pas > 0 ? pas : null, pad: pad > 0 ? pad : null, pam: null };
+  return { pas, pad, pam: Math.round((pas + 2 * pad) / 3) };
+}
+function calcularPamDengue() {
+  const r = pamDengue();
+  const el = document.getElementById('den-pam');
+  if (el) el.value = r.pam ? `${r.pam} mmHg` : '';
+  actualizarEncabezadoDengue();
+}
 function construirEncabezadoAnalisisDengue() {
   const v = id => (document.getElementById(id)?.value || '').trim().toUpperCase();
   const sint = dengueMarcados('den-sint', DENGUE_SINTOMAS);
@@ -5497,6 +5514,9 @@ function construirEncabezadoAnalisisDengue() {
   const otros = sint.filter(x => x !== 'FIEBRE');
   if (otros.length) a += `, ACOMPAÑADO DE ${otros.join(', ')}`;
   a += '.';
+  const pa = pamDengue();
+  if (pa.pas && pa.pad) a += ` TENSIÓN ARTERIAL ${pa.pas}/${pa.pad} MMHG, PRESIÓN ARTERIAL MEDIA (PAM) ${pa.pam} MMHG.`;
+  else if (pa.pas || pa.pad) a += ` TENSIÓN ARTERIAL ${pa.pas || '?'}/${pa.pad || '?'} MMHG.`;
   const epiPos = [];
   if (v('den-nexo') === 'SI') epiPos.push('NEXO EPIDEMIOLÓGICO POSITIVO');
   if (v('den-viajes') === 'SI') epiPos.push(`VIAJE RECIENTE A ZONA ENDÉMICA${v('den-destino') ? ' (' + v('den-destino') + ')' : ''}`);
@@ -5524,6 +5544,7 @@ function generarNotaDengue() {
   // 1. ANTECEDENTES EPIDEMIOLÓGICOS (una idea por línea: datos, factores presentes y factores ausentes)
   const epi = [];
   if (v('den-proc')) epi.push(`PROCEDENCIA: ${v('den-proc')}`);
+  if (v('den-direccion')) epi.push(`DIRECCIÓN: ${v('den-direccion')}`);
   if (v('den-lugar')) epi.push(`ESTUDIA/TRABAJA EN: ${v('den-lugar')}`);
   const epiSi = [], epiNo = [];
   const f = (cond, si, no) => (cond ? epiSi : epiNo).push(cond ? si : no);
