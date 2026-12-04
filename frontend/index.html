@@ -1174,6 +1174,16 @@ body{background:var(--bg);background-image:radial-gradient(900px 500px at 85% -1
   <button type="button" id="den_codigos_btn" onclick="abrirModalCie10('den','den')" style="display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9990;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(234,88,12,.45);align-items:center;gap:6px"><span style="font-size:13px">📖</span><span>Códigos CIE-10</span><span id="den_cie10_badge" style="background:#fff;color:#ea580c;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
 </div>
 
+<!-- ACCIDENTE BIOLÓGICO ARL -->
+<div class="page" id="page-arl">
+  <div class="section-hdr">
+    <button class="back-btn" onclick="arlLimpiar();showPage('home')">← Inicio</button>
+    <h2>☣️ Accidente Biológico ARL</h2>
+  </div>
+  <div id="arl-form"></div>
+  <div id="arl-output"></div>
+</div>
+
 <!-- REANIMACIÓN CARDIOPULMONAR (RCP) -->
 <div class="page" id="page-rcp">
   <div class="section-hdr">
@@ -1800,6 +1810,7 @@ function showPage(id) {
     examen: 'Exámenes Físicos', triage: 'Triage', evoluciones: 'Evoluciones',
     salida: 'Análisis de Salida', nota: 'Nota Rápida', evolucion: 'Evolución Médica', pedical: 'Pedical — Calculadora Pediátrica',
     toxicologica: 'Línea Toxicológica', fallecido: 'Fallecido en Casa', dengue: 'Historia Clínica de Dengue',
+    arl: 'Accidente Biológico ARL',
     'admin-notas': '📄 Notas del Turno', 'admin-usuarios': '⚙️ Gestión de Usuarios',
     'admin-codigos': '⚙️ Gestión de Códigos', 'admin-plantillas': '⚙️ Gestión de Plantillas',
     'constructor': '⚡ Constructor de Formularios', 'formulario-dinamico': '📋 Formulario',
@@ -1825,6 +1836,7 @@ function showPage(id) {
   if (id === 'antecedentes') montarAntecedentesWidget('antpage');
   if (id === 'rcp') { toggleRamaDesfibrila(); toggleRamaResultado(); }
   if (id === 'dengue') renderDengueForm();
+  if (id === 'arl') arlRenderForm();
   if (id === 'infusiones') calcularInfusiones();
   if (id === 'procedimientos') {
     cargarFormularioPrincipal('procedimiento', 'Procedimiento Intubación', 'proc-intubacion', INTUBACION_CAMPOS_SEED, INTUBACION_CONTENIDO_SEED);
@@ -5732,6 +5744,152 @@ function limpiarDengue() {
   renderDengueForm();
 }
 
+// =================== ACCIDENTE BIOLÓGICO ARL ===================
+// Solo genera texto en pantalla para copiar. No se guarda nada del paciente.
+let ARL_TEXTOS = { datos:'', ea:'', plan:'' };
+
+function arlV(id) {
+  const el = document.getElementById(id);
+  return el ? String(el.value || '').trim().toUpperCase() : '';
+}
+
+function arlEsc(t) {
+  return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function arlRenderForm() {
+  const cont = document.getElementById('arl-form');
+  if (!cont || cont.dataset.listo) return;
+  const lbl = t => `<label class="form-label">${t}</label>`;
+  const txt = (id, etq, extra) => `<div class="form-group" style="margin:0">${lbl(etq)}<input class="form-input" id="${id}" type="text" autocomplete="off" ${extra || ''}></div>`;
+  const sel = (id, etq, opts) => `<div class="form-group" style="margin:0">${lbl(etq)}<select class="form-input" id="${id}" autocomplete="off">${opts.map(o => `<option value="${o}">${o}</option>`).join('')}</select></div>`;
+  const grid = html => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">${html}</div>`;
+  const card = (titulo, html) => `<div class="card" style="margin-bottom:12px"><div class="card-title">${titulo}</div>${html}</div>`;
+  cont.innerHTML =
+    card('1. DATOS LABORALES Y DE CONSULTA', grid(
+      txt('arl-ocupacion', 'Ocupación') + txt('arl-cargo', 'Cargo') + txt('arl-empresa', 'Empresa donde labora') +
+      txt('arl-jefe', 'Jefe directo') + txt('arl-celular', 'Celular', 'inputmode="tel"') + txt('arl-eps', 'EPS') +
+      txt('arl-motivo', 'Motivo de consulta')))
+    + card('2. ENFERMEDAD ACTUAL', grid(
+      sel('arl-sexo', 'Sexo', ['MASCULINO', 'FEMENINO']) +
+      txt('arl-que', '¿Qué ocurrió?') + txt('arl-cuando', '¿Hace cuánto? (aprox.)') + txt('arl-haciendo', '¿Qué estaba haciendo?') +
+      sel('arl-fuente', 'Fuente', ['DESCONOCIDA', 'CONOCIDA']))
+      + `<div id="arl-fuente-wrap" style="display:none;margin-top:8px">${grid(
+        txt('arl-fuente-nombre', 'Nombre de la fuente') + txt('arl-fuente-cedula', 'Cédula de la fuente', 'inputmode="numeric"') +
+        sel('arl-fuente-muestra', 'Trae muestra de la fuente', ['SI', 'NO']) +
+        sel('arl-fuente-resultado', 'Resultado de la fuente', ['SIN RESULTADO', 'POSITIVA', 'NEGATIVA']))}</div>`);
+  cont.dataset.listo = '1';
+  if (!cont.dataset.escucha) {
+    cont.dataset.escucha = '1';
+    cont.addEventListener('input', arlActualizar);
+    cont.addEventListener('change', e => {
+      if (e.target && e.target.id === 'arl-fuente') arlToggleFuente();
+      arlActualizar();
+    });
+  }
+  arlToggleFuente();
+  arlActualizar();
+}
+
+function arlToggleFuente() {
+  const wrap = document.getElementById('arl-fuente-wrap');
+  const f = document.getElementById('arl-fuente');
+  if (!wrap || !f) return;
+  const conocida = f.value === 'CONOCIDA';
+  wrap.style.display = conocida ? '' : 'none';
+  if (!conocida) {
+    ['arl-fuente-nombre', 'arl-fuente-cedula'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+    const r = document.getElementById('arl-fuente-resultado'); if (r) r.value = 'SIN RESULTADO';
+    const m = document.getElementById('arl-fuente-muestra'); if (m) m.value = 'SI';
+  }
+}
+
+function arlGenerarTextos() {
+  const sexo = arlV('arl-sexo') || 'MASCULINO';
+  const femenino = sexo === 'FEMENINO';
+  const conocida = arlV('arl-fuente') === 'CONOCIDA';
+  const resultado = arlV('arl-fuente-resultado');
+
+  const datos = [
+    'OCUPACION: ' + arlV('arl-ocupacion'),
+    'CARGO: ' + arlV('arl-cargo'),
+    'EMPRESA DONDE LABORA: ' + arlV('arl-empresa'),
+    'JEFE DIRECTO: ' + arlV('arl-jefe'),
+    'CELULAR: ' + arlV('arl-celular'),
+    'EPS: ' + arlV('arl-eps'),
+    'MOTIVO DE CONSULTA: ' + arlV('arl-motivo')
+  ].join('\n');
+
+  let fuente = 'ACCIDENTE BIOLOGICO FUENTE DESCONOCIDA';
+  if (conocida) {
+    const nombre = arlV('arl-fuente-nombre');
+    const cedula = arlV('arl-fuente-cedula');
+    const partes = [];
+    if (nombre) partes.push(nombre);
+    if (cedula) partes.push('C.C. ' + cedula);
+    partes.push(arlV('arl-fuente-muestra') === 'NO' ? 'NO TRAE MUESTRA DE LA FUENTE' : 'TRAE MUESTRA DE LA FUENTE');
+    fuente = 'ACCIDENTE BIOLOGICO FUENTE CONOCIDA: ' + partes.join(', ');
+  }
+  const cuando = arlV('arl-cuando'), que = arlV('arl-que'), haciendo = arlV('arl-haciendo');
+  let ea = 'PACIENTE ' + sexo + ', QUE CONSULTA POR CUADRO';
+  if (cuando) ea += ' DE APROXIMADAMENTE ' + cuando;
+  if (que) ea += ' DADO POR ' + que;
+  if (haciendo) ea += ' MIENTRAS ' + haciendo;
+  ea += ' (' + fuente + ') MOTIVO POR EL CUAL CONSULTA A URGENCIA';
+
+  const para = [
+    '- PRUEBA PRESUNTIVA PARA VIH',
+    '- ANTICUERPOS SUPERFICIE HEPATITIS B (ANTI-HBS)',
+    '- ANTIGENO DE SUPERFICIE HEPATITIS B (AG-HBS)',
+    '- ANTICUERPOS HEPATITIS C (ANTI-HVC)'
+  ];
+  if (femenino) para.push('- PRUEBA DE EMBARAZO');
+  para.push('- ANTICUERPOS TOTALES ANTI-HTLV 1/2');
+  let plan = 'PLAN:\nINGRESO A URGENCIA\nPARACLINICOS:\n' + para.join('\n') +
+    '\nSI ES POSITIVA EN CONSULTA INICIAL: INDICA INFECCION PREVIA (DIRECCIONAR A SU EPS)';
+  if (!conocida || resultado === 'POSITIVA') {
+    plan += '\n\nSI FUENTE DESCONOCIDA O FUENTE POSITIVA SOLICITAR PARA INICIAR TRATAMIENTO:\n' +
+      ['HEMOGRAMA POCT', 'TRANSAMINASA GOT/AST POCT', 'BILIRRUBINA TOTAL POCT', 'TRANSAMINASA GPT/ALT POCT', 'CREATININA POCT', 'NITROGENO UREICO (BUN) POCT']
+        .map(x => '- ' + x).join('\n');
+  }
+  return { datos: datos, ea: 'ENFERMEDAD ACTUAL:\n' + ea, plan: plan };
+}
+
+function arlActualizar() {
+  const out = document.getElementById('arl-output');
+  if (!out) return;
+  ARL_TEXTOS = arlGenerarTextos();
+  const tarjeta = (k, titulo) => `<div class="seccion-generada-card" style="background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+        <div style="font-size:11px;font-weight:800;color:var(--primary)">${titulo}</div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="arlCopiar('${k}')">📋 Copiar</button>
+      </div>
+      <div style="white-space:pre-wrap;font-size:12.5px;line-height:1.4">${arlEsc(ARL_TEXTOS[k])}</div>
+    </div>`;
+  out.innerHTML = tarjeta('datos', 'DATOS') + tarjeta('ea', 'ENFERMEDAD ACTUAL') + tarjeta('plan', 'PLAN') +
+    `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+      <button type="button" class="btn btn-primary" onclick="arlCopiarTodo()">📋 Copiar las 3</button>
+      <button type="button" class="btn" onclick="arlLimpiar()">🗑️ Limpiar</button>
+    </div>`;
+}
+
+function arlCopiar(k) {
+  copyToClipboard(ARL_TEXTOS[k], '✅ Copiado');
+}
+
+function arlCopiarTodo() {
+  copyToClipboard([ARL_TEXTOS.datos, ARL_TEXTOS.ea, ARL_TEXTOS.plan].join('\n\n'), '✅ Copiado');
+}
+
+function arlLimpiar() {
+  const cont = document.getElementById('arl-form');
+  if (cont) { delete cont.dataset.listo; cont.innerHTML = ''; }
+  const out = document.getElementById('arl-output'); if (out) out.innerHTML = '';
+  ARL_TEXTOS = { datos:'', ea:'', plan:'' };
+  arlRenderForm();
+}
+// =================== FIN ACCIDENTE BIOLÓGICO ARL ===================
+
 // =================== FALLECIDO EN CASA ===================
 // NOTA: Fallecido en Casa ahora se genera con el motor de formularios
 // dinámicos (generarFormularioDinamico), cargado vía cargarFormularioPrincipal().
@@ -8961,6 +9119,7 @@ const MODULOS_MASTER = {
   fallecido:       { icon:'🕊️', label:'Fallecido en Casa',   page:'fallecido' },
   rcp:             { icon:'💓', label:'Reanimación Cardiopulmonar (RCP)', page:'rcp' },
   dengue:          { icon:'🦟', label:'Historia Clínica de Dengue', page:'dengue' },
+  arl:             { icon:'☣️', label:'Accidente Biológico ARL', page:'arl' },
   infusiones:      { icon:'💉', label:'Calculadora de Infusiones', page:'infusiones' },
   labs:            { icon:'🔬', label:'Laboratorios',        page:'labs' },
   rx:              { icon:'🩻', label:'RX / TAC / Ecografía',page:'rx' },
@@ -8980,7 +9139,7 @@ const MODULOS_MASTER = {
 
 // Configuración por defecto de categorías
 const CATEGORIAS_DEFAULT = [
-  { id:'notas',       label:'NOTAS',               color:'var(--primary)', modulos:['triage','historia','evolucion','salida','examen','antecedentes','evoluciones','nota','fallecido','rcp','dengue'] },
+  { id:'notas',       label:'NOTAS',               color:'var(--primary)', modulos:['triage','historia','evolucion','salida','examen','antecedentes','evoluciones','nota','fallecido','rcp','dengue','arl'] },
   { id:'diagnosticas',label:'AYUDAS DIAGNÓSTICAS', color:'var(--primary)', modulos:['labs','rx','cie10'] },
   { id:'miscelaneos', label:'MISCELÁNEOS',          color:'var(--primary)', modulos:['remisiones','procedimientos','pedical','infusiones','planes','recomendaciones','mapa'] },
   { id:'extras',      label:'EXTRAS',               color:'var(--primary)', modulos:['buscador','asistente','favoritos','toxicologica','calendario'] },
@@ -9053,8 +9212,19 @@ function getCategoriasEditor() {
 // configuración global en caso contrario. Los módulos ocultos por el admin
 // (MODULOS_OCULTOS) se filtran SIEMPRE, incluso si un usuario ya tenía ese
 // módulo en su propia personalización — el admin manda por encima de eso.
+// Garantiza que el módulo 'arl' aparezca aunque la configuración guardada en BD
+// sea anterior a su creación. Devuelve una copia; no guarda nada.
+function arlAsegurarEnCategorias(cats) {
+  const copia = (cats || []).map(c => ({ ...c, modulos: [...(c.modulos || [])] }));
+  if (!copia.length || copia.some(c => c.modulos.includes('arl'))) return copia;
+  const destino = copia.find(c => c.id === 'notas') || copia[0];
+  const i = destino.modulos.indexOf('dengue');
+  if (i >= 0) destino.modulos.splice(i + 1, 0, 'arl'); else destino.modulos.push('arl');
+  return copia;
+}
+
 function getCategoriasEfectivas() {
-  const base = (CURRENT_USER?.rol !== 'admin' && CATEGORIAS_PERSONAL) ? CATEGORIAS_PERSONAL : getCategoriasConfig();
+  const base = arlAsegurarEnCategorias((CURRENT_USER?.rol !== 'admin' && CATEGORIAS_PERSONAL) ? CATEGORIAS_PERSONAL : getCategoriasConfig());
   if (!MODULOS_OCULTOS.length) return base;
   return base.map(cat => ({ ...cat, modulos: cat.modulos.filter(mid => !MODULOS_OCULTOS.includes(mid)) }));
 }
@@ -9692,7 +9862,7 @@ const HOME_CONFIG_DEFAULT = {
   color_primary: '#1a56db',
   mostrar_stats: true,
   grupos: [
-    { id: 'notas', label: 'NOTAS', visible: true, modulos: ['triage','historia','evolucion','salida','examen','antecedentes','evoluciones','nota','fallecido','rcp','dengue'] },
+    { id: 'notas', label: 'NOTAS', visible: true, modulos: ['triage','historia','evolucion','salida','examen','antecedentes','evoluciones','nota','fallecido','rcp','dengue','arl'] },
     { id: 'diagnosticas', label: 'AYUDAS DIAGNÓSTICAS', visible: true, modulos: ['labs','rx','cie10'] },
     { id: 'miscelaneos', label: 'MISCELÁNEOS', visible: true, modulos: ['remisiones','procedimientos','pedical','infusiones','planes','recomendaciones','mapa'] },
     { id: 'extras', label: 'EXTRAS', visible: true, modulos: ['buscador','asistente','favoritos','toxicologica','calendario'] },
