@@ -553,26 +553,27 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
 #home-grid .module-card .mc-icon{width:auto;height:auto;background:none;border-radius:0;display:block;font-size:34px;line-height:1}
 #home-grid .module-card .mc-title{margin-top:auto;font-size:16.5px;font-weight:800;line-height:1.2;letter-spacing:-.1px;color:var(--text);text-align:left}
 #home-grid .module-card .mc-desc{margin-top:4px;font-size:11.5px;line-height:1.3;font-weight:500;color:var(--text2);text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#home-grid .module-card[data-modulo="dengue"] .mc-desc,#home-grid .module-card[data-modulo="salida"] .mc-desc,#home-grid .module-card[data-modulo="evolucion"] .mc-desc,#home-grid .module-card[data-modulo="arl"] .mc-desc,#home-grid .module-card[data-modulo="rcp"] .mc-desc{color:rgba(255,255,255,.85)}
+#home-grid .module-card[data-modulo="dengue"] .mc-desc,#home-grid .module-card[data-modulo="salida"] .mc-desc,#home-grid .module-card[data-modulo="evolucion"] .mc-desc,#home-grid .module-card[data-modulo="arl"] .mc-desc,#home-grid .module-card[data-modulo="itu"] .mc-desc,#home-grid .module-card[data-modulo="rcp"] .mc-desc{color:rgba(255,255,255,.85)}
 #home-grid .module-card[data-modulo="dengue"] .mc-desc{font-size:14px}
 @media(max-width:820px){#home-grid .module-card .mc-desc{font-size:10.5px;-webkit-line-clamp:2}}
 #home-grid .module-card .mc-count{font-size:12px;color:var(--text2)}
 /* Tarjetas con degradado y texto blanco */
 #home-grid .module-card[data-modulo="dengue"],#home-grid .module-card[data-modulo="salida"],#home-grid .module-card[data-modulo="evolucion"],
-#home-grid .module-card[data-modulo="arl"],#home-grid .module-card[data-modulo="rcp"]{color:#fff;border-color:rgba(255,255,255,.25);box-shadow:0 14px 30px rgba(60,64,150,.28)}
+#home-grid .module-card[data-modulo="arl"],#home-grid .module-card[data-modulo="itu"],#home-grid .module-card[data-modulo="rcp"]{color:#fff;border-color:rgba(255,255,255,.25);box-shadow:0 14px 30px rgba(60,64,150,.28)}
 #home-grid .module-card[data-modulo="dengue"]:hover,#home-grid .module-card[data-modulo="salida"]:hover,#home-grid .module-card[data-modulo="evolucion"]:hover,
-#home-grid .module-card[data-modulo="arl"]:hover,#home-grid .module-card[data-modulo="rcp"]:hover{border-color:rgba(255,255,255,.4);box-shadow:0 20px 40px rgba(60,64,150,.38)}
+#home-grid .module-card[data-modulo="arl"]:hover,#home-grid .module-card[data-modulo="itu"]:hover,#home-grid .module-card[data-modulo="rcp"]:hover{border-color:rgba(255,255,255,.4);box-shadow:0 20px 40px rgba(60,64,150,.38)}
 #home-grid .module-card[data-modulo="dengue"]{background:var(--g-indigo)}
 #home-grid .module-card[data-modulo="salida"]{background:var(--g-violet)}
 #home-grid .module-card[data-modulo="evolucion"]{background:var(--g-cyan)}
 #home-grid .module-card[data-modulo="arl"]{background:var(--g-rose)}
+#home-grid .module-card[data-modulo="itu"]{background:linear-gradient(135deg,var(--c1),var(--c2))}
 #home-grid .module-card[data-modulo="rcp"]{background:var(--g-green)}
 #home-grid .module-card[data-modulo="dengue"] .mc-title,#home-grid .module-card[data-modulo="salida"] .mc-title,#home-grid .module-card[data-modulo="evolucion"] .mc-title,
-#home-grid .module-card[data-modulo="arl"] .mc-title,#home-grid .module-card[data-modulo="rcp"] .mc-title,
+#home-grid .module-card[data-modulo="arl"] .mc-title,#home-grid .module-card[data-modulo="itu"] .mc-title,#home-grid .module-card[data-modulo="rcp"] .mc-title,
 #home-grid .module-card[data-modulo="dengue"] .mc-count,#home-grid .module-card[data-modulo="salida"] .mc-count,#home-grid .module-card[data-modulo="evolucion"] .mc-count,
-#home-grid .module-card[data-modulo="arl"] .mc-count,#home-grid .module-card[data-modulo="rcp"] .mc-count{color:#fff}
+#home-grid .module-card[data-modulo="arl"] .mc-count,#home-grid .module-card[data-modulo="itu"] .mc-count,#home-grid .module-card[data-modulo="rcp"] .mc-count{color:#fff}
 #home-grid .module-card[data-modulo="dengue"]::after,#home-grid .module-card[data-modulo="salida"]::after,#home-grid .module-card[data-modulo="evolucion"]::after,
-#home-grid .module-card[data-modulo="arl"]::after,#home-grid .module-card[data-modulo="rcp"]::after{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.4),rgba(255,255,255,.04) 70%)}
+#home-grid .module-card[data-modulo="arl"]::after,#home-grid .module-card[data-modulo="itu"]::after,#home-grid .module-card[data-modulo="rcp"]::after{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.4),rgba(255,255,255,.04) 70%)}
 /* Tamaños (solo con contenedor ancho; id desconocido = 1x1) */
 @container (min-width:380px){
   #home-grid .module-card[data-modulo="dengue"]{grid-column:span 2;grid-row:span 2;padding:26px;order:-1}
@@ -595,6 +596,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
 #home-grid .module-card[data-modulo="rcp"]{--c1:#10b981;--c2:#047857}
 #home-grid .module-card[data-modulo="dengue"]{--c1:#5b5bf0;--c2:#4338ca}
 #home-grid .module-card[data-modulo="arl"]{--c1:#ec4899;--c2:#be185d}
+#home-grid .module-card[data-modulo="itu"]{--c1:#eab308;--c2:#854d0e}
 #home-grid .module-card[data-modulo="infusiones"]{--c1:#0ea5e9;--c2:#0369a1}
 #home-grid .module-card[data-modulo="labs"]{--c1:#84cc16;--c2:#4d7c0f}
 #home-grid .module-card[data-modulo="rx"]{--c1:#38bdf8;--c2:#1e40af}
@@ -1362,6 +1364,20 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
   <div id="arl-output"></div>
 </div>
 
+<!-- INFECCIÓN DE VÍAS URINARIAS (itu) -->
+<div class="page" id="page-itu">
+  <div class="section-hdr">
+    <button class="back-btn" onclick="ituLimpiar();showPage('home')">← Inicio</button>
+    <h2>🧪 Infección de Vías Urinarias</h2>
+  </div>
+  <div id="itu-form"></div>
+  <div id="itu-output"></div>
+  <!-- Botones flotantes: Antecedentes, Recomendaciones y Códigos CIE-10 -->
+  <button type="button" id="itu_antmodal_btn" onclick="abrirModalAntecedentes()" style="display:inline-flex;position:fixed;right:14px;bottom:114px;z-index:9990;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,.45);align-items:center;gap:6px"><span style="font-size:13px">📋</span><span>Antecedentes</span></button>
+  <button type="button" id="itu_dx_dxsug_btn" onclick="abrirModalPlanesRecosDx('itu_dx','itu')" style="display:inline-flex;position:fixed;right:14px;bottom:64px;z-index:9990;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(2,132,199,.45);align-items:center;gap:6px"><span style="font-size:13px">💡</span><span>Recomendaciones</span><span id="itu_dx_dxsug_badge" style="background:#fff;color:#0284c7;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
+  <button type="button" id="itu_codigos_btn" onclick="abrirModalCie10('itu','itu')" style="display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9990;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(234,88,12,.45);align-items:center;gap:6px"><span style="font-size:13px">📖</span><span>Códigos CIE-10</span><span id="itu_cie10_badge" style="background:#fff;color:#ea580c;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
+</div>
+
 <!-- REANIMACIÓN CARDIOPULMONAR (RCP) -->
 <div class="page" id="page-rcp">
   <div class="section-hdr">
@@ -1968,6 +1984,7 @@ function resetSection(leaving) {
     renderLabsFromDB();
   }
   if (leaving === 'pedical') { limpiarPedical(); }
+  if (leaving === 'itu') { ituLimpiar(); }
   if (leaving === 'mapa') {
     const o=document.getElementById('mapa-output'); if(o){o.style.display='none';o.textContent='';}
   }
@@ -1988,7 +2005,7 @@ function showPage(id) {
     examen: 'Exámenes Físicos', triage: 'Triage', evoluciones: 'Evoluciones',
     salida: 'Análisis de Salida', nota: 'Nota Rápida', evolucion: 'Evolución Médica', pedical: 'Pedical — Calculadora Pediátrica',
     toxicologica: 'Línea Toxicológica', fallecido: 'Fallecido en Casa', dengue: 'Historia Clínica de Dengue',
-    arl: 'Accidente Biológico ARL',
+    arl: 'Accidente Biológico ARL', itu: 'Infección de Vías Urinarias',
     'admin-notas': '📄 Notas del Turno', 'admin-usuarios': '⚙️ Gestión de Usuarios',
     'admin-codigos': '⚙️ Gestión de Códigos', 'admin-plantillas': '⚙️ Gestión de Plantillas',
     'constructor': '⚡ Constructor de Formularios', 'formulario-dinamico': '📋 Formulario',
@@ -2015,6 +2032,7 @@ function showPage(id) {
   if (id === 'rcp') { toggleRamaDesfibrila(); toggleRamaResultado(); }
   if (id === 'dengue') renderDengueForm();
   if (id === 'arl') arlRenderForm();
+  if (id === 'itu') ituRenderForm();
   if (id === 'infusiones') calcularInfusiones();
   if (id === 'procedimientos') {
     cargarFormularioPrincipal('procedimiento', 'Procedimiento Intubación', 'proc-intubacion', INTUBACION_CAMPOS_SEED, INTUBACION_CONTENIDO_SEED);
@@ -6068,6 +6086,725 @@ function arlLimpiar() {
 }
 // =================== FIN ACCIDENTE BIOLÓGICO ARL ===================
 
+// === INFECCIÓN DE VÍAS URINARIAS (itu) ===
+// Fuente clínica ÚNICA: Guía G-ALL138 Sura "Infección urinaria en el adulto" (nov 2026).
+// Solo genera texto en pantalla para copiar. NO guarda nada del paciente: sin storage,
+// sin envío al servidor (ni guardado de notas del turno ni peticiones POST). Lo que la guía no cubre
+// sale como "NO ESPECIFICADO EN LA GUÍA".
+const ITU_NE = 'NO ESPECIFICADO EN LA GUÍA';
+
+// Esquema: g = grupo interno (sin | blee | pseudo | choque | unico); pag = página de la guía.
+function ituE(g, grupo, linea, farmaco, dosis, via, duracion, avisos, pag, extra) {
+  return Object.assign({ g: g, grupo: grupo, linea: linea, farmaco: farmaco, dosis: dosis, via: via,
+    duracion: duracion, avisos: avisos || [], pag: pag }, extra || {});
+}
+
+const ITU_GUIA = {
+  titulo: 'GUÍA G-ALL138 SURA (NOV 2026)',
+  alcance: 'Personas mayores de 18 años, no gestantes, con sospecha o diagnóstico de infección del tracto urinario',
+  msg: {
+    fuera: 'FUERA DEL ALCANCE DE LA GUÍA (aplica a >18 años no gestantes)',
+    embarazoPosible: 'Embarazo posible: la guía aplica a no gestantes; descartar embarazo',
+    sinOtraExplicacion: 'La guía exige que no haya otra explicación para ITU asociada a catéter (catéter actual o retirado en las últimas 48 h, sin otra explicación)',
+    prostFemenino: 'Sexo biológico femenino: no se clasifica como prostatitis; clasificar según síntomas urinarios y sistémicos',
+    fiebreSinUrinarios: 'La fiebre obliga a descartar otros focos y a confirmar el compromiso urinario antes de atribuirla a ITU',
+    secrecion: 'Descartar causas vaginales/uretrales',
+    conciencia: 'Si se sospecha sepsis: valorar disfunción orgánica, perfusión y diuresis',
+    choqueYriesgo: 'Choque y riesgo de BLEE o P. aeruginosa marcados a la vez: la guía no indica cuál prima; se muestran ambos esquemas y el médico elige',
+    comorbilidadesSinRiesgo: 'Hay factores o comorbilidades marcados y no se marcó riesgo de BLEE ni de P. aeruginosa: la guía solo define el grupo "adulto sin comorbilidades ni complicaciones" y los grupos de riesgo de BLEE / P. aeruginosa; otro esquema: ' + ITU_NE,
+    resistencia: 'Hay factores de riesgo de microorganismo resistente marcados: la guía indica que no justifican ampliar el espectro antimicrobiano; el grupo de riesgo (BLEE / P. aeruginosa) lo define el médico',
+    alergia: 'Verificar alergia frente al esquema seleccionado; alternativas por alergia: ' + ITU_NE,
+    ajusteRenal: 'Ajuste específico de dosis por función renal: ' + ITU_NE + '; ajustar acorde a función renal cuando aplique',
+    antibiograma: 'Revisar cultivo y antibiograma para ajustar o desescalar si es posible',
+    sinEsquema: 'Sin esquema propuesto por la guía para este cuadro',
+    signosAlarma: 'La guía no enumera los signos de alarma: ' + ITU_NE,
+    neCompleto: 'NO ESPECIFICADA EN LA GUÍA'
+  },
+  avisoFactores: 'Los factores de riesgo no sustituyen la clasificación clínica ni justifican ampliar el espectro antimicrobiano. Documentar: obstrucción o litiasis, residuo posmiccional, alteraciones anatómicas o funcionales, catéter urinario, inmunosupresión, diabetes, disfunción renal, antibióticos previos y aislamientos resistentes (pág. 4).',
+  clasificarBien: 'Si se establece un diagnóstico clínico, evitar usar síntomas aislados como diagnóstico principal y clasificar apropiadamente (pág. 2)',
+  noDiagnosticarSoloLab: 'No diagnosticar ITU únicamente por alteraciones del uroanálisis o un urocultivo positivo en ausencia de un síndrome clínico compatible (pág. 3)',
+  seguimientoGeneral: 'Seguimiento estricto a las 48 horas (presencial o virtual), registrado en la historia clínica (pág. 2)',
+  explicacion: 'En todos los casos explicar a la persona, familia o cuidador el diagnóstico, el tratamiento, los signos de alarma y dar recomendaciones generales (pág. 4)',
+  ertapenemCaja: 'Evitar ertapenem con albúmina ≤2,5 g/dL. En enfermedad crítica, preferir meropenem (pág. 4)',
+  ertapenemAlbumina: 'Albúmina registrada ≤2,5 g/dL: evitar ertapenem',
+  ertapenemCritico: 'Enfermedad crítica marcada: preferir meropenem',
+  nitrofurantoinaTfg: 'TFG <30 mL/min: la guía indica evitar la nitrofurantoína',
+  amikacinaSinPeso: 'dosis según peso: ingrese peso',
+  sintomas: {
+    bajos: [
+      { id: 'disuria', t: 'Disuria' }, { id: 'urgencia', t: 'Urgencia miccional' },
+      { id: 'polaquiuria', t: 'Polaquiuria' }, { id: 'suprapubico', t: 'Dolor o presión suprapúbica' }
+    ],
+    altos: [
+      { id: 'lumbar', t: 'Dolor lumbar o en flanco' }, { id: 'secrecion', t: 'Secreción vaginal o uretral' },
+      { id: 'pelvico', t: 'Dolor pélvico, perineal o genital' },
+      { id: 'fiebre', t: 'Fiebre o sensación de frialdad/intolerancia al frío, escalofríos' },
+      { id: 'hipotermia', t: 'Hipotermia' }, { id: 'nauseas', t: 'Náuseas o vómito' },
+      { id: 'deterioro', t: 'Deterioro general' }, { id: 'conciencia', t: 'Alteración aguda del estado de conciencia' }
+    ]
+  },
+  examen: [
+    { id: 'puno', t: 'Dolor o sensibilidad lumbar/ángulo costovertebral (puño percusión)' },
+    { id: 'retencion', t: 'Signos de retención u obstrucción urinaria' },
+    { id: 'hipotension', t: 'Deterioro hemodinámico o hipotensión' },
+    { id: 'disfuncion', t: 'Disfunción orgánica aguda' },
+    { id: 'choque', t: 'Choque' },
+    { id: 'deshidratacion', t: 'Deshidratación o vómito persistente' },
+    { id: 'intolvo', t: 'Intolerancia a la vía oral' },
+    { id: 'lra', t: 'Sospecha de lesión renal aguda' }
+  ],
+  factores: {
+    adv: { titulo: 'Mayor riesgo de evolución adversa', items: [
+      { id: 'obstruccion', t: 'Obstrucción del tracto urinario' }, { id: 'litiasis', t: 'Litiasis urinaria' },
+      { id: 'hidronefrosis', t: 'Hidronefrosis' }, { id: 'residuo', t: 'Residuo posmiccional significativo' },
+      { id: 'anatomicas', t: 'Alteraciones anatómicas o funcionales del tracto urinario' },
+      { id: 'neurourologica', t: 'Enfermedad neurourológica' },
+      { id: 'dispositivos', t: 'Catéteres, derivaciones o dispositivos urinarios' },
+      { id: 'instrumentacion', t: 'Instrumentación urológica reciente' }, { id: 'embarazo', t: 'Embarazo' },
+      { id: 'fragilidad', t: 'Fragilidad' }, { id: 'inmunosupresion', t: 'Inmunosupresión' },
+      { id: 'diabetes', t: 'Diabetes mellitus' }, { id: 'renal', t: 'Deterioro de la función renal' },
+      { id: 'trasplante', t: 'Trasplante renal' }, { id: 'focono', t: 'Foco infeccioso no controlado' }
+    ] },
+    fra: { titulo: 'Mayor riesgo de fracaso terapéutico', items: [
+      { id: 'obstruccion', t: 'Obstrucción' }, { id: 'absceso', t: 'Absceso/colección' },
+      { id: 'dispositivo', t: 'Dispositivo que requiere recambio' }, { id: 'nosusceptible', t: 'Microorganismo no susceptible' },
+      { id: 'dosificacion', t: 'Dosificación o exposición inadecuadas' }, { id: 'anatomica', t: 'Alteración anatómica no corregida' },
+      { id: 'malaabsorcion', t: 'Mala absorción' }, { id: 'interacciones', t: 'Interacciones' },
+      { id: 'adherencia', t: 'Intolerancia/adherencia deficiente' }, { id: 'enfoque', t: 'Enfoque clínico inadecuado' }
+    ] },
+    res: { titulo: 'Riesgo de microorganismo resistente', items: [
+      { id: 'previo', t: 'Aislamiento previo de un microorganismo resistente o antecedente de colonización' },
+      { id: 'exposicion', t: 'Exposición antimicrobiana previa' }, { id: 'hospitalizacion', t: 'Hospitalización reciente' },
+      { id: 'institucional', t: 'Residencia institucional y/o hacinamiento' }, { id: 'cateter', t: 'Catéter urinario' },
+      { id: 'instrumentacion', t: 'Instrumentación urológica' }, { id: 'recurrente', t: 'ITU recurrente con tratamientos repetidos' },
+      { id: 'epidemiologia', t: 'Epidemiología local' }
+    ] }
+  },
+  antecedentesInterrogatorio: 'Episodios previos de ITU o ITS; urocultivos previos; antimicrobianos recibidos recientemente; hospitalización reciente; catéter o dispositivo urinario; instrumentación urológica; litiasis, obstrucción, malformaciones o alteración estructural; inmunosupresión; diabetes mellitus; enfermedad renal o trasplante renal; posibilidad de embarazo; alergias a antimicrobianos; capacidad para tolerar la vía oral y cumplir el tratamiento y el seguimiento',
+
+  // Bloques de ayudas diagnósticas comunes (pág. 3). Cada ayuda = [clave, texto]; la clave evita duplicados.
+  labSistemico: {
+    cuando: 'ITU sistémica, deterioro clínico, deshidratación/vómito persistente, sospecha de lesión renal aguda o necesidad de tratamiento parenteral',
+    items: [['ua', 'Uroanálisis'], ['gram', 'Coloración de Gram'], ['uroc', 'Urocultivo'], ['hemograma', 'Hemograma'],
+      ['creat', 'Creatinina sérica'], ['elec', 'Electrolitos'], ['bili', 'Bilirrubinas'], ['coag', 'Pruebas de coagulación'],
+      ['lactato', 'Lactato'], ['gaso', 'Gasometría'], ['otros', 'Otros estudios según antecedentes y condición clínica']]
+  },
+  hemocultivos: ['hemoc', 'Hemocultivos (ante sepsis o choque séptico, enfermedad grave, sospecha de bacteriemia o deterioro clínico relevante)'],
+  tomarMuestras: 'Tomar las muestras antes de iniciar los antimicrobianos cuando sea posible, sin retrasar el tratamiento de sepsis o choque',
+  imagen: {
+    considerar: 'Considerar imagen ante sospecha de obstrucción o retención urinaria, hidronefrosis, litiasis clínicamente relevante, absceso renal, perirrenal o prostático, alteraciones anatómicas o necesidad de drenaje o control de foco',
+    eco: ['eco', 'Ecografía (ITU sistémica, sospecha de obstrucción, retención o deterioro renal, pielonefritis con riesgo anatómico o funcional, o dispositivo urinario complicado)'],
+    tac: ['tac', 'UroTAC (hidronefrosis, litiasis, deterioro, sospecha de absceso o falta de mejoría en 48–72 h)']
+  },
+  muestraOrina: {
+    base: 'Muestra de orina: en micción espontánea, mitad de la micción en recipiente estéril; registrar método de obtención, síntomas, antimicrobianos previos y dispositivos; repetir si hay sospecha de contaminación, técnica inadecuada o discordancia entre el resultado y la clínica',
+    cateter: 'Con catéter: no tomar la muestra de la bolsa recolectora; obtenerla mediante técnica aséptica del puerto o del catéter nuevo si se realiza recambio (indicado cuando el catéter lleva más de 24 horas)'
+  },
+  analgesia: [
+    'Analgésico: acetaminofén 500 mg c/6 h o 1 gramo cada 8 horas VO por tres días o a necesidad (dosis máxima 4 g/día, o 3 g/día en adulto mayor, bajo peso, hepatopatía o abuso de alcohol)',
+    'Antiespasmódico: N-butilbromuro de hioscina 1 tab c/6-8 h VO por 3-5 días (usar precaución en adultos mayores)'
+  ],
+  pasoVO: {
+    titulo: 'Paso a vía oral en ITU sistémica con pruebas de sensibilidad (pág. 7): debe hacerse siempre que sea posible, si se cumplen todos los criterios',
+    criterios: ['Hay tolerancia a la vía oral', 'No hay problemas para la absorción de medicamentos',
+      'No hay ninguna contraindicación para el uso de la vía oral', 'El microorganismo es sensible a alguno de los antibióticos orales indicados',
+      'No existen condiciones que afecten la adherencia al tratamiento oral'],
+    sino: 'Si no se dan, ajustar el tratamiento antibiótico IV según el perfil de sensibilidad del microorganismo',
+    pag6: 'Pasar a VO cuando exista mejoría, estabilidad, control del foco y una opción susceptible adecuada (pág. 6)'
+  },
+  noMejoria: { titulo: '¿No hay mejoría? Reevaluar (pág. 6)',
+    items: ['Adherencia y exposición al fármaco', 'Resistencia o antibiótico inactivo', 'Obstrucción o absceso', 'Control del foco y diagnóstico alternativo'] },
+  lugar: {
+    regla: 'Definir el lugar de atención según gravedad, control del foco, tolerancia oral y seguimiento (pág. 6)',
+    ambulatorio: 'AMBULATORIO, CON ANTIBIÓTICOS VO (ITU localizada con estabilidad clínica)',
+    casa: 'SALUD EN CASA, CON ANTIBIÓTICOS IV (ITU sistémica con estabilidad clínica)',
+    hospital: 'HOSPITALARIO, CON ANTIBIÓTICOS IV',
+    bacteriuria: 'AMBULATORIO: la bacteriuria asintomática solo se trata en embarazo o antes de procedimientos urológicos con lesión de mucosa',
+    cronica: 'Urosepsis y prostatitis crónica: ante choque o disfunción orgánica remitir a manejo hospitalario; no iniciar tratamiento prolongado sin confirmación microbiológica (pág. 6)',
+    hospitalCriterios: { choque: 'choque', disfuncion: 'disfunción orgánica', hipotension: 'deterioro hemodinámico/hipoperfusión',
+      deterioro: 'deterioro clínico', retencion: 'signos de retención u obstrucción (obstrucción infectada)',
+      lra: 'sospecha de lesión renal aguda', intolvo: 'intolerancia a la vía oral', urosepsis: 'urosepsis' }
+  },
+  ancianos: [
+    'No tratar la bacteriuria asintomática de rutina',
+    'Ante delirium, caídas, deterioro funcional, inapetencia o incontinencia nueva, buscar otras causas antes de atribuirlos a ITU',
+    'Valorar función renal, hidratación, fragilidad, estado funcional/cognitivo, polifarmacia, interacciones y red de apoyo',
+    'Individualizar tratamiento y lugar de atención según gravedad, situación clínica y objetivos de cuidado',
+    'La edad avanzada por sí sola no justifica ampliar el espectro ni prolongar el tratamiento antimicrobiano',
+    'Usar fluoroquinolonas solo cuando estén indicadas, considerando susceptibilidad, interacciones y riesgo de eventos adversos'
+  ],
+  recurrente: {
+    definicion: 'ITU recurrente: ≥3 episodios en 12 meses o ≥2 en 6 meses',
+    recaida: 'Recaída: mismo microorganismo en las 2 semanas posteriores al tratamiento',
+    reinfeccion: 'Reinfección: otro microorganismo, o el mismo después de 2 semanas',
+    manejo: ['Confirmar microbiológicamente y evaluar persistencia, recaída o reinfección',
+      'Revisar cultivos previos, susceptibilidad, exposición a antibióticos y factores anatómicos o funcionales',
+      'Evitar cursos repetidos sin investigar la causa o un diagnóstico alternativo',
+      'En permanentes y paliativos, revisar antecedentes y riesgo de microorganismos multirresistentes',
+      'Valorar fragilidad, función renal, interacciones, tolerancia oral y posibilidad de seguimiento',
+      'No pedir urocultivo de control si hay resolución clínica, salvo indicación específica'],
+    pag: 6
+  },
+  genitourinario: 'En persona de sexo biológico femenino en menopausia y en hombre trans en tratamiento con testosterona, tener presente el síndrome genitourinario (pág. 2)',
+
+  sindromes: {
+    cistitis: {
+      nombre: 'ITU LOCALIZADA / CISTITIS', dx: 'ITU localizada / cistitis', pag: '1, 3 y 4',
+      sospecha: 'Disuria, urgencia, frecuencia o dolor suprapúbico, sin síntomas sistémicos. Descartar causas vaginales, uretrales o presentación atípica',
+      clinico: 'Diagnóstico clínico',
+      cintilla: 'Cintilla urinaria como apoyo diagnóstico solo si la clínica no es concluyente',
+      uaGram: ['ua_gram', 'Uroanálisis y coloración de Gram (hay duda diagnóstica, factores de riesgo o presentación atípica; interpretar siempre junto con los síntomas y hallazgos clínicos)'],
+      urocultivo: ['uroc', 'Urocultivo (presentación atípica, recurrencia, fracaso o riesgo de resistencia)'],
+      noRutina: 'No se solicitan ayudas diagnósticas de rutina (cistitis típica, primer episodio de cistitis sin alarma o bacteriuria asintomática)',
+      ayudas: [],
+      esquemas: [
+        ituE('unico', 'ITU localizada / cistitis', '1ª línea', 'Nitrofurantoína', '100 mg c/6 h', 'VO', '5 días', ['Evitar con TFG <30 mL/min'], 4, { nitro: true }),
+        ituE('unico', 'ITU localizada / cistitis', '2ª línea', 'Cefalexina', '500 mg c/6 h', 'VO', '5 días', ['Si no hay alternativas preferentes o según susceptibilidad'], 4)
+      ],
+      seguimiento: ['Reevaluar si persisten, empeoran o aparecen síntomas sistémicos']
+    },
+    pielonefritis: {
+      nombre: 'ITU SISTÉMICA / PIELONEFRITIS', dx: 'ITU sistémica / pielonefritis', pag: '1 y 4',
+      sospecha: 'Fiebre o hipotermia, escalofríos, dolor lumbar/flanco, sensibilidad costovertebral, náuseas/vómitos; con o sin síntomas urinarios bajos. Buscar obstrucción, litiasis, absceso, sepsis o necesidad de control del foco',
+      ayudas: [['ua', 'Uroanálisis'], ['gram', 'Coloración de Gram'], ['uroc', 'Urocultivo'],
+        ['funcion', 'Función renal siempre (define antibiótico y dosis)'], ['pcr', 'PCR'], ['otros', 'Otros según clínica'],
+        ['imagen', 'Imagen si hay sospecha de obstrucción o complicación']],
+      esquemas: [
+        ituE('sin', 'Adulto sin comorbilidades ni complicaciones', '1ª línea', 'Ceftriaxona', '2 g c/24 h', 'IV', '7 días', [], 4),
+        ituE('sin', 'Adulto sin comorbilidades ni complicaciones', '2ª línea', 'Amikacina', '15 mg/kg c/24 h', 'IV', '7 días',
+          ['Dosificar por peso y función renal', 'Vigilar creatinina (nefro/ototoxicidad)'], 4, { mgkg: 15 }),
+        ituE('sin', 'Adulto sin comorbilidades ni complicaciones', '3ª línea', 'Ampicilina/sulbactam', '3 g cada 8 h', 'IV', '7 días',
+          ['Decisión según resultado de Gram'], 4),
+        ituE('blee', 'Riesgo de BLEE', '1ª línea', 'Ertapenem', '1 g c/24 h', 'IV', '7 días',
+          ['Ajustar según función renal y lineamientos PROA'], 4, { ertapenem: true }),
+        // errata en guía pág.4: "15/mg/kg/" -> 15 mg/kg
+        ituE('blee', 'Riesgo de BLEE', '2ª línea', 'Amikacina', '15 mg/kg c/24 h', 'IV', '7 días',
+          ['Ajustar según función renal y lineamientos PROA'], 4, { mgkg: 15 }),
+        ituE('pseudo', 'Riesgo de P. aeruginosa', '1ª línea', 'Cefepime', '2 g c/8 h', 'IV', '7 días', ['Ajustar a función renal'], 4),
+        ituE('pseudo', 'Riesgo de P. aeruginosa', '2ª línea', 'Meropenem', '1 g c/8 h', 'IV', '7 días', ['Ajustar a función renal'], 4)
+      ],
+      seguimiento: ['Reevaluar a las 48-72 h, o antes si hay deterioro', 'Revisar cultivo y antibiograma para ajustar o desescalar si es posible'],
+      notas: ['Ante deterioro clínico, ausencia de mejoría en 48-72 horas o sospecha de obstrucción o complicación, reevaluar el diagnóstico, el tratamiento y la necesidad de control del foco (pág. 4)']
+    },
+    cateter: {
+      nombre: 'ITU ASOCIADA A CATÉTER', dx: 'ITU asociada a catéter', pag: '1, 3 y 5',
+      sospecha: 'ITU en persona con catéter actual o retirado en las últimas 48 h, sin otra explicación',
+      ayudas: [['uroc', 'Urocultivo bien tomado (no de la bolsa recolectora)'], ['hemograma', 'Hemograma'], ['bun', 'BUN'],
+        ['creat', 'Creatinina'], ['otros', 'Otros estudios según gravedad']],
+      duracionGeneral: '7 días',
+      esquemas: [
+        ituE('sin', 'Sin riesgo de BLEE ni de P. aeruginosa', '1ª línea', 'Ceftriaxona', '2 g c/24 h', 'IV', null, [], 5),
+        ituE('sin', 'Sin riesgo de BLEE ni de P. aeruginosa', '2ª línea', 'Amikacina', '15 mg/kg c/24 h', 'IV', null, ['Validar función renal'], 5, { mgkg: 15 }),
+        ituE('sin', 'Sin riesgo de BLEE ni de P. aeruginosa', '3ª línea', 'Ampicilina/sulbactam', '3 g c/8 h', 'IV', null,
+          ['Si la epidemiología local lo respalda', 'Decisión según resultado de Gram'], 5),
+        { g: 'blee', ref: 'pielonefritis', grupo: 'Riesgo de BLEE (ver esquema de pielonefritis)', pag: 5 },
+        ituE('pseudo', 'Riesgo de P. aeruginosa', '1ª línea', 'Cefepime', '2 g c/8 h', 'IV', null, [], 5),
+        ituE('pseudo', 'Riesgo de P. aeruginosa', '2ª línea', 'Meropenem', '1 g c/8 h', 'IV', null, [], 5)
+      ],
+      consideraciones: ['Reevaluar necesidad de continuidad de cateterismo vesical', 'Tomar muestras para urocultivo con técnica aséptica según indicaciones', 'Tratamiento intravenoso por 7 días'],
+      seguimiento: ['Orina turbia, olor, piuria o bacteriuria aisladas NO confirman ITU asociada a catéter']
+    },
+    prostatitisAguda: {
+      nombre: 'PROSTATITIS BACTERIANA AGUDA', dx: 'Prostatitis bacteriana aguda', pag: '1 y 5',
+      sospecha: 'Inicio súbito (<3 meses) con síntomas urinarios, fiebre y dolor pélvico, perineal o genital. Próstata dolorosa',
+      ayudas: [['ua', 'Uroanálisis'], ['gram', 'Coloración de Gram'], ['uroc', 'Urocultivo'], ['hemoc', 'Hemocultivos según gravedad'],
+        ['imagen', 'Imagen si hay sospecha de absceso o mala evolución'], ['masaje', 'NO realizar masaje prostático']],
+      duracionGeneral: '10-14 días',
+      duracionNota: 'iniciando intravenoso y rotando a oral dirigido por aislamiento y clínica del paciente',
+      esquemas: [
+        ituE('sin', 'Parenteral', '1ª línea', 'Ceftriaxona', '2 g c/24 h', 'IV (parenteral)', null, [], 5),
+        ituE('sin', 'Parenteral', '2ª línea', 'Amikacina', '15 mg/kg c/24 h', 'IV (parenteral)', null, [], 5, { mgkg: 15 }),
+        ituE('sin', 'Parenteral', '3ª línea', 'Ampicilina/sulbactam', '3 g c/8 h', 'IV (parenteral)', null, ['Decisión según resultado de Gram'], 5),
+        { g: 'blee', ref: 'pielonefritis', grupo: 'Riesgo de BLEE (ver esquema de pielonefritis)', pag: 5 },
+        ituE('pseudo', 'Riesgo de P. aeruginosa', '1ª línea', 'Cefepime', '2 g c/8 h', 'IV', null, [], 5),
+        ituE('pseudo', 'Riesgo de P. aeruginosa', '2ª línea', 'Meropenem', '1 g c/8 h', 'IV', null, [], 5)
+      ],
+      transicionOral: { titulo: 'Transición oral dirigida (por aislamiento y clínica del paciente)', pag: 5,
+        items: ['Ciprofloxacino 500 mg cada 12 h', 'Levofloxacino 500 mg cada 24 h', 'Trimetoprim/sulfametoxazol 160/800 mg cada 12 h'] },
+      notas: ['No realizar masaje prostático (págs. 2 y 5)'],
+      seguimiento: ['Reevaluar si los síntomas persisten, empeoran o aparecen manifestaciones sistémicas']
+    },
+    prostatitisCronica: {
+      nombre: 'PROSTATITIS BACTERIANA CRÓNICA', dx: 'Prostatitis bacteriana crónica', pag: '1, 5 y 6',
+      sospecha: 'Crónica persistente: síntomas urinarios o ITU recurrentes por el mismo microorganismo durante ≥3 meses, con evidencia microbiológica',
+      avisoDolor: 'El dolor pélvico ≥3 meses NO confirma por sí solo etiología bacteriana',
+      noIniciar: 'No iniciar tratamiento prolongado sin confirmación microbiológica razonable',
+      ayudas: [['uroc', 'Urocultivo'], ['confirm', 'Confirmación microbiológica']],
+      esquemas: [
+        ituE('unico', 'Dirigido según aislamiento susceptible', '1ª línea', 'Ciprofloxacino', '500 mg c/12 h', 'VO', '6 semanas (habitualmente)', [], 5),
+        ituE('unico', 'Dirigido según aislamiento susceptible', '2ª línea', 'Levofloxacino', '500 mg c/24 h', 'VO', '6 semanas (habitualmente)', [], 5),
+        ituE('unico', 'Dirigido según aislamiento susceptible', '3ª línea', 'TMP/SMX', '160/800 mg c/12 h', 'VO', '6 semanas (habitualmente)', [], 5)
+      ],
+      seguimiento: ['Reevaluar si los síntomas persisten, empeoran o aparecen manifestaciones sistémicas']
+    },
+    urosepsis: {
+      nombre: 'UROSEPSIS', dx: 'Urosepsis', pag: '1, 5 y 6',
+      sospecha: 'Infección urinaria con disfunción orgánica aguda, deterioro hemodinámico o choque. Requiere manejo urgente de la sepsis y búsqueda de un foco urinario susceptible de intervención',
+      ayudas: [['ua', 'Uroanálisis'], ['gram', 'Coloración de Gram'], ['hemoc', 'Hemocultivo aerobio (2 muestras)'],
+        ['gaso', 'Gases arteriales'], ['lactato', 'Lactato'], ['bili', 'Bilirrubinas total y directa']],
+      duracionGeneral: null,
+      esquemas: [
+        ituE('sin', 'Sin choque, sin riesgo de BLEE ni P. aeruginosa', '1ª línea', 'Ceftriaxona', '2 g c/24 h', 'IV', null, [], 5),
+        ituE('sin', 'Sin choque, sin riesgo de BLEE ni P. aeruginosa', '2ª línea', 'Meropenem', '1 g c/8 h', 'IV', null, [], 5),
+        ituE('sin', 'Sin choque, sin riesgo de BLEE ni P. aeruginosa', '3ª línea', 'Piperacilina/tazobactam', '4,5 g c/6 h', 'IV', null, [], 5),
+        ituE('choque', 'Con choque', '—', 'Meropenem', '2 g cada 8 h', 'IV', null, [], 5),
+        ituE('pseudo', 'Riesgo de Pseudomonas', '1ª línea', 'Cefepime', '2 g c/8 h', 'IV', null, [], 5),
+        ituE('pseudo', 'Riesgo de Pseudomonas', '2ª línea', 'Meropenem', '1 g c/8 h', 'IV', null, [], 5),
+        ituE('blee', 'Riesgo de BLEE', '1ª línea', 'Meropenem', '1 g c/8 h', 'IV', null, [], 5),
+        ituE('blee', 'Riesgo de BLEE', '2ª línea', null, null, null, null, [], null, { ne: true })
+      ],
+      consideraciones: ['Iniciar tratamiento IV oportuno según gravedad y riesgo de resistencia', 'Duración en días: ' + ITU_NE,
+        'Remisión a manejo hospitalario en servicio de complejidad según estado de la persona'],
+      seguimiento: ['Monitorización estrecha y reevaluación continua de perfusión, función orgánica, respuesta antimicrobiana y control del foco']
+    },
+    bacteriuriaAsintomatica: {
+      nombre: 'BACTERIURIA ASINTOMÁTICA', dx: 'Bacteriuria asintomática', pag: '1 y 6',
+      sospecha: 'Bacterias en orina sin síntomas. No tratar de rutina',
+      noTratar: 'No tratar de rutina',
+      excepcion: 'Tratar solo en embarazo o antes de procedimientos urológicos con lesión de mucosa; esquema: ' + ITU_NE,
+      noTratarMayores: 'No tratar bacteriuria asintomática de rutina en personas mayores, institucionalizadas o con catéter',
+      ayudas: [], esquemas: [], seguimiento: []
+    }
+  }
+};
+
+// ---------- Funciones puras ----------
+function ituSintomasUrinarios(d) { return ITU_GUIA.sintomas.bajos.some(x => d.s[x.id]); }
+function ituSistemicos(d) {
+  const s = d.s;
+  return !!(s.fiebre || s.hipotermia || s.lumbar || s.nauseas || s.deterioro || d.puno);
+}
+function ituHayFactores(d) { return !!(d.adv.length || d.fra.length || d.res.length || d.rec12 || d.rec6); }
+
+function ituClasificar(d) {
+  const G = ITU_GUIA, s = d.s, M = G.msg;
+  const c = { clave: 'nc', nombre: 'NO CLASIFICABLE CON LOS DATOS INGRESADOS', dx: '', etiquetas: [], avisos: [],
+    fuera: false, motivoFuera: '', tipo: null, choque: false, sistemico: false, sospechaCronica: false };
+  const urinarios = ituSintomasUrinarios(d), sist = ituSistemicos(d);
+  const cateter = d.cateter !== 'NO';
+  const anySint = Object.keys(s).some(k => s[k]);
+  const recurrente = !!(d.rec12 || d.rec6);
+
+  if (d.embarazo === 'CONFIRMADO' || !d.mayor18) {
+    c.fuera = true; c.clave = 'fuera'; c.nombre = M.fuera.toUpperCase();
+    c.motivoFuera = d.embarazo === 'CONFIRMADO' ? 'EMBARAZO CONFIRMADO' : 'NO SE MARCÓ ≥18 AÑOS';
+    c.avisos.push(M.fuera);
+    return c;
+  }
+  if (d.embarazo === 'POSIBLE') c.avisos.push(M.embarazoPosible);
+  if (s.secrecion) c.avisos.push(M.secrecion);
+  if (s.conciencia) c.avisos.push(M.conciencia);
+  if (s.fiebre && !urinarios) c.avisos.push(M.fiebreSinUrinarios);
+  const prostDatos = d.sexo === 'FEMENINO' && (s.pelvico || (d.evol === '≥3 MESES' && d.prostConfirm));
+  if (prostDatos) c.avisos.push(M.prostFemenino);
+  const catCandidato = cateter && (urinarios || sist || s.pelvico);
+  if (catCandidato && !d.catSinotra) c.avisos.push(M.sinOtraExplicacion);
+
+  const set = (clave, nombre, tipo, sistemico) => { c.clave = clave; c.nombre = nombre; c.tipo = tipo; c.sistemico = !!sistemico; c.dx = nombre; };
+  const masc = d.sexo === 'MASCULINO';
+  const sistProst = !!(s.fiebre || s.hipotermia || s.nauseas || s.deterioro);
+
+  if (d.choque) { set('urosepsis_choque', 'UROSEPSIS CON CHOQUE', 'urosepsis', true); c.choque = true; }
+  else if (d.disfuncion || d.hipotension) set('urosepsis', 'UROSEPSIS SIN CHOQUE', 'urosepsis', true);
+  else if (catCandidato && d.catSinotra) set('cateter', G.sindromes.cateter.nombre, 'cateter', true);
+  else if (masc && d.evol === '≥3 MESES' && (urinarios || recurrente)) {
+    if (d.prostConfirm) set('prost_cronica', G.sindromes.prostatitisCronica.nombre, 'prostatitisCronica', false);
+    else { set('prost_cronica_sosp', 'SOSPECHA DE PROSTATITIS CRÓNICA', 'prostatitisCronica', false); c.sospechaCronica = true; c.dx = 'Sospecha de prostatitis bacteriana crónica'.toUpperCase(); }
+  }
+  else if (masc && d.evol === '<3 MESES' && urinarios && s.pelvico && sistProst) set('prost_aguda', G.sindromes.prostatitisAguda.nombre, 'prostatitisAguda', true);
+  else if (sist) set('pielonefritis', G.sindromes.pielonefritis.nombre, 'pielonefritis', true);
+  else if (urinarios) set('cistitis', G.sindromes.cistitis.nombre, 'cistitis', false);
+  else if (!anySint && d.bacteriuria) set('bacteriuria', G.sindromes.bacteriuriaAsintomatica.nombre, 'bacteriuriaAsintomatica', false);
+
+  if (c.tipo === 'urosepsis') {
+    if (cateter) c.etiquetas.push('ASOCIADA A CATÉTER');
+    if (masc && s.pelvico) c.etiquetas.push('CON DATOS DE PROSTATITIS');
+  }
+  if (c.clave === 'prost_cronica' || c.clave === 'prost_cronica_sosp') {
+    c.avisos.push(G.sindromes.prostatitisCronica.avisoDolor);
+    if (c.sospechaCronica) c.avisos.push(G.sindromes.prostatitisCronica.noIniciar);
+  }
+  if (c.tipo === 'pielonefritis' && d.riesgo === 'sin' && (d.adv.length || d.fra.length)) c.avisos.push(M.comorbilidadesSinRiesgo);
+  if (d.res.length) c.avisos.push(M.resistencia);
+  if (recurrente) {
+    c.etiquetas.push('ITU RECURRENTE' + (d.confirmado === 'SÍ' && d.recaida && d.recaida !== '—' ? ' (' + d.recaida + ')' : ''));
+  }
+  if (c.clave === 'nc' && d.bacteriuria && anySint) c.avisos.push('Bacteriuria marcada con síntomas presentes: no corresponde a bacteriuria asintomática');
+  return c;
+}
+
+// Devuelve las ayudas diagnósticas a solicitar: { items:[texto], uroc:bool, rutina:bool, muestra:[texto], tomar:bool }
+function ituEstudios(d, c) {
+  const G = ITU_GUIA, out = { items: [], notas: [], uroc: false, rutina: false, muestra: [], tomar: false };
+  if (c.fuera || !c.tipo) return out;
+  const vistos = {};
+  const add = a => { if (!a || vistos[a[0]]) return; vistos[a[0]] = 1; if (a[0] === 'masaje') { out.notas.push(a[1]); return; } out.items.push(a[1]); if (a[0] === 'uroc') out.uroc = true; };
+  const sind = G.sindromes[c.tipo], s = d.s;
+  const grave = d.hipotension || d.disfuncion || d.choque || s.deterioro;
+  if (c.tipo === 'cistitis') {
+    if (!ituHayFactores(d) && !s.secrecion) {
+      out.rutina = true;
+      out.items.push(sind.noRutina); out.items.push(sind.cintilla);
+    } else {
+      out.items.push(sind.clinico); out.items.push(sind.cintilla); add(sind.uaGram);
+      if (d.rec12 || d.rec6 || d.fra.length || d.res.length || s.secrecion) add(sind.urocultivo);
+    }
+    if (d.deshidratacion || d.lra || d.intolvo) { out.rutina = false; out.items = out.items.filter(x => x !== sind.noRutina); G.labSistemico.items.forEach(add); }
+  } else if (c.tipo === 'bacteriuriaAsintomatica') {
+    out.rutina = true;
+  } else {
+    sind.ayudas.forEach(add);
+    const criterioLab = c.sistemico || grave || d.deshidratacion || d.lra || d.intolvo;
+    if (criterioLab && c.tipo !== 'prostatitisCronica') G.labSistemico.items.forEach(add);
+    if (c.tipo === 'urosepsis' || d.critico || grave) add(G.hemocultivos);
+    const eco = c.sistemico || d.retencion || d.lra || d.cateter !== 'NO' ||
+      ['obstruccion', 'litiasis', 'hidronefrosis', 'residuo', 'anatomicas', 'dispositivos'].some(k => d.adv.includes(k));
+    const tac = c.sistemico || ['hidronefrosis', 'litiasis'].some(k => d.adv.includes(k)) || grave || d.fra.includes('absceso');
+    if (eco) add(G.imagen.eco);
+    if (tac) add(G.imagen.tac);
+  }
+  if (out.uroc) {
+    out.muestra.push(G.muestraOrina.base);
+    if (d.cateter !== 'NO') out.muestra.push(G.muestraOrina.cateter);
+  }
+  out.tomar = !!(c.sistemico || c.tipo === 'urosepsis');
+  return out;
+}
+
+// Opciones de esquema [{label, e}] según clasificación y grupo de riesgo elegido por el médico.
+function ituEsquemas(c, riesgo) {
+  const G = ITU_GUIA;
+  if (c.fuera || !c.tipo) return [];
+  if (c.tipo === 'bacteriuriaAsintomatica' || c.clave === 'prost_cronica_sosp') return [];
+  const sind = G.sindromes[c.tipo];
+  const grupos = c.tipo === 'urosepsis'
+    ? (c.choque ? (riesgo === 'sin' ? ['choque'] : ['choque', riesgo]) : [riesgo])
+    : (c.tipo === 'cistitis' || c.tipo === 'prostatitisCronica' ? ['unico'] : [riesgo]);
+  const res = [];
+  grupos.forEach(g => {
+    sind.esquemas.filter(e => e.g === g).forEach(e => {
+      if (e.ref) {
+        G.sindromes[e.ref].esquemas.filter(x => x.g === e.gRef || x.g === e.g).forEach(x => {
+          res.push(Object.assign({}, x, { grupo: e.grupo, duracion: sind.duracionGeneral || x.duracion, pag: e.pag + ' (ref. pág. ' + x.pag + ')' }));
+        });
+      } else {
+        res.push(Object.assign({}, e, { duracion: e.duracion || sind.duracionGeneral || null }));
+      }
+    });
+  });
+  return res.map(e => ({ e: e, label: e.ne ? (e.grupo + ' – ' + e.linea + ' – ' + G.msg.neCompleto)
+    : (e.grupo + ' – ' + e.linea + ' – ' + e.farmaco + ' ' + e.dosis) }));
+}
+
+function ituNum(v) { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : null; }
+
+function ituTextoEsquema(e, peso) {
+  if (e.ne) return e.linea + ' (' + e.grupo + '): ' + ITU_GUIA.msg.neCompleto;
+  let t = e.farmaco + ' ' + e.dosis;
+  if (e.mgkg) t += ' (' + (peso > 0 ? e.mgkg + ' mg/kg × ' + peso + ' kg = ' + (Math.round(e.mgkg * peso * 10) / 10) + ' mg' : ITU_GUIA.amikacinaSinPeso) + ')';
+  t += ' vía ' + e.via;
+  t += e.duracion ? ' por ' + e.duracion : ' – duración: ' + ITU_NE;
+  return t;
+}
+
+function ituLugar(d, c) {
+  const L = ITU_GUIA.lugar, C = L.hospitalCriterios, crit = [];
+  if (c.tipo === 'urosepsis') crit.push(C.urosepsis);
+  if (d.choque) crit.push(C.choque);
+  if (d.disfuncion) crit.push(C.disfuncion);
+  if (d.hipotension) crit.push(C.hipotension);
+  if (d.s.deterioro) crit.push(C.deterioro);
+  if (d.retencion) crit.push(C.retencion);
+  if (d.lra) crit.push(C.lra);
+  if (d.intolvo) crit.push(C.intolvo);
+  const l = [L.regla];
+  if (crit.length) l.push('CRITERIOS DE ATENCIÓN HOSPITALARIA PRESENTES: ' + crit.join('; ') + ' → ' + L.hospital);
+  else if (c.tipo === 'cistitis') l.push(L.ambulatorio);
+  else if (c.tipo === 'bacteriuriaAsintomatica') l.push(L.bacteriuria);
+  else if (c.sistemico) l.push('SI HAY ESTABILIDAD CLÍNICA: ' + L.casa);
+  if (c.tipo === 'urosepsis' || c.tipo === 'prostatitisCronica') l.push(L.cronica);
+  return l;
+}
+
+function ituGenerarTextos(d, c, esq) {
+  const G = ITU_GUIA, M = G.msg, U = x => String(x == null ? '' : x).toUpperCase();
+  const li = arr => arr.map(x => '- ' + U(x));
+  const ea = ['ENFERMEDAD ACTUAL:'], an = ['ANÁLISIS:'], plan = ['PLAN:'];
+
+  // ---- ENFERMEDAD ACTUAL ----
+  const todos = G.sintomas.bajos.concat(G.sintomas.altos);
+  const sint = todos.filter(x => d.s[x.id]).map(x => x.t);
+  ea.push('CUADRO CLÍNICO DE EVOLUCIÓN ' + U(d.evol) + ' ' + (sint.length ? 'CONSISTENTE EN ' + U(sint.join(', ')) : 'SIN SÍNTOMAS MARCADOS') + '.');
+  const hall = G.examen.filter(x => d[x.id]).map(x => x.t);
+  if (hall.length) ea.push('HALLAZGOS: ' + U(hall.join(', ')) + '.');
+  const sv = [];
+  if (d.pas || d.pad) sv.push('PA ' + U(d.pas || '—') + '/' + U(d.pad || '—') + ' MMHG');
+  if (d.fc) sv.push('FC ' + U(d.fc)); if (d.fr) sv.push('FR ' + U(d.fr)); if (d.temp) sv.push('T ' + U(d.temp) + ' °C');
+  if (sv.length) ea.push('SIGNOS VITALES: ' + sv.join(', '));
+  const dat = ['SEXO BIOLÓGICO ' + d.sexo];
+  if (d.pesoTxt) dat.push('PESO ' + U(d.pesoTxt) + ' KG');
+  if (d.tfg) dat.push('TFG ' + U(d.tfg) + ' ML/MIN'); if (d.creat) dat.push('CREATININA ' + U(d.creat) + ' MG/DL');
+  if (d.albumina) dat.push('ALBÚMINA ' + U(d.albumina) + ' G/DL');
+  ea.push(dat.join(', '));
+  ea.push('CATÉTER URINARIO: ' + d.cateterTxt + (d.cateter !== 'NO' && d.catSinotra ? ', SIN OTRA EXPLICACIÓN PARA LA ITU' : ''));
+  const ctx = [];
+  if (d.adultoMayor) ctx.push('ADULTO MAYOR'); if (d.critico) ctx.push('ENFERMEDAD CRÍTICA');
+  if (ctx.length) ea.push(ctx.join(', '));
+  if (d.ant) ea.push('ANTECEDENTES: ' + U(d.ant));
+  ea.push('ALERGIAS: ' + (d.alergias ? U(d.alergias) : 'NIEGA'));
+  ea.push('EMBARAZO: ' + d.embarazo);
+
+  // ---- ANÁLISIS ----
+  an.push('CLASIFICACIÓN SEGÚN GUÍA G-ALL138 SURA (NOV 2026): ' + c.nombre + (c.etiquetas.length ? ' – ' + c.etiquetas.join(' – ') : ''));
+  if (c.fuera) {
+    an.push('MOTIVO: ' + c.motivoFuera + '. LA GUÍA APLICA A ' + U(G.alcance) + '.');
+    c.avisos.forEach(a => an.push('AVISO: ' + U(a)));
+    plan.push(U(M.sinEsquema) + ' (' + U(M.fuera) + ').');
+    return { ea: ea.join('\n'), an: an.join('\n'), plan: plan.join('\n') };
+  }
+  if (c.tipo) an.push('DIAGNÓSTICO PROBABLE: ' + U(c.dx) + '.');
+  const nomF = (cat, ids, extra) => G.factores[cat].items.filter(x => ids.includes(x.id)).map(x => x.t).concat(extra || []);
+  const advN = nomF('adv', d.adv, d.embarazo === 'POSIBLE' ? ['Embarazo (posible)'] : []);
+  an.push('FACTORES DE RIESGO DE EVOLUCIÓN ADVERSA PRESENTES: ' + (advN.length ? U(advN.join('; ')) : 'NINGUNO MARCADO'));
+  an.push('FACTORES DE RIESGO DE FRACASO TERAPÉUTICO PRESENTES: ' + (d.fra.length ? U(nomF('fra', d.fra).join('; ')) : 'NINGUNO MARCADO'));
+  an.push('FACTORES DE RIESGO DE MICROORGANISMO RESISTENTE PRESENTES: ' + (d.res.length ? U(nomF('res', d.res).join('; ')) : 'NINGUNO MARCADO'));
+  an.push('AVISO: ' + U(G.avisoFactores));
+  c.avisos.forEach(a => an.push('AVISO: ' + U(a)));
+  const sind = c.tipo ? G.sindromes[c.tipo] : null;
+  if (sind && sind.notas) sind.notas.forEach(n => an.push('AVISO: ' + U(n)));
+  if (d.rec12 || d.rec6) {
+    an.push(U(G.recurrente.definicion + '. ' + G.recurrente.recaida + '. ' + G.recurrente.reinfeccion) + '.');
+    G.recurrente.manejo.forEach(m => an.push('- ' + U(m)));
+  }
+  if (c.tipo === 'bacteriuriaAsintomatica') {
+    an.push('AVISO: ' + U(sind.noTratar + '. ' + sind.excepcion));
+    an.push('AVISO: ' + U(sind.noTratarMayores));
+  }
+  if (d.adultoMayor) { an.push('RECOMENDACIONES PARA LA ATENCIÓN EN ANCIANOS (PÁG. 3):'); G.ancianos.forEach(m => an.push('- ' + U(m))); }
+  if (d.sexo === 'FEMENINO') an.push('AVISO: ' + U(G.genitourinario));
+  an.push('AVISO: ' + U(G.clasificarBien));
+  if (d.alergias) an.push('AVISO: ' + U(M.alergia));
+
+  // ---- PLAN ----
+  const sel = esq && esq.sel ? esq.sel.e : null;
+  const opciones = esq ? esq.opciones : [];
+  const confirmado = d.confirmado === 'SÍ';
+  const lineasEsquema = () => {
+    if (!c.tipo || c.tipo === 'bacteriuriaAsintomatica') return;
+    if (c.tipo === 'prostatitisCronica' && (c.sospechaCronica || !confirmado)) { plan.push(U(G.sindromes.prostatitisCronica.noIniciar) + '. ' + U('Esquema: ' + ITU_NE) + '.'); return; }
+    if (!sel) { plan.push(U(M.sinEsquema) + '.'); return; }
+    const pre = confirmado ? 'ESQUEMA SELECCIONADO' : 'TRATAMIENTO EMPÍRICO MIENTRAS TANTO';
+    plan.push(pre + ' (' + U(sel.grupo) + ', ' + U(sel.linea) + '): ' + U(ituTextoEsquema(sel, d.peso)) + (sel.pag ? ' [GUÍA PÁG. ' + sel.pag + ']' : ''));
+    (sel.avisos || []).forEach(a => plan.push('AVISO: ' + U(a)));
+    if (sel.nitro && d.tfg && ituNum(d.tfg) !== null && ituNum(d.tfg) < 30) plan.push('AVISO: ' + U(G.nitrofurantoinaTfg));
+    if (sel.ertapenem) {
+      plan.push('AVISO: ' + U(G.ertapenemCaja));
+      if (d.albumina && ituNum(d.albumina) !== null && ituNum(d.albumina) <= 2.5) plan.push('AVISO: ' + U(G.ertapenemAlbumina + ' (' + d.albumina + ' g/dL)'));
+      if (d.critico) plan.push('AVISO: ' + U(G.ertapenemCritico));
+    }
+    if (c.tipo === 'urosepsis' && c.choque && d.riesgo !== 'sin') plan.push('AVISO: ' + U(M.choqueYriesgo));
+    const otros = opciones.filter(o => o.e !== sel && o.e.grupo === sel.grupo);
+    if (otros.length) plan.push('OTRAS LÍNEAS DEL MISMO GRUPO: ' + otros.map(o => U(o.e.ne ? (o.e.linea + ': ' + M.neCompleto) : (o.e.linea + ': ' + ituTextoEsquema(o.e, d.peso)))).join(' | '));
+    if (c.choque && d.riesgo !== 'sin') plan.push('ESQUEMAS DISPONIBLES (ELIGE EL MÉDICO): ' + opciones.map(o => U(o.label)).join(' | '));
+    plan.push('AVISO: ' + U(M.ajusteRenal) + '.');
+    if (sind.transicionOral) plan.push(U(sind.transicionOral.titulo) + ' (PÁG. ' + sind.transicionOral.pag + '): ' + sind.transicionOral.items.map(U).join('; ') + '. DURACIÓN TOTAL: ' + U(sind.duracionGeneral) + ', ' + U(sind.duracionNota) + '.');
+    if (sind.consideraciones) sind.consideraciones.forEach(x => plan.push('- ' + U(x)));
+  };
+
+  const comunes = () => {
+    sind && sind.seguimiento && sind.seguimiento.forEach(x => plan.push('SEGUIMIENTO: ' + U(x) + '.'));
+    plan.push(U(G.seguimientoGeneral) + '.');
+  };
+  const cierre = () => {
+    ituLugar(d, c).forEach(x => plan.push('LUGAR DE ATENCIÓN: ' + U(x)));
+    if (d.analgesia) { plan.push('MANEJO DEL DOLOR Y MALESTAR (PÁG. 4):'); G.analgesia.forEach(x => plan.push('- ' + U(x))); }
+    plan.push('SE EXPLICA A LA PERSONA, FAMILIA O CUIDADOR DIAGNÓSTICO, TRATAMIENTO, SIGNOS DE ALARMA Y RECOMENDACIONES GENERALES (PÁG. 4). ' + U(M.signosAlarma) + '.');
+  };
+
+  if (confirmado) {
+    const r = [];
+    if (d.lab.ua) r.push('UROANÁLISIS: ' + U(d.lab.ua));
+    if (d.lab.gram) r.push('GRAM: ' + U(d.lab.gram));
+    r.push('UROCULTIVO: ' + (d.lab.uroc ? U(d.lab.uroc) : 'SOLICITADO, PENDIENTE DE RESULTADO'));
+    if (d.lab.hemoc) r.push('HEMOCULTIVOS: ' + U(d.lab.hemoc));
+    if (d.lab.img) r.push('IMÁGENES: ' + U(d.lab.img));
+    plan.push('DIAGNÓSTICO CONFIRMADO POR LABORATORIO. RESULTADOS: ' + r.join('; ') + '.');
+    plan.push('AVISO: ' + U(G.noDiagnosticarSoloLab) + '.');
+    lineasEsquema();
+    if (c.tipo === 'bacteriuriaAsintomatica') plan.push(U(sind.noTratar) + '. ' + U(sind.excepcion) + '.');
+    if (c.tipo && c.tipo !== 'bacteriuriaAsintomatica') {
+      plan.push(U(M.antibiograma) + '.');
+      comunes();
+      if (c.sistemico || c.tipo === 'urosepsis' || c.tipo === 'prostatitisAguda') {
+        plan.push(U(G.pasoVO.titulo) + ':');
+        G.pasoVO.criterios.forEach(x => plan.push('- ' + U(x)));
+        plan.push(U(G.pasoVO.sino) + '. ' + U(G.pasoVO.pag6) + '.');
+        plan.push(U(G.noMejoria.titulo) + ': ' + G.noMejoria.items.map(U).join('; ') + '.');
+      }
+    } else if (c.tipo === 'bacteriuriaAsintomatica') comunes();
+    cierre();
+  } else {
+    if (c.tipo) {
+      plan.push('DIAGNÓSTICO CLÍNICO PROBABLE POR SÍNTOMAS: ' + U(c.dx) + '.');
+      const est = ituEstudios(d, c);
+      if (c.tipo === 'bacteriuriaAsintomatica') plan.push(U(sind.noTratar) + '. ' + U(sind.excepcion) + '.');
+      else {
+        plan.push(est.rutina ? 'AYUDAS DIAGNÓSTICAS:' : 'SE SOLICITA:'); est.items.forEach(x => plan.push('- ' + U(x)));
+        est.notas.forEach(x => plan.push(U(x) + '.'));
+        if (est.uroc) plan.push('UROCULTIVO: SOLICITADO, PENDIENTE DE RESULTADO');
+        est.muestra.forEach(x => plan.push(U(x) + '.'));
+        if (est.tomar) plan.push(U(G.tomarMuestras) + '.');
+        lineasEsquema();
+      }
+      comunes();
+    } else plan.push('NO CLASIFICABLE CON LOS DATOS INGRESADOS: COMPLETAR SÍNTOMAS Y HALLAZGOS.');
+    cierre();
+  }
+  return { ea: ea.join('\n'), an: an.join('\n'), plan: plan.join('\n') };
+}
+
+// ---------- Interfaz ----------
+let ITU_TEXTOS = { ea: '', an: '', plan: '' };
+const ITU_RIESGOS = { 'SIN RIESGO DE BLEE NI P. AERUGINOSA': 'sin', 'RIESGO DE BLEE': 'blee', 'RIESGO DE P. AERUGINOSA': 'pseudo' };
+
+function ituLeer() {
+  const G = ITU_GUIA;
+  const g = id => document.getElementById(id);
+  const v = id => { const e = g(id); return e ? String(e.value || '').trim() : ''; };
+  const ch = id => { const e = g(id); return !!(e && e.checked); };
+  const d = { s: {}, mayor18: ch('itu-mayor18'), adultoMayor: ch('itu-adultomayor'), sexo: v('itu-sexo') || 'MASCULINO',
+    embarazo: v('itu-embarazo') || 'NO', pesoTxt: v('itu-peso'), peso: ituNum(v('itu-peso')), tfg: v('itu-tfg'), creat: v('itu-creat'),
+    albumina: v('itu-albumina'), critico: ch('itu-critico'), evol: v('itu-evol') || '<3 MESES',
+    pas: v('itu-pas'), pad: v('itu-pad'), fc: v('itu-fc'), fr: v('itu-fr'), temp: v('itu-temp'),
+    cat: v('itu-cateter'), catSinotra: ch('itu-cat-sinotra'), rec12: ch('itu-rec12'), rec6: ch('itu-rec6'),
+    bacteriuria: ch('itu-bacteriuria'), prostConfirm: ch('itu-prost-confirm'), ant: v('itu-ant'), alergias: v('itu-alergias'),
+    confirmado: v('itu-confirmado') || 'NO', recaida: v('itu-recaida'), analgesia: ch('itu-analgesia'),
+    riesgo: ITU_RIESGOS[v('itu-riesgo')] || 'sin',
+    lab: { ua: v('itu-lab-ua'), gram: v('itu-lab-gram'), uroc: v('itu-lab-uroc'), hemoc: v('itu-lab-hemoc'), img: v('itu-lab-img') } };
+  G.sintomas.bajos.concat(G.sintomas.altos).forEach(x => { d.s[x.id] = ch('itu-sint-' + x.id); });
+  G.examen.forEach(x => { d[x.id] = ch('itu-' + x.id); });
+  ['adv', 'fra', 'res'].forEach(k => { d[k] = G.factores[k].items.filter(x => ch('itu-' + k + '-' + x.id)).map(x => x.id); });
+  d.cateter = d.cat.indexOf('ACTUAL') === 0 ? 'ACTUAL' : (d.cat.indexOf('RETIRADO') === 0 ? 'RETIRADO' : 'NO');
+  d.cateterTxt = d.cat || 'NO';
+  return d;
+}
+
+function ituRenderForm() {
+  const cont = document.getElementById('itu-form');
+  if (!cont || cont.dataset.listo) return;
+  const G = ITU_GUIA, e = arlEsc;
+  const lbl = t => `<label class="form-label">${e(t)}</label>`;
+  const txt = (id, etq, extra, ph) => `<div class="form-group" style="margin:0">${lbl(etq)}<input class="form-input" id="${id}" type="text" autocomplete="off" ${extra || ''}${ph ? ` placeholder="${e(ph)}"` : ''}></div>`;
+  const num = (id, etq) => txt(id, etq, 'inputmode="decimal"');
+  const sel = (id, etq, opts) => `<div class="form-group" style="margin:0">${lbl(etq)}<select class="form-input" id="${id}" autocomplete="off">${opts.map(o => `<option value="${e(o)}">${e(o)}</option>`).join('')}</select></div>`;
+  const area = (id, etq, ph) => `<div class="form-group" style="margin:0">${lbl(etq)}<textarea class="form-input" id="${id}" rows="2" autocomplete="off" placeholder="${e(ph || '')}"></textarea></div>`;
+  const chk = (id, t, on) => `<label style="display:flex;align-items:flex-start;gap:6px;font-size:12.5px;cursor:pointer"><input type="checkbox" id="${id}" ${on ? 'checked' : ''} style="margin-top:2px"><span>${e(t)}</span></label>`;
+  const grid = (html, min) => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(${min || 200}px,1fr));gap:8px">${html}</div>`;
+  const checks = html => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px">${html}</div>`;
+  const sub = t => `<div style="font-size:11px;font-weight:800;color:var(--primary);margin:10px 0 6px">${e(t)}</div>`;
+  const card = (titulo, html) => `<div class="card" style="margin-bottom:12px"><div class="card-title">${titulo}</div>${html}</div>`;
+  const fact = k => sub(G.factores[k].titulo) + checks(G.factores[k].items.map(x => chk('itu-' + k + '-' + x.id, x.t)).join(''));
+
+  cont.innerHTML =
+    `<div style="font-size:11.5px;color:var(--text2);margin:0 0 10px">Guía G-ALL138 Sura (nov 2026). No se registran nombre ni identificación; nada se guarda: el texto solo se genera en pantalla para copiar.</div>`
+    + card('1. CONTEXTO', grid(
+      chk('itu-mayor18', '≥18 años', true) + chk('itu-adultomayor', 'Adulto mayor') +
+      sel('itu-sexo', 'Sexo biológico', ['MASCULINO', 'FEMENINO']) + sel('itu-embarazo', 'Embarazo', ['NO', 'POSIBLE', 'CONFIRMADO']) +
+      num('itu-peso', 'Peso (kg)') + num('itu-tfg', 'TFG (mL/min)') + num('itu-creat', 'Creatinina (mg/dL)') + num('itu-albumina', 'Albúmina (g/dL)') +
+      chk('itu-critico', 'Enfermedad crítica') + sel('itu-evol', 'Tiempo de evolución', ['<3 MESES', '≥3 MESES'])))
+    + card('2. SÍNTOMAS', sub('Síntomas urinarios bajos') + checks(G.sintomas.bajos.map(x => chk('itu-sint-' + x.id, x.t)).join('')) +
+      sub('Otros síntomas') + checks(G.sintomas.altos.map(x => chk('itu-sint-' + x.id, x.t)).join('')))
+    + card('3. EXAMEN Y GRAVEDAD', grid(num('itu-pas', 'PAS (mmHg)') + num('itu-pad', 'PAD (mmHg)') + num('itu-fc', 'FC (lpm)') + num('itu-fr', 'FR (rpm)') + num('itu-temp', 'Temperatura (°C)'), 150)
+      + `<div style="margin-top:8px">` + checks(G.examen.map(x => chk('itu-' + x.id, x.t)).join('')) + `</div>`)
+    + card('4. CATÉTER URINARIO', grid(sel('itu-cateter', 'Catéter urinario', ['NO', 'ACTUAL', 'RETIRADO EN ÚLTIMAS 48 H']) + chk('itu-cat-sinotra', 'Sin otra explicación para la ITU')))
+    + card('5. FACTORES DE RIESGO (pág. 2)', fact('adv') + fact('fra') + fact('res') +
+      `<div style="margin-top:10px">` + sel('itu-riesgo', 'Grupo de riesgo para el esquema (lo elige el médico; no se escala automáticamente)', ['SIN RIESGO DE BLEE NI P. AERUGINOSA', 'RIESGO DE BLEE', 'RIESGO DE P. AERUGINOSA']) + `</div>`)
+    + card('6. RECURRENCIA Y MICROBIOLOGÍA PREVIA', checks(
+      chk('itu-rec12', 'ITU recurrente: ≥3 episodios en 12 meses') + chk('itu-rec6', 'ITU recurrente: ≥2 episodios en 6 meses') +
+      chk('itu-bacteriuria', 'Bacterias en orina sin síntomas') + chk('itu-prost-confirm', 'ITU repetidas por el mismo microorganismo, confirmadas microbiológicamente')))
+    + card('7. ANTECEDENTES Y ALERGIAS', grid(area('itu-ant', 'Antecedentes (texto libre; sin nombre ni identificación)') + txt('itu-alergias', 'Alergias a antimicrobianos'), 260))
+    + card('8. LABORATORIO', grid(sel('itu-confirmado', 'Diagnóstico confirmado por laboratorio', ['NO', 'SÍ'])) +
+      `<div id="itu-resultados-wrap" style="display:none;margin-top:8px">${grid(
+        area('itu-lab-ua', 'Uroanálisis') + area('itu-lab-gram', 'Gram') + area('itu-lab-uroc', 'Urocultivo (opcional)', 'germen y sensibilidad, si ya está') +
+        area('itu-lab-hemoc', 'Hemocultivos') + area('itu-lab-img', 'Imágenes'), 240)}</div>` +
+      `<div id="itu-recaida-wrap" style="display:none;margin-top:8px">${grid(sel('itu-recaida', 'Recurrencia confirmada', ['—', 'RECAÍDA', 'REINFECCIÓN']))}</div>`)
+    + card('9. TRATAMIENTO Y DIAGNÓSTICO', grid(sel('itu-esquema', 'Esquema (por defecto la 1ª línea del grupo; editable)', ['—'])) +
+      `<div style="margin-top:8px">${chk('itu-analgesia', 'Incluir manejo del dolor según guía')}</div>` +
+      `<div class="form-group" style="margin:10px 0 0">${lbl('Diagnóstico (se llena solo con la clasificación; al editarlo se sugieren recomendaciones y CIE-10)')}<input class="form-input" id="itu_dx" data-campo="dx" placeholder="Ej: ITU localizada / cistitis" oninput="this.dataset.editado='1';detectarPlanesRecosEnDx('itu_dx')"></div>`);
+  cont.dataset.listo = '1';
+  if (!cont.dataset.escucha) {
+    cont.dataset.escucha = '1';
+    cont.addEventListener('input', ituActualizar);
+    cont.addEventListener('change', ituActualizar);
+  }
+  ituActualizar();
+}
+
+function ituActualizar() {
+  const out = document.getElementById('itu-output');
+  if (!out) return;
+  const g = id => document.getElementById(id);
+  const d = ituLeer();
+  const c = ituClasificar(d);
+  // Visibilidad condicional
+  const w = g('itu-resultados-wrap'); if (w) w.style.display = d.confirmado === 'SÍ' ? '' : 'none';
+  const rw = g('itu-recaida-wrap'); if (rw) rw.style.display = (d.rec12 || d.rec6) && d.confirmado === 'SÍ' ? '' : 'none';
+  // Select de esquemas (se reconstruye solo si cambian las opciones; conserva la elección)
+  const opciones = ituEsquemas(c, d.riesgo);
+  const se = g('itu-esquema');
+  let idx = 0;
+  if (se) {
+    const clave = opciones.map(o => o.label).join('||');
+    if (se.dataset.clave !== clave) {
+      const previo = se.options[se.selectedIndex] ? se.options[se.selectedIndex].text : '';
+      se.innerHTML = opciones.length ? opciones.map((o, i) => `<option value="${i}">${arlEsc(o.label)}</option>`).join('') : `<option value="-1">— (sin esquema)</option>`;
+      se.dataset.clave = clave;
+      const k = opciones.findIndex(o => o.label === previo);
+      se.value = String(k >= 0 ? k : (opciones.length ? 0 : -1));
+    }
+    idx = parseInt(se.value, 10);
+  }
+  const esq = { opciones: opciones, sel: opciones[idx] || null };
+  ITU_TEXTOS = ituGenerarTextos(d, c, esq);
+  // Diagnóstico automático mientras no se edite a mano
+  const dxEl = g('itu_dx');
+  if (dxEl && !dxEl.dataset.editado) {
+    const nuevo = c.tipo ? c.dx : '';
+    if (dxEl.value !== nuevo) { dxEl.value = nuevo; detectarPlanesRecosEnDx('itu_dx'); }
+  }
+  const tarjeta = (k, titulo) => `<div class="seccion-generada-card" style="background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+        <div style="font-size:11px;font-weight:800;color:var(--primary)">${titulo}</div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="ituCopiar('${k}')">📋 Copiar</button>
+      </div>
+      <div style="white-space:pre-wrap;font-size:12.5px;line-height:1.4">${arlEsc(ITU_TEXTOS[k])}</div>
+    </div>`;
+  out.innerHTML = tarjeta('ea', 'ENFERMEDAD ACTUAL') + tarjeta('an', 'ANÁLISIS') + tarjeta('plan', 'PLAN') +
+    `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:90px">
+      <button type="button" class="btn btn-primary" onclick="ituCopiarTodo()">📋 Copiar todo</button>
+      <button type="button" class="btn" onclick="ituLimpiar()">🗑️ Limpiar</button>
+    </div>`;
+}
+
+function ituCopiar(k) {
+  copyToClipboard(ITU_TEXTOS[k], '✅ Copiado');
+}
+
+function ituCopiarTodo() {
+  copyToClipboard([ITU_TEXTOS.ea, ITU_TEXTOS.an, ITU_TEXTOS.plan].join('\n\n'), '✅ Copiado');
+}
+
+function ituLimpiar() {
+  const cont = document.getElementById('itu-form');
+  if (cont) { delete cont.dataset.listo; cont.innerHTML = ''; }
+  const out = document.getElementById('itu-output'); if (out) out.innerHTML = '';
+  ITU_TEXTOS = { ea: '', an: '', plan: '' };
+  ituRenderForm();
+  const b1 = document.getElementById('itu_dx_dxsug_badge'); if (b1) b1.textContent = '0';
+  const b2 = document.getElementById('itu_cie10_badge'); if (b2) b2.textContent = '0';
+}
+// === FIN INFECCIÓN DE VÍAS URINARIAS (itu) ===
+
 // =================== FALLECIDO EN CASA ===================
 // NOTA: Fallecido en Casa ahora se genera con el motor de formularios
 // dinámicos (generarFormularioDinamico), cargado vía cargarFormularioPrincipal().
@@ -9298,6 +10035,7 @@ const MODULOS_MASTER = {
   rcp:             { icon:'💓', label:'Reanimación Cardiopulmonar (RCP)', page:'rcp' },
   dengue:          { icon:'🦟', label:'Historia Clínica de Dengue', page:'dengue' },
   arl:             { icon:'☣️', label:'Accidente Biológico ARL', page:'arl' },
+  itu:             { icon:'🧪', label:'Infección Urinaria', page:'itu' },
   infusiones:      { icon:'💉', label:'Calculadora de Infusiones', page:'infusiones' },
   labs:            { icon:'🔬', label:'Laboratorios',        page:'labs' },
   rx:              { icon:'🩻', label:'RX / TAC / Ecografía',page:'rx' },
@@ -9317,7 +10055,7 @@ const MODULOS_MASTER = {
 
 // Configuración por defecto de categorías
 const CATEGORIAS_DEFAULT = [
-  { id:'notas',       label:'NOTAS',               color:'var(--primary)', modulos:['triage','historia','evolucion','salida','examen','antecedentes','evoluciones','nota','fallecido','rcp','dengue','arl'] },
+  { id:'notas',       label:'NOTAS',               color:'var(--primary)', modulos:['triage','historia','evolucion','salida','examen','antecedentes','evoluciones','nota','fallecido','rcp','dengue','arl','itu'] },
   { id:'diagnosticas',label:'AYUDAS DIAGNÓSTICAS', color:'var(--primary)', modulos:['labs','rx','cie10'] },
   { id:'miscelaneos', label:'MISCELÁNEOS',          color:'var(--primary)', modulos:['remisiones','procedimientos','pedical','infusiones','planes','recomendaciones','mapa'] },
   { id:'extras',      label:'EXTRAS',               color:'var(--primary)', modulos:['buscador','asistente','favoritos','toxicologica','calendario'] },
@@ -9390,14 +10128,17 @@ function getCategoriasEditor() {
 // configuración global en caso contrario. Los módulos ocultos por el admin
 // (MODULOS_OCULTOS) se filtran SIEMPRE, incluso si un usuario ya tenía ese
 // módulo en su propia personalización — el admin manda por encima de eso.
-// Garantiza que el módulo 'arl' aparezca aunque la configuración guardada en BD
-// sea anterior a su creación. Devuelve una copia; no guarda nada.
+// Garantiza que los módulos 'arl' e 'itu' aparezcan aunque la configuración guardada en BD
+// sea anterior a su creación (itu va después de arl). Devuelve una copia; no guarda nada.
 function arlAsegurarEnCategorias(cats) {
   const copia = (cats || []).map(c => ({ ...c, modulos: [...(c.modulos || [])] }));
-  if (!copia.length || copia.some(c => c.modulos.includes('arl'))) return copia;
-  const destino = copia.find(c => c.id === 'notas') || copia[0];
-  const i = destino.modulos.indexOf('dengue');
-  if (i >= 0) destino.modulos.splice(i + 1, 0, 'arl'); else destino.modulos.push('arl');
+  if (!copia.length) return copia;
+  [['arl', 'dengue'], ['itu', 'arl']].forEach(([id, despuesDe]) => {
+    if (copia.some(c => c.modulos.includes(id))) return;
+    const destino = copia.find(c => c.modulos.includes(despuesDe)) || copia.find(c => c.id === 'notas') || copia[0];
+    const i = destino.modulos.indexOf(despuesDe);
+    if (i >= 0) destino.modulos.splice(i + 1, 0, id); else destino.modulos.push(id);
+  });
   return copia;
 }
 
@@ -9556,7 +10297,7 @@ const MC_DESC = {
   triage:'Clasificación inicial del paciente', historia:'Nota de ingreso completa', evolucion:'Seguimiento y plan por turno',
   salida:'Epicrisis, diagnóstico y recomendaciones', examen:'Hallazgos por sistemas', antecedentes:'Personales, familiares y alergias',
   evoluciones:'Notas de evolución previas', nota:'Apunte breve del turno', fallecido:'Certificación y nota de defunción',
-  rcp:'Registro de reanimación', dengue:'Clasificación, líquidos y plan según fase', arl:'Registro de accidente biológico',
+  rcp:'Registro de reanimación', dengue:'Clasificación, líquidos y plan según fase', arl:'Registro de accidente biológico', itu:'Clasificación y tratamiento según guía Sura',
   infusiones:'Cálculo de dosis y velocidades', labs:'Interpretación de paraclínicos', rx:'Lectura de imágenes diagnósticas',
   cie10:'Búsqueda de códigos diagnósticos', remisiones:'Referencia a otro nivel', procedimientos:'Notas de procedimientos',
   pedical:'Cálculos pediátricos', planes:'Planes de manejo', recomendaciones:'Recomendaciones al egreso',
@@ -10053,7 +10794,7 @@ const HOME_CONFIG_DEFAULT = {
   color_primary: '#1a56db',
   mostrar_stats: true,
   grupos: [
-    { id: 'notas', label: 'NOTAS', visible: true, modulos: ['triage','historia','evolucion','salida','examen','antecedentes','evoluciones','nota','fallecido','rcp','dengue','arl'] },
+    { id: 'notas', label: 'NOTAS', visible: true, modulos: ['triage','historia','evolucion','salida','examen','antecedentes','evoluciones','nota','fallecido','rcp','dengue','arl','itu'] },
     { id: 'diagnosticas', label: 'AYUDAS DIAGNÓSTICAS', visible: true, modulos: ['labs','rx','cie10'] },
     { id: 'miscelaneos', label: 'MISCELÁNEOS', visible: true, modulos: ['remisiones','procedimientos','pedical','infusiones','planes','recomendaciones','mapa'] },
     { id: 'extras', label: 'EXTRAS', visible: true, modulos: ['buscador','asistente','favoritos','toxicologica','calendario'] },
