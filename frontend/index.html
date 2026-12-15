@@ -1461,10 +1461,34 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
     .itu-rk-adv{--rk:#d97706}.itu-rk-res{--rk:#9333ea}.itu-rk-fra{--rk:#0284c7}
     .itu-rk-blurb{font-size:11.5px;color:var(--text2);margin:-4px 0 8px}
     .itu-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
-    @media(min-width:1280px){.itu-layout{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-      #itu-guia{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}}
+    /* Una columna (por defecto): barra pegajosa con clasificación y esquema; la guía completa se abre en un panel */
+    #itu-guia:not(.itu-abierta){display:none}
+    #itu-guia.itu-abierta{display:block;position:fixed;inset:0;z-index:10000;overflow:auto;overscroll-behavior:contain;border-radius:0;background:var(--surface);padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
+    @media(min-width:700px){#itu-guia.itu-abierta{inset:4vh 6vw;border-radius:20px;box-shadow:0 0 0 100vmax rgba(10,11,26,.55),var(--shadow-lg,0 20px 50px rgba(0,0,0,.3))}}
+    .itu-cerrar{display:none}#itu-guia.itu-abierta .itu-cerrar{display:inline-flex}
+    #itu-guia.itu-abierta .ituv-top{position:sticky;top:-10px;z-index:3;background:var(--surface);margin:-10px -12px 8px;padding:10px 12px 6px;border-bottom:1px solid var(--border)}
+    .itu-sbar{display:flex;gap:8px;align-items:center;position:sticky;top:78px;z-index:40;margin:0 0 10px;padding:7px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--glass-b,var(--border));box-shadow:var(--glass-sh,var(--shadow))}
+    .itu-sbar-in{flex:1 1 auto;min-width:0}
+    .itu-sbar .ituv-chips{margin:0 0 2px;gap:4px}.itu-sbar .ituv-chip{font-size:11.5px;padding:2px 9px}
+    #itu-sbar-esq{font-size:12.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+    .itu-sbar>.btn{flex:0 0 auto;white-space:nowrap}
+    @media(max-width:820px){.itu-sbar{top:70px}}
+    /* Dos columnas: pantalla >=1000 px (con menú lateral abierto, el área útil queda ~680 px), o >=900 px con el menú plegado */
+    @media(min-width:1000px){.itu-layout{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+      #itu-guia:not(.itu-abierta),#itu-guia.itu-abierta{display:block;position:sticky;inset:auto;top:84px;z-index:auto;max-height:calc(100vh - 100px);overflow:auto;border-radius:20px;background:var(--glass-strong,var(--surface));box-shadow:var(--glass-sh,var(--shadow));padding:10px 12px 8px}
+      .itu-sbar,.itu-cerrar,#itu-guia.itu-abierta .itu-cerrar{display:none}
+      #itu-guia.itu-abierta .ituv-top{position:static;margin:0 0 8px;padding:0;border:0}}
+    @media(min-width:900px){#main.full .itu-layout{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+      #main.full #itu-guia:not(.itu-abierta),#main.full #itu-guia.itu-abierta{display:block;position:sticky;inset:auto;top:84px;z-index:auto;max-height:calc(100vh - 100px);overflow:auto;border-radius:20px;background:var(--glass-strong,var(--surface));box-shadow:var(--glass-sh,var(--shadow));padding:10px 12px 8px}
+      #main.full .itu-sbar,#main.full .itu-cerrar,#main.full #itu-guia.itu-abierta .itu-cerrar{display:none}
+      #main.full #itu-guia.itu-abierta .ituv-top{position:static;margin:0 0 8px;padding:0;border:0}}
+    /* Panel dividido: cada mitad es angosta, se vuelve a una columna con barra */
     #main.split .itu-layout{grid-template-columns:minmax(0,1fr)}
-    #main.split #itu-guia{position:static;max-height:none;overflow:visible}
+    #main.split .itu-sbar{display:flex;top:-12px}
+    #main.split #itu-guia:not(.itu-abierta){display:none}
+    #main.split #itu-guia.itu-abierta{display:block;position:fixed;inset:4vh 6vw;z-index:10000;max-height:none;overflow:auto;border-radius:20px;background:var(--surface);box-shadow:0 0 0 100vmax rgba(10,11,26,.55),var(--shadow-lg,0 20px 50px rgba(0,0,0,.3));padding:10px 12px}
+    #main.split #itu-guia.itu-abierta .itu-cerrar{display:inline-flex}
+    #main.split #itu-guia.itu-abierta .ituv-top{position:sticky;top:-10px;z-index:3;background:var(--surface);margin:-10px -12px 8px;padding:10px 12px 6px;border-bottom:1px solid var(--border)}
     #itu-guia{background:var(--glass-strong,var(--surface));border:1px solid var(--glass-b,var(--border));border-radius:20px;padding:14px 14px 10px;box-shadow:var(--glass-sh,var(--shadow))}
     .ituv-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
     .ituv-top h2{font-size:16px;font-weight:800;margin:0;flex:1 1 auto;color:var(--primary)}
@@ -1503,11 +1527,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
     .ituv-lug>div{border:1px solid var(--border);border-radius:10px;padding:6px 9px}
     .ituv-lug>div.ituv-act{border:2px solid #1d4ed8}
     .ituv-foot{font-size:11px;color:var(--text2);margin:6px 2px 2px}
-    #itu-ver-btn{display:none;position:fixed;left:calc(var(--sidebar-w) + 42px);bottom:14px;z-index:9990;border:none;border-radius:24px;padding:9px 16px;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,#6366f1,#4338ca);box-shadow:0 6px 18px rgba(67,56,202,.45);cursor:pointer}
-    @media(max-width:1279px){#itu-ver-btn{display:inline-flex}}
-    @media(max-width:820px){#itu-ver-btn{left:14px;bottom:calc(88px + env(safe-area-inset-bottom))}}
-    #main.split #itu-ver-btn{display:inline-flex}
-    #itu-guia{scroll-margin-top:88px}
+    #itu-ver-btn{display:none!important}  /* reemplazado por la barra #itu-sbar (se conserva el id) */
     .ituv-chip-rk{background:transparent;border:2px solid;padding:2px 9px}
 
     /* ---- tarjetas compactas ---- */
@@ -1523,18 +1543,18 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--primary)}
     .ituv-aviso-1l{font-size:11.5px;color:var(--text2);margin:2px 2px 6px}
     .ituv-aviso-1l .btn{padding:1px 8px;font-size:11px}
     .ituv-mas>summary{font-size:12.5px}
-    #itu-guia{padding:10px 12px 8px}
     .ituk-fuera{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px dashed currentColor;opacity:.85;margin:0 0 3px}
     .ituk-btn{margin-top:4px;font-size:11.5px}
     .ituk-c7{border-left:4px solid #d97706}
   </style>
   <div class="itu-layout">
     <div id="itu-colform">
+      <div class="itu-sbar" id="itu-sbar" role="status" aria-live="polite"><div class="itu-sbar-in"><div class="ituv-chips" id="itu-sbar-chips"></div><div id="itu-sbar-esq"></div></div><button type="button" class="btn btn-sm" onclick="ituVerInfo()">📘 Ver guía completa</button></div>
       <div style="display:flex;gap:8px;margin:0 0 10px"><button type="button" class="btn btn-sm" onclick="ituLimpiar()">🗑️ Limpiar</button></div>
       <div id="itu-form"></div>
     </div>
     <section id="itu-guia" aria-label="Información de la guía">
-      <div class="ituv-top"><h2>📘 Información de la guía</h2><button type="button" class="btn btn-sm" id="itu-todo-btn" onclick="ituToggleTodo()" aria-pressed="false">🔎 Ver toda la guía</button> <button type="button" class="btn btn-sm" onclick="ituCopiarInfo()" title="Copia la vista como texto plano de referencia (no es una nota clínica)">📋 Copiar información</button></div>
+      <div class="ituv-top"><h2>📘 Información de la guía</h2><button type="button" class="btn btn-sm itu-cerrar" onclick="ituCerrarGuia()" aria-label="Cerrar la guía">✕ Cerrar</button><button type="button" class="btn btn-sm" id="itu-todo-btn" onclick="ituToggleTodo()" aria-pressed="false">🔎 Ver toda la guía</button> <button type="button" class="btn btn-sm" onclick="ituCopiarInfo()" title="Copia la vista como texto plano de referencia (no es una nota clínica)">📋 Copiar información</button></div>
       <div class="ituv-chips" id="itu-guia-chips"></div>
       <div id="itu-guia-cuerpo"></div>
       <div class="ituv-foot">Herramienta de consulta: muestra lo que dicen la guía (PDF, "pág.") y la presentación ("diap."). No redacta notas ni elige tratamiento; el médico decide. Excepción autorizada por el médico: TFG estimada con CKD-EPI 2021 (no proviene de la guía).</div>
@@ -7692,6 +7712,7 @@ function ituGuiaPintar(d, c) {
   if (!v) return;
   const r = ituGuiaRender(d, c);
   let chipsHtml = r.chips, html = r.html;
+  ituBarraPintar(d, c, r.chipsCls);
   if (!ITU_VER_TODO) {
     // vista compacta: tarjetas cortas; todo lo demás dentro de "Más información" (cerrado por defecto)
     const resto = r.html.slice(r.aviso.length);
@@ -7717,7 +7738,30 @@ function ituCopiarInfo() {
   const t = [document.getElementById('itu-guia-chips').textContent.trim(), cl.innerText || cl.textContent].join('\n\n').replace(/\n{3,}/g, '\n\n');
   copyToClipboard(t, '✅ Información copiada (referencia, no es una nota)');
 }
-function ituVerInfo() { const v = document.getElementById('itu-guia'); if (v) v.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+// Abre/cierra la guía completa (en una columna se muestra como panel; en dos columnas ya está a la vista)
+function ituVerInfo() { const v = document.getElementById('itu-guia'); if (!v) return; v.classList.add('itu-abierta'); v.scrollTop = 0; const b = v.querySelector('.itu-cerrar'); if (b && b.getClientRects().length) b.focus({ preventScroll: true }); }
+function ituCerrarGuia() { const v = document.getElementById('itu-guia'); if (v) v.classList.remove('itu-abierta'); }
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { const v = document.getElementById('itu-guia'); if (v && v.classList.contains('itu-abierta') && v.getClientRects().length) ituCerrarGuia(); } });
+document.addEventListener('click', ev => { const v = document.getElementById('itu-guia'); if (v && v.classList.contains('itu-abierta') && v.getClientRects().length && !v.contains(ev.target) && !(ev.target.closest && ev.target.closest('.itu-sbar'))) ituCerrarGuia(); });
+// Resumen del esquema para la barra pegajosa (mismos grupos que la tarjeta Antibiótico; solo referencia)
+function ituResumenEsq(d, c) {
+  const t = c.tipo; if (c.fuera || !t) return '';
+  if (t === 'bacteriuriaAsintomatica') return 'No tratar de rutina';
+  const grupos = ituEsqGrupos(t); if (!grupos.length) return 'Sin esquema en la guía para este cuadro';
+  const ap = ituGruposAplicables(d, c), esc = ITU_REF.escenarios[t] || {};
+  const posibles = t === 'urosepsis' ? (c.choque ? ['choque', 'pseudo', 'blee'] : ['sin', 'pseudo', 'blee']) : grupos.map(x => x.g);
+  let vis = grupos.filter(x => (ap.falta ? posibles : ap.g).indexOf(x.g) >= 0); if (!vis.length) vis = grupos;
+  const partes = vis.map(gr => { const l = gr.lineas[0]; return (esc[gr.g] ? esc[gr.g] + ' · ' : '') + l.farmaco + ' ' + l.dosis + (l.via ? ' ' + l.via : ''); });
+  return (ap.falta ? 'Definir grupo de riesgo: ' : '') + partes.join(' | ');
+}
+function ituBarraPintar(d, c, chipsHtml) {
+  const ch = document.getElementById('itu-sbar-chips'), es = document.getElementById('itu-sbar-esq'); if (!ch || !es) return;
+  const t = ituResumenEsq(d, c), e = arlEsc;
+  if (ch.innerHTML !== chipsHtml) ch.innerHTML = chipsHtml;
+  const h = t ? '💊 ' + e(t) : '';
+  if (es.innerHTML !== h) es.innerHTML = h;
+  es.style.display = h ? '' : 'none';
+}
 
 function ituToggleTodo() { ITU_VER_TODO = !ITU_VER_TODO; ituActualizar(); }
 
@@ -7751,6 +7795,7 @@ function ituDxReset() {
 }
 
 function ituLimpiar() {
+  ituCerrarGuia();
   const cont = document.getElementById('itu-form');
   if (cont) { delete cont.dataset.listo; cont.innerHTML = ''; }
   Object.keys(ITU_REFSEL).forEach(k => delete ITU_REFSEL[k]);
