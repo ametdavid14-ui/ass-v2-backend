@@ -202,6 +202,46 @@
     box-shadow: var(--shadow); margin-bottom: 14px;
   }
   .card-title { font-weight: 700; font-size: 14px; margin-bottom: 10px; color: var(--primary); }
+
+  /* ===== EXAMEN FISICO: botones estandar + globo ===== */
+  .ef-toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+  .ef-toolbar .btn { margin:0; }
+  .ef-ta { max-height:96px; overflow-y:auto!important; }
+  .ef-hint { font-size:11.5px; color:var(--text2); margin:0 0 8px; }
+  .ef-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-bottom:10px; }
+  .ef-tile { position:relative; display:flex; align-items:center; gap:4px; height:46px; min-width:0; padding:0 6px 0 10px;
+    background:var(--surface2); border:1.5px solid var(--border); border-radius:12px; cursor:pointer; color:var(--primary);
+    transition:background .15s,border-color .15s,color .15s,transform .1s; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; touch-action:manipulation; }
+  .ef-tile:hover, .ef-tile:focus-visible { border-color:var(--primary); background:var(--primary-light); outline:none; }
+  .ef-tile:active { transform:scale(.97); }
+  .ef-tile .ef-t-name { flex:1; min-width:0; font-size:11px; line-height:1.15; font-weight:800; text-transform:uppercase; letter-spacing:.3px;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; text-overflow:ellipsis; word-break:break-word; }
+  .ef-tile .ef-t-dot { flex:none; width:7px; height:7px; border-radius:50%; background:var(--warning,#d97706); }
+  .ef-tile .ef-t-act { flex:none; display:flex; gap:0; }
+  .ef-tile .ef-t-act button { background:none; border:none; cursor:pointer; font-size:12px; line-height:1; padding:5px 3px; opacity:.65; border-radius:6px; }
+  .ef-tile .ef-t-act button:hover { opacity:1; background:rgba(127,127,127,.18); }
+  .ef-tile .ef-t-ok { display:none; flex:none; font-weight:900; font-size:15px; }
+  .ef-tile.copied { background:rgba(5,150,105,.16); border-color:var(--success,#059669); color:var(--success,#059669); }
+  .ef-tile.copied .ef-t-ok { display:inline; }
+  .ef-tile.copied .ef-t-dot { display:none; }
+  .ef-tile.editing { grid-column:1/-1; height:auto; display:block; padding:12px 14px; cursor:default; -webkit-user-select:auto; user-select:auto; }
+  .ef-tile.editing:hover { background:var(--surface2); border-color:var(--border); }
+  #ef-tip { position:fixed; left:0; top:0; z-index:100000; max-width:min(420px,calc(100vw - 16px)); padding:10px 13px; border-radius:14px;
+    background:var(--glass-strong,var(--surface)); border:1px solid var(--glass-b,var(--border)); box-shadow:var(--glass-sh,var(--shadow-lg)); color:var(--text);
+    font-size:12.5px; line-height:1.55; white-space:pre-wrap; word-break:break-word; pointer-events:none; opacity:0; visibility:hidden;
+    transition:opacity .15s ease, visibility 0s linear .15s; }
+  #ef-tip.show { opacity:1; visibility:visible; transition:opacity .15s ease; }
+  #ef-tip .ef-tip-h { font-size:10.5px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--primary); margin-bottom:4px; }
+  @media(max-width:600px){
+    .ef-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+    .ef-tile { height:44px; padding:0 3px 0 7px; gap:2px; }
+    .ef-tile .ef-t-name { font-size:9px; letter-spacing:0; }
+    .ef-tile .ef-t-act button { font-size:10px; padding:3px 1px; }
+    .ef-ta { max-height:72px; }
+    .ef-toolbar .btn { padding:6px 9px; font-size:11.5px; }
+    .ef-hint { font-size:10.5px; }
+  }
+  @media(prefers-reduced-motion:reduce){ #ef-tip,.ef-tile{transition:none} }
   /* BUTTONS */
   .btn {
     display: inline-flex; align-items: center; gap: 6px;
@@ -3883,6 +3923,9 @@ function editarSeccionEF(examId, idx) {
   const cont = document.getElementById(`ef-seccion-${examId}-${idx}`);
   if (!cont) return;
   cont.onclick = null;
+  cont.classList.add('editing');
+  cont.removeAttribute('role'); cont.removeAttribute('tabindex'); cont.removeAttribute('aria-label');
+  efTipHide();
   cont.innerHTML = `
     <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">${parte.label}</div>
     <textarea id="ef-seccion-edit-${examId}-${idx}" rows="3" style="width:100%;font-size:13px;line-height:1.5;font-family:inherit">${actual}</textarea>
@@ -3919,6 +3962,94 @@ function restaurarSeccionEF(examId, idx) {
   showToast('↩️ Sección restaurada al original');
 }
 
+// ---- Examen físico: botones de sección con globo (hover / foco / pulsación larga) ----
+function efAttr(t) { return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+let _efTipTimer = null, _efTipTile = null;
+function efTipEl() {
+  let t = document.getElementById('ef-tip');
+  if (!t) { t = document.createElement('div'); t.id = 'ef-tip'; t.setAttribute('role', 'tooltip'); document.body.appendChild(t); }
+  return t;
+}
+function efTipHide() {
+  clearTimeout(_efTipTimer);
+  const t = document.getElementById('ef-tip');
+  if (t) t.classList.remove('show');
+  if (_efTipTile) { _efTipTile.removeAttribute('aria-describedby'); _efTipTile = null; }
+}
+function efTileData(tile) {
+  const ef = DB.examenesFisicos.find(e => e.id === tile.dataset.ef);
+  const parte = ef && ef.partes[+tile.dataset.i];
+  if (!parte) return null;
+  return { parte, texto: textoSeccionEF(ef.id, parte), editado: EF_SECCIONES_PERSONAL?.[ef.id]?.[parte.label] !== undefined };
+}
+function efTipShow(tile, delay) {
+  clearTimeout(_efTipTimer);
+  _efTipTimer = setTimeout(() => {
+    if (!tile.isConnected || tile.classList.contains('editing')) return;
+    const d = efTileData(tile); if (!d) return;
+    const tip = efTipEl();
+    tip.innerHTML = '';
+    const h = document.createElement('div'); h.className = 'ef-tip-h'; h.textContent = d.parte.label + (d.editado ? ' · EDITADO' : '');
+    const b = document.createElement('div'); b.textContent = d.texto;
+    tip.append(h, b);
+    tip.id = 'ef-tip';
+    if (_efTipTile && _efTipTile !== tile) _efTipTile.removeAttribute('aria-describedby');
+    _efTipTile = tile; tile.setAttribute('aria-describedby', 'ef-tip');
+    // medir y ubicar dentro de la ventana
+    tip.style.left = '0px'; tip.style.top = '0px';
+    const r = tile.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, m = 8;
+    let x = r.left + r.width / 2 - tw / 2;
+    x = Math.max(m, Math.min(x, window.innerWidth - tw - m));
+    let y = r.top - th - 8;
+    if (y < m) y = r.bottom + 8;
+    if (y + th > window.innerHeight - m) y = Math.max(m, Math.min(r.top - th - 8, window.innerHeight - th - m));
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    tip.classList.add('show');
+  }, delay);
+}
+function efTileCopy(tile) {
+  const d = efTileData(tile); if (!d) return;
+  copyToClipboard(d.texto, '✅ ' + d.parte.label + ' copiado');
+  tile.classList.add('copied');
+  setTimeout(() => tile.classList.remove('copied'), 1000);
+}
+function efTilesInit() {
+  const root = document.getElementById('examen-content');
+  if (!root || root.dataset.efTiles) return;
+  root.dataset.efTiles = '1';
+  const tileOf = e => { const t = e.target.closest && e.target.closest('.ef-tile'); return t && !t.classList.contains('editing') && root.contains(t) ? t : null; };
+  let lpTimer = null, lpDone = false, lpX = 0, lpY = 0;
+  root.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const t = tileOf(e); if (t) efTipShow(t, 150); });
+  root.addEventListener('pointerout', e => { if (e.pointerType !== 'mouse') return; const t = tileOf(e); if (t && !t.contains(e.relatedTarget)) efTipHide(); });
+  root.addEventListener('focusin', e => { const t = tileOf(e); if (t && e.target === t) efTipShow(t, 0); });
+  root.addEventListener('focusout', e => { if (tileOf(e)) efTipHide(); });
+  root.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') return;
+    const t = tileOf(e); lpDone = false; clearTimeout(lpTimer);
+    if (!t || e.target.closest('.ef-t-act')) return;
+    lpX = e.clientX; lpY = e.clientY;
+    lpTimer = setTimeout(() => { lpDone = true; efTipShow(t, 0); }, 400);
+  });
+  root.addEventListener('pointermove', e => { if (lpTimer && (Math.abs(e.clientX - lpX) > 10 || Math.abs(e.clientY - lpY) > 10)) { clearTimeout(lpTimer); lpTimer = null; } });
+  ['pointerup', 'pointercancel'].forEach(ev => root.addEventListener(ev, () => { clearTimeout(lpTimer); lpTimer = null; }));
+  root.addEventListener('contextmenu', e => { if (tileOf(e)) e.preventDefault(); });
+  root.addEventListener('click', e => {
+    if (e.target.closest('.ef-t-act')) return;
+    const t = tileOf(e); if (!t) return;
+    if (lpDone) { lpDone = false; return; } // pulsación larga: solo mostró el globo
+    efTipHide();
+    efTileCopy(t);
+  });
+  root.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const t = tileOf(e); if (!t || e.target !== t) return;
+    e.preventDefault(); efTileCopy(t);
+  });
+  // tocar fuera cierra el globo (táctil)
+  document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('.ef-tile'))) efTipHide(); });
+  window.addEventListener('scroll', efTipHide, true);
+}
+
 function renderExamen() {
   const tabs = document.getElementById('examen-tabs');
   if (!tabs) return;
@@ -3950,21 +4081,17 @@ function showEF(id, btn) {
   }
 
   if (ef.secciones && ef.partes) {
-    // Examen con secciones copiables individualmente, y editables una por una
+    // Examen con secciones: botones estandar en cuadricula; globo al pasar el cursor, clic copia, lapiz edita
     const seccionesHTML = ef.partes.map((parte, i) => {
-      const texto = textoSeccionEF(id, parte);
       const editado = EF_SECCIONES_PERSONAL?.[id]?.[parte.label] !== undefined;
-      return `
-      <div id="ef-seccion-${id}-${i}" onclick="copyToClipboard('${texto.replace(/'/g,"\\'")}','✅ ${parte.label} copiado')"
-        style="position:relative;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:all .15s"
-        onmouseenter="this.style.borderColor='var(--primary)';this.style.background='var(--primary-light)'"
-        onmouseleave="this.style.borderColor='var(--border)';this.style.background='var(--surface2)'">
-        <div style="position:absolute;top:8px;right:10px;display:flex;gap:6px">
-          ${editado ? `<button onclick="event.stopPropagation();restaurarSeccionEF('${id}',${i})" style="background:none;border:none;cursor:pointer;font-size:12px;opacity:.65" title="Restaurar original">↺</button>` : ''}
-          <button onclick="event.stopPropagation();editarSeccionEF('${id}',${i})" style="background:none;border:none;cursor:pointer;font-size:13px;opacity:.65" title="Editar esta sección">✏️</button>
-        </div>
-        <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;padding-right:46px">${parte.label} <span style="font-size:10px;opacity:.6;font-weight:400;text-transform:none">— toque para copiar</span>${editado ? ' <span style="font-size:9px;color:var(--primary);font-weight:700">· EDITADO</span>' : ''}</div>
-        <div style="font-size:13px;line-height:1.6;color:var(--text)">${texto}</div>
+      return `<div class="ef-tile${editado ? ' ef-editado' : ''}" id="ef-seccion-${id}-${i}" data-ef="${id}" data-i="${i}" role="button" tabindex="0" title="${efAttr(parte.label)}" aria-label="${efAttr(parte.label)}${editado ? ' (editado)' : ''}: copiar texto">
+        ${editado ? '<span class="ef-t-dot" title="EDITADO" aria-hidden="true"></span>' : ''}
+        <span class="ef-t-name">${parte.label}</span>
+        <span class="ef-t-ok" aria-hidden="true">✓</span>
+        <span class="ef-t-act">
+          ${editado ? `<button type="button" onclick="event.stopPropagation();restaurarSeccionEF('${id}',${i})" title="Restaurar original" aria-label="Restaurar original">↺</button>` : ''}
+          <button type="button" onclick="event.stopPropagation();editarSeccionEF('${id}',${i})" title="Editar esta sección" aria-label="Editar esta sección">✏️</button>
+        </span>
       </div>`;
     }).join('');
 
@@ -3973,22 +4100,21 @@ function showEF(id, btn) {
     document.getElementById('examen-content').innerHTML = `
       <div class="card">
         <div class="card-title">${ef.nombre}</div>
-        <div style="margin-bottom:14px">
-          <p style="font-size:12px;color:var(--text2);margin-bottom:10px">Toque una sección para copiarla, o el ✏️ para editar su contenido puntualmente.</p>
-          ${seccionesHTML}
-        </div>
-        <div style="background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px">
-          <div style="font-size:11px;font-weight:700;color:var(--text3);margin-bottom:6px">TEXTO COMPLETO (editable)</div>
-          <textarea id="ef-text-${id}" rows="8" style="border:none;background:transparent;width:100%;color:var(--text);font-size:13px;line-height:1.6;resize:vertical;outline:none;font-family:inherit">${textoCompleto}</textarea>
-        </div>
-        <div class="btn-group">
+        <div class="ef-toolbar btn-group">
           <button class="btn btn-primary" onclick="copyText('ef-text-${id}')">📋 Copiar Todo</button>
           <button class="btn btn-outline" onclick="saveEF('${id}')">💾 Guardar</button>
           <button class="btn btn-outline" onclick="restoreEF('${id}')">↩️ Restaurar</button>
           <button class="btn btn-outline btn-sm" onclick="addFavFromTA('${ef.nombre}','ef-text-${id}')">⭐ Favorito</button>
         </div>
+        <p class="ef-hint">Clic en una sección para copiarla (pase el cursor o mantenga presionado para leerla) · ✏️ para editarla.</p>
+        <div class="ef-grid">${seccionesHTML}</div>
+        <div style="background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:10px">
+          <div style="font-size:11px;font-weight:700;color:var(--text3);margin-bottom:4px">TEXTO COMPLETO (editable)</div>
+          <textarea id="ef-text-${id}" class="ef-ta" rows="3" style="border:none;background:transparent;width:100%;color:var(--text);font-size:13px;line-height:1.5;resize:vertical;outline:none;font-family:inherit">${textoCompleto}</textarea>
+        </div>
       </div>
     `;
+    efTilesInit();
   } else {
     // Examen simple sin secciones
     const current = state.editedEF[id] || ef.texto;
