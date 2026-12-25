@@ -611,29 +611,40 @@ body:has(#page-home.active) #topbar-title{visibility:hidden}
 #home-grid .module-card{--mc:var(--mn-cy);--mt:var(--mn-cy-t);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;gap:8px;min-width:0;
   padding:14px 14px 12px;border-radius:12px;color:var(--text);background:var(--glass-strong);border:1px solid var(--border);box-shadow:inset 3px 0 0 var(--mc),var(--shadow);
   transition:transform .2s,box-shadow .2s,border-color .2s}
-#home-grid .module-card::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:16px;background:var(--mc);opacity:.55;pointer-events:none;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 16' preserveAspectRatio='none'%3E%3Cpath d='M0 9H48l3-2 3 2h6l3-8 4 15 4-7h8l4-2 3 2h72' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 16' preserveAspectRatio='none'%3E%3Cpath d='M0 9H48l3-2 3 2h6l3-8 4 15 4-7h8l4-2 3 2h72' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 #home-grid .module-card>*{position:relative;z-index:2}
 #home-grid .module-card:hover,#home-grid .module-card:focus-visible{transform:translateY(-2px);background:var(--glass-strong);border-color:var(--mc);box-shadow:inset 3px 0 0 var(--mc),0 0 20px var(--mt),var(--shadow)}
-#home-grid .module-card:hover::after{opacity:.9}
 #home-grid .module-card:active{transform:scale(.985)}
 #home-grid .module-card .mc-icon{width:44px;height:44px;border-radius:11px;background:var(--mt);border:1px solid var(--mc);display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;flex:none}
 #home-grid .module-card .mc-title{margin-top:auto;font-size:15px;font-weight:800;line-height:1.2;letter-spacing:-.1px;color:var(--text);text-align:left}
-#home-grid .module-card .mc-desc{margin-top:2px;margin-bottom:12px;font-size:11.5px;line-height:1.3;font-weight:500;color:var(--text2);text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#home-grid .module-card .mc-count{font-size:12px;color:var(--text2);margin-bottom:12px}
+#home-grid .module-card .mc-desc{margin-top:2px;margin-bottom:8px;font-size:11.5px;line-height:1.3;font-weight:500;color:var(--text2);text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#home-grid .module-card .mc-count{font-size:12px;color:var(--text2);margin-bottom:8px}
 /* color semántico por módulo (ECG verde · SpO2 cian · FR amarillo · alarma magenta · ámbar) */
 #home-grid .module-card[data-modulo="triage"],#home-grid .module-card[data-modulo="rcp"],#home-grid .module-card[data-modulo="arl"],#home-grid .module-card[data-modulo="procedimientos"],#home-grid .module-card[data-modulo="toxicologica"]{--mc:var(--mn-ma);--mt:var(--mn-ma-t)}
 #home-grid .module-card[data-modulo="evolucion"],#home-grid .module-card[data-modulo="examen"],#home-grid .module-card[data-modulo="cie10"],#home-grid .module-card[data-modulo="pedical"],#home-grid .module-card[data-modulo="recomendaciones"],#home-grid .module-card[data-modulo="asistente"]{--mc:var(--mn-gr);--mt:var(--mn-gr-t)}
 #home-grid .module-card[data-modulo="antecedentes"],#home-grid .module-card[data-modulo="remisiones"],#home-grid .module-card[data-modulo="mapa"],#home-grid .module-card[data-modulo="favoritos"]{--mc:var(--mn-ye);--mt:var(--mn-ye-t)}
 #home-grid .module-card[data-modulo="nota"],#home-grid .module-card[data-modulo="fallecido"],#home-grid .module-card[data-modulo="dengue"],#home-grid .module-card[data-modulo="calendario"]{--mc:var(--mn-am);--mt:var(--mn-am-t)}
-#home-grid .module-card[data-modulo="dengue"] .mc-desc{font-size:14px;margin-bottom:30px}
+#home-grid .module-card[data-modulo="dengue"] .mc-desc{font-size:14px;margin-bottom:18px}
 @media(max-width:820px){#home-grid .module-card .mc-desc{font-size:10.5px;-webkit-line-clamp:2}}
+/* ritmos ECG decorativos (E4): trazo propio + nombre del ritmo en la esquina inferior derecha */
+#home-grid .module-card{--rc:var(--mc)}
+#home-grid .module-card[data-modulo="triage"],#home-grid .module-card[data-modulo="rcp"],#home-grid .module-card[data-modulo="arl"],#home-grid .module-card[data-modulo="procedimientos"],#home-grid .module-card[data-modulo="toxicologica"]{--rc:var(--mn-cy)}
+#home-grid .module-card.rit-al{--rc:var(--mn-ma)}
+.mc-ecg-defs{position:absolute;width:0;height:0;overflow:hidden}
+#home-grid .module-card .mc-ecg{width:100%;margin-top:auto;display:flex;flex-direction:column;gap:4px;min-width:0;flex:none}
+#home-grid .module-card .mc-title{margin-top:auto}
+#home-grid .module-card .mc-title~.mc-ecg,#home-grid .module-card .mc-desc~.mc-ecg,#home-grid .module-card .mc-count~.mc-ecg{margin-top:0}
+.mc-tw{display:block;position:relative;width:100%;max-width:640px;height:24px;overflow:hidden;contain:paint}
+.mc-tw svg{display:block;position:absolute;left:0;top:0;width:800px;height:24px;fill:none;stroke:var(--rc);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9;will-change:transform;animation:mcecg 2.667s linear infinite paused}
+#home-grid .module-card.ecg-on .mc-tw svg{animation-play-state:running}
+html.ecg-pausa #home-grid .mc-tw svg{animation-play-state:paused!important}
+@keyframes mcecg{to{transform:translate3d(-160px,0,0)}}
+.mc-rn{align-self:flex-end;text-align:right;max-width:100%;font:700 10.5px/1.15 var(--mn-mono);letter-spacing:.02em;color:var(--rc)}
+.mc-ritmo-nota{margin:18px 2px 4px;font:600 10.5px/1.4 var(--mn-mono);letter-spacing:.04em;color:var(--text2)}
+@media(prefers-reduced-motion:reduce){.mc-tw svg{animation:none!important;transform:none}}
 @container (min-width:380px){
   #home-grid .module-card[data-modulo="dengue"]{grid-column:span 2;grid-row:span 2;padding:22px 22px 18px;order:-1}
   #home-grid .module-card[data-modulo="dengue"] .mc-icon{width:64px;height:64px;border-radius:16px;font-size:34px}
   #home-grid .module-card[data-modulo="dengue"] .mc-title{font-size:26px;letter-spacing:-.4px}
-  #home-grid .module-card[data-modulo="dengue"]::after{height:26px;left:20px;right:20px;bottom:14px}
   #home-grid .module-card[data-modulo="salida"],#home-grid .module-card[data-modulo="evolucion"]{grid-column:span 2}
   #home-grid .module-card[data-modulo="historia"],#home-grid .module-card[data-modulo="labs"],#home-grid .module-card[data-modulo="infusiones"],#home-grid .module-card[data-modulo="asistente"],#home-grid .module-card[data-modulo="rx"]{grid-column:span 2}
 }
@@ -961,16 +972,15 @@ html.mn-login-on #ass-mesh{display:none!important}
   #home-grid .module-card{padding:12px 12px 10px;border-radius:12px;gap:6px}
   #home-grid .module-card .mc-icon{width:36px;height:36px;border-radius:9px;font-size:19px}
   #home-grid .module-card .mc-title{font-size:13.5px}
-  #home-grid .module-card .mc-desc,#home-grid .module-card .mc-count{margin-bottom:10px}
-  #home-grid .module-card::after{bottom:4px;height:12px}
+  #home-grid .module-card .mc-desc,#home-grid .module-card .mc-count{margin-bottom:6px}
   #home-grid .module-card[data-modulo="dengue"],#home-grid .module-card[data-modulo="salida"],#home-grid .module-card[data-modulo="evolucion"]{
-    grid-column:span 2;grid-row:auto;flex-direction:row;align-items:center;gap:14px;padding:14px 16px;min-height:92px}
+    grid-column:span 2;grid-row:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px 16px 10px;min-height:92px}
+  #home-grid .module-card[data-modulo="dengue"] .mc-ecg,#home-grid .module-card[data-modulo="salida"] .mc-ecg,#home-grid .module-card[data-modulo="evolucion"] .mc-ecg{flex:0 0 100%;margin-top:0}
   #home-grid .module-card[data-modulo="dengue"]{min-height:110px;order:-1}
   #home-grid .module-card[data-modulo="dengue"] .mc-icon,#home-grid .module-card[data-modulo="salida"] .mc-icon,#home-grid .module-card[data-modulo="evolucion"] .mc-icon{width:48px;height:48px;font-size:26px}
   #home-grid .module-card[data-modulo="dengue"] .mc-title{font-size:19px;margin-top:0}
   #home-grid .module-card[data-modulo="salida"] .mc-title,#home-grid .module-card[data-modulo="evolucion"] .mc-title{font-size:16px;margin-top:0}
   #home-grid .module-card[data-modulo="dengue"] .mc-desc,#home-grid .module-card[data-modulo="salida"] .mc-desc,#home-grid .module-card[data-modulo="evolucion"] .mc-desc{margin-bottom:0}
-  #home-grid .module-card[data-modulo="dengue"]::after,#home-grid .module-card[data-modulo="salida"]::after,#home-grid .module-card[data-modulo="evolucion"]::after{display:none}
 }
 @media(max-width:768px){
   #sidebar.collapsed{transform:translateX(-100%)}
@@ -11559,6 +11569,103 @@ async function guardarCategoriasConfigDB() {
   }
 }
 
+// =============================================
+// RITMOS ECG DECORATIVOS DE LAS TARJETAS DEL INICIO (E4)
+// Solo apariencia: cada tarjeta lleva un trazo ECG propio (periodo SVG repetible, animado por
+// desplazamiento CSS solo mientras la tarjeta esta en pantalla) y el nombre del ritmo. No son datos de pacientes.
+// =============================================
+const ECG_RITMOS = (function () {
+  const PER=160,STP=.5,BLY=19,SCY=11.5,TAU=Math.PI*2;
+const gs=(x,c,s,a)=>{const d=(x-c)/s;return a*Math.exp(-d*d/2);};
+const PW=(t,o,a,s)=>gs(t,o,s||1.25,a);
+const NB=(t,o)=>{o=o||{};const pr=o.pr==null?8:o.pr,pa=o.pa==null?.17:o.pa,ra=o.ra==null?1.1:o.ra,tc=o.tc||12,ts=o.ts||2.8,ta=o.ta==null?.32:o.ta;
+ return (pa?gs(t,-pr,1.25,pa):0)+gs(t,-1.3,.45,-.1*ra)+gs(t,0,.55,ra)+gs(t,1.4,.55,-.25*ra)+gs(t,tc,ts,ta);};
+const VB=(t,a)=>gs(t,0,1.9,a)-gs(t,4.8,1.7,.4*a)+gs(t,12,3.4,-.4*a);
+const PVC=t=>gs(t,0,2.1,1.35)-gs(t,5,1.8,.5)+gs(t,12.5,3.6,-.55);
+const sinsum=(ks,am,ph)=>x=>{let v=0;for(let i=0;i<ks.length;i++)v+=am[i]*Math.sin(TAU*ks[i]*x/PER+ph[i]);return v;};
+const rg=(a,n,st)=>Array.from({length:n},(_,i)=>a+i*st);
+const SIN3=rg(10,3,PER/3);
+const defs={
+ rsn:{b:SIN3,f:t=>NB(t)},
+ brad:{b:[14,94],f:t=>NB(t,{tc:14,ts:3.2})},
+ tsin:{b:rg(3,5,32),f:t=>NB(t,{pr:6.5,tc:9.5,ts:2.2,ta:.28,ra:1})},
+ asr:{b:[10,60,100,132],f:t=>NB(t)},
+ fa:{b:[10,38,56,90,108,136],f:t=>NB(t,{pa:0,ra:1,ta:.2}),bg:sinsum([52,61,70,77],[.07,.06,.05,.04],[0,1.3,2.1,.7])},
+ flut:{b:rg(6,3,PER/3),f:t=>NB(t,{pa:0,ra:1,ta:0}),bg:x=>{const u=((x%(PER/12))+PER/12)%(PER/12)/(PER/12);return u<.8?.26-.48*(u/.8):-.22+.48*((u-.8)/.2);}},
+ tsv:{b:rg(4,8,20),f:t=>NB(t,{pa:0,ra:.95,ta:.15,tc:8.5,ts:2})},
+ tam:{b:[14,40,58,88,104,134],f:(t,i)=>{const P=[[-8,.18,'p'],[-6,.15,'n'],[-9,.16,'b'],[-7,.3,'p'],[-6,.09,'p'],[-8,.17,'k']][i];const o=P[0],a=P[1];
+   const pw=P[2]==='p'?gs(t,o,1.2,a):P[2]==='n'?gs(t,o,1.2,-a):P[2]==='b'?gs(t,o-1.3,.9,a)-gs(t,o+1.3,.9,a):gs(t,o-1.1,.8,a)+gs(t,o+1.1,.8,a);
+   return pw+NB(t,{pa:0,ra:1,ta:.22,tc:10,ts:2.3});}},
+ tv:{b:rg(4,7,PER/7),f:t=>gs(t,0,2.1,1.3)-gs(t,9.5,3.4,.8)},
+ fv:{b:[],f:null,bg:x=>{const ks=[12,17,23,29,36],am=[.34,.3,.26,.22,.18],ph=[.4,2.1,4.4,1.2,5.1];const e=.62+.38*Math.sin(TAU*3*x/PER+1);return 1.05*e*sinsum(ks,am,ph)(x);}},
+ tors:{b:[],f:null,bg:x=>{const env=Math.abs(Math.sin(Math.PI*x/80));return (.1+.95*env)*1.15*Math.sin(TAU*12*x/PER+.6*Math.sin(TAU*2*x/PER));}},
+ asis:{b:[],f:null,bg:x=>.03*Math.sin(TAU*x/PER+.5)+.02*Math.sin(TAU*3*x/PER)},
+ aesp:{b:[24,104],f:t=>gs(t,0,1,.45)-gs(t,2.4,.9,.18)+gs(t,13,3,.12)},
+ bav1:{b:rg(22,3,PER/3),f:t=>NB(t,{pr:18})},
+ wenck:{b:[14,59,105],f:t=>NB(t,{pa:0}),bg:x=>{let v=0;[6,46,86,126].forEach(c=>{for(let k=-1;k<=1;k++)v+=gs(x,c+k*PER,1.25,.17);});return v;}},
+ mob2:{b:[16,48,80,144],f:t=>NB(t,{pa:0}),bg:x=>{let v=0;[6,38,70,102,134].forEach(c=>{for(let k=-1;k<=1;k++)v+=gs(x,c+k*PER,1.25,.17);});return v;}},
+ bavc:{b:[20,100],f:t=>gs(t,0,2.3,1.0)-gs(t,5.5,1.8,.4)+gs(t,13,3.4,-.4),bg:x=>{let v=0;[10,42,74,106,138].forEach(c=>{for(let k=-1;k<=1;k++)v+=gs(x,c+k*PER,1.3,.34);});return v;}},
+ idio:{b:[22,102],f:t=>VB(t,1)},
+ union:{b:rg(12,3,PER/3),f:t=>NB(t,{pa:0})-gs(t,6.5,1,.09)},
+ esv:{b:[6,46,86,112],f:(t,i)=>i===3?PVC(t):NB(t)},
+ big:{b:[8,34,88,114],f:(t,i)=>i%2?PVC(t):NB(t)},
+ trig:{b:[6,33,53,86,113,133],f:(t,i)=>i%3===2?PVC(t):NB(t,{pr:6.5,tc:9.5,ts:2.2,ta:.28,ra:1})},
+ mp:{b:SIN3,f:t=>{let sp=0;const q=[[-3,0],[-2.5,1.1],[-2,-.4],[-1.5,0]];for(let i=0;i<3;i++){if(t>=q[i][0]&&t<=q[i+1][0])sp=q[i][1]+(q[i+1][1]-q[i][1])*(t-q[i][0])/(q[i+1][0]-q[i][0]);}
+   return sp+gs(t,1.5,2.2,.95)-gs(t,6.5,1.8,.35)+gs(t,13,3.2,-.35);}},
+ iam:{b:SIN3,f:t=>gs(t,-8,1.25,.15)+gs(t,-1.3,.45,-.1)+gs(t,0,.55,.95)+gs(t,1.4,.5,-.12)+gs(t,9,4.4,.85)},
+ wpw:{b:SIN3,f:t=>gs(t,-9.5,1.2,.15)+gs(t,-2,2,.42)+gs(t,1.2,1,.9)-gs(t,3.2,.8,.2)+gs(t,13,3,-.2)},
+ bri:{b:SIN3,f:t=>gs(t,-9,1.25,.15)+gs(t,0,1.25,.9)+gs(t,4.2,1.25,.85)-gs(t,7,1.3,.2)+gs(t,15,3,-.4)},
+ hiperk:{b:SIN3,f:t=>gs(t,-9,1.6,.06)+gs(t,0,1.1,.8)-gs(t,2.3,1,.22)+gs(t,9.5,1.8,1.05)},
+ brug:{b:SIN3,f:t=>gs(t,-9,1.25,.15)+gs(t,0,.55,.45)-gs(t,1.2,.5,.2)+gs(t,3.4,1.7,.8)+gs(t,6.8,3,.3)+gs(t,14,2.4,-.4)}
+};
+  const KY = 24 / 28; // altura del trazo: viewBox 0 0 800 24
+  const RY={rsn:['Ritmo sinusal normal'],brad:['Bradicardia sinusal'],tsin:['Taquicardia sinusal'],asr:['Arritmia sinusal respiratoria'],fa:['Fibrilación auricular'],flut:['Flutter auricular 4:1'],
+ tsv:['Taquicardia supraventricular'],tam:['Taquicardia auricular multifocal'],tv:['Taquicardia ventricular',1],fv:['Fibrilación ventricular',1],tors:['Torsades de pointes',1],asis:['Asistolia',1],
+ aesp:['AESP (ritmo organizado)',1],bav1:['Bloqueo AV de 1.er grado'],wenck:['Mobitz I (Wenckebach)'],mob2:['Mobitz II'],bavc:['Bloqueo AV completo',1],idio:['Ritmo idioventricular'],
+ union:['Ritmo de unión'],esv:['Extrasístoles ventriculares'],big:['Bigeminismo ventricular'],trig:['Trigeminismo ventricular'],mp:['Ritmo de marcapasos'],iam:['Elevación del ST (IAMCEST)'],
+ wpw:['WPW (onda delta)'],bri:['Bloqueo de rama izquierda'],hiperk:['Hiperpotasemia (T picudas)'],brug:['Brugada (ST en cúpula)']};
+  const MAPA = {triage:'tsin',historia:'rsn',evolucion:'wenck',salida:'bav1',examen:'asr',antecedentes:'wpw',evoluciones:'trig',nota:'flut',fallecido:'asis',rcp:'fv',dengue:'tsv',arl:'tv',itu:'brad',labs:'hiperk',rx:'bri',cie10:'fa',remisiones:'union',procedimientos:'esv',pedical:'big',infusiones:'mp',planes:'bavc',recomendaciones:'idio',mapa:'aesp',buscador:'brug',asistente:'tam',favoritos:'iam',toxicologica:'tors',calendario:'mob2'};
+  const cache = {};
+  function ecgPath(k) {
+    if (cache[k]) return cache[k];
+    const d = defs[k]; let out = '';
+    for (let x = 0; x <= PER + 1e-6; x += STP) {
+      let v = d.bg ? d.bg(x) : 0;
+      if (d.f) for (let i = 0; i < d.b.length; i++) for (let m = -1; m <= 1; m++) v += d.f(x - d.b[i] - m * PER, i);
+      let y = BLY - v * SCY; y = Math.max(1.5, Math.min(26.5, y)) * KY;
+      out += (x ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    return (cache[k] = out);
+  }
+  function clave(mid) { const k = MAPA[mid]; return (k && defs[k]) ? k : 'rsn'; }
+  function defsSvg(claves) {
+    return '<svg class="mc-ecg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>' +
+      claves.map(k => '<path id="ecg-' + k + '" d="' + ecgPath(k) + '"/>').join('') + '</defs></svg>';
+  }
+  function pie(k) {
+    const n = RY[k][0];
+    let u = ''; for (let j = 0; j < 5; j++) u += '<use href="#ecg-' + k + '"' + (j ? ' x="' + (160 * j) + '"' : '') + '/>';
+    return '<div class="mc-ecg" aria-hidden="true"><span class="mc-tw"><svg viewBox="0 0 800 24" width="800" height="24" focusable="false">' + u +
+      '</svg></span><span class="mc-rn">' + n + '</span></div>';
+  }
+  return { clave: clave, alarma: k => !!RY[k][1], pie: pie, defsSvg: defsSvg };
+})();
+// Las animaciones solo corren en tarjetas visibles (IntersectionObserver) y se pausan con la pestana oculta.
+let ECG_IO = null;
+function ecgObservarTarjetas() {
+  try {
+    if (ECG_IO) ECG_IO.disconnect();
+    if (!('IntersectionObserver' in window)) return; // sin IO: trazos estaticos
+    if (!ECG_IO) ECG_IO = new IntersectionObserver(es => {
+      es.forEach(e => e.target.classList.toggle('ecg-on', e.isIntersecting));
+      // con muchas tarjetas animadas a la vez (ventana alta) el fondo de trazos se queda quieto: ahorra fps
+      document.documentElement.classList.toggle('ecg-denso', document.querySelectorAll('#home-grid .module-card.ecg-on').length >= 20);
+    }, { rootMargin: '40px' });
+    document.querySelectorAll('#home-grid .module-card').forEach(c => ECG_IO.observe(c));
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => document.documentElement.classList.toggle('ecg-pausa', document.hidden));
+
 const MC_DESC = {
   triage:'Clasificación inicial del paciente', historia:'Nota de ingreso completa', evolucion:'Seguimiento y plan por turno',
   salida:'Epicrisis, diagnóstico y recomendaciones', examen:'Hallazgos por sistemas', antecedentes:'Personales, familiares y alergias',
@@ -11577,7 +11684,8 @@ function renderHomeGrid() {
   const favCount = FAVORITOS_CACHE?.length || 0;
 
   grid.className = '';
-  grid.innerHTML = cats.map(cat => `
+  const usados = {};
+  const secciones = cats.map(cat => `
     <section class="bento-cat"><div class="bento-cat-title">${cat.label}</div><div class="bento-grid">
     ${cat.modulos.map(mid => {
       const m = getModuloDisplay(mid);
@@ -11587,15 +11695,21 @@ function renderHomeGrid() {
       const onclick = m.formId
         ? `abrirFormularioDinamico('${m.formId}')`
         : `showPage('${m.page}')`;
-      return `<div class="module-card" data-modulo="${mid}" onclick="${onclick}">
+      const rk = ECG_RITMOS.clave(mid);
+      usados[rk] = 1;
+      return `<div class="module-card${ECG_RITMOS.alarma(rk) ? ' rit-al' : ''}" data-modulo="${mid}" data-ritmo="${rk}" onclick="${onclick}">
         <div class="mc-icon">${m.icon}</div>
         <div class="mc-title">${m.label}</div>
         ${MC_DESC[mid] && mid !== 'favoritos' ? `<div class="mc-desc">${MC_DESC[mid]}</div>` : ''}
         ${extra}
+        ${ECG_RITMOS.pie(rk)}
       </div>`;
     }).join('')}
     </div></section>
   `).join('');
+  grid.innerHTML = ECG_RITMOS.defsSvg(Object.keys(usados)) + secciones +
+    '<p class="mc-ritmo-nota">Ritmos decorativos: no son datos de pacientes</p>';
+  ecgObservarTarjetas();
 }
 
 // Renderiza la barra lateral usando la MISMA fuente de datos que el grid de
@@ -13754,7 +13868,7 @@ document.addEventListener('DOMContentLoaded', init);
 <script id="ass-parallax-js">
 /* Fondo "monitor" de la app (E3): rejilla CSS estática (#ass-mesh) + trazos ECG/pleth/resp muy tenues en un canvas pequeño (media resolución, ~20 fps).
    Sustituye a la malla de desenfoques + parallax anterior (costosa). Se pausa con la pestaña oculta, con el login visible y con prefers-reduced-motion
-   (en ese caso se dibuja una sola vez). Sin almacenamiento ni red. (El login tiene su propio fondo: #mn-login-js) */
+   (en ese caso se dibuja una sola vez). Con muchas tarjetas del inicio animadas (clase ecg-denso, E4) tambien queda quieto para mantener los fps. Sin almacenamiento ni red. (El login tiene su propio fondo: #mn-login-js) */
 (function(){
   var mesh=document.getElementById('ass-mesh');
   if(!mesh){
@@ -13771,12 +13885,12 @@ document.addEventListener('DOMContentLoaded', init);
     {y:.5,a:26,f:function(X){var u=(X%80)/80;return Math.pow(Math.max(0,Math.sin(Math.PI*Math.min(1,u*1.5))),1.6)*(1-.25*g(u,.62,.08,1));},v:'--mn-cy'},
     {y:.8,a:18,f:function(X){return Math.sin(X/46*Math.PI*2)*.55;},v:'--mn-ye'}
   ];
-  function recolor(){var s=getComputedStyle(document.documentElement);col=F.map(function(t){return s.getPropertyValue(t.v).trim();}); if(rm.matches||!last) full(); }
+  function recolor(){var s=getComputedStyle(document.documentElement);col=F.map(function(t){return s.getPropertyValue(t.v).trim();}); if(rm.matches||!last||document.documentElement.classList.contains('ecg-denso')) full(); }
   function seg(a,b){c.lineWidth=1.3;c.lineJoin='round';F.forEach(function(t,i){c.strokeStyle=col[i]||'#22d3ee';c.beginPath();var y0=t.y*H;
     for(var X=a;X<=b;X++){var Y=y0-t.f(X)*t.a;if(X===a)c.moveTo(X,Y);else c.lineTo(X,Y);}c.stroke();});}
   function full(){c.clearRect(0,0,W,H);seg(0,W);}
   function size(){W=cv.width=Math.ceil(innerWidth/2);H=cv.height=Math.ceil(innerHeight/2);x=0;c.clearRect(0,0,W,H);recolor();full();}
-  function debePintar(){return !rm.matches && !document.hidden && !document.documentElement.classList.contains('mn-login-on');}
+  function debePintar(){var cl=document.documentElement.classList;return !rm.matches && !document.hidden && !cl.contains('mn-login-on') && !cl.contains('ecg-denso');}
   function loop(t){
     raf=0; if(!debePintar()) return;
     raf=requestAnimationFrame(loop);
