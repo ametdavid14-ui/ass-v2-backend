@@ -647,7 +647,7 @@ html.ecg-pausa #home-grid .mc-tw svg{animation-play-state:paused!important}
 @keyframes mcecg{to{transform:translate3d(-160px,0,0)}}
 .mc-rn{align-self:flex-end;text-align:right;max-width:100%;font:700 10.5px/1.15 var(--mn-mono);letter-spacing:.02em;color:var(--rc)}
 .mc-ritmo-nota{margin:18px 2px 4px;font:600 10.5px/1.4 var(--mn-mono);letter-spacing:.04em;color:var(--text2)}
-@media(prefers-reduced-motion:reduce){.mc-tw svg{animation:none!important;transform:none}}
+@media(prefers-reduced-motion:reduce) and (max-width:0px){/* animaciones del monitor siempre activas */.mc-tw svg{animation:none!important;transform:none}}
 @container (min-width:380px){
   #home-grid .module-card[data-modulo="dengue"]{grid-column:span 2;grid-row:span 2;padding:22px 22px 18px;order:-1}
   #home-grid .module-card[data-modulo="dengue"] .mc-icon{width:64px;height:64px;border-radius:16px;font-size:34px}
@@ -934,7 +934,7 @@ html.mn-login-on #ass-mesh{display:none!important}
 /* Transicion suave al entrar a la app (cuando el login se oculta) */
 #login-screen[style*="display: none"]~#main,#login-screen[style*="display: none"]~#topbar{animation:lg-app-in .6s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes lg-app-in{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
-@media(prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion:reduce) and (max-width:0px){/* animaciones del monitor siempre activas */
   #login-screen[style*="display: none"]~#main,#login-screen[style*="display: none"]~#topbar{animation:none!important}
   #login-screen *,#login-screen *::before,#login-screen *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
   #login-screen .mn-fx.mn-fall{opacity:0;transition:opacity .35s!important}
@@ -1017,7 +1017,7 @@ html.mn-login-on #ass-mesh{display:none!important}
   .bento-grid{grid-template-columns:1fr}
   #home-grid .module-card[data-modulo]{grid-column:auto!important;grid-row:auto!important}
 }
-@media(prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion:reduce) and (max-width:0px){/* animaciones del monitor siempre activas */
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 }
 @media print{
@@ -13886,7 +13886,7 @@ document.addEventListener('DOMContentLoaded', init);
   }
   var cv=document.createElement('canvas'); cv.id='ma-trazos'; mesh.appendChild(cv);
   var c=cv.getContext('2d'); if(!c) return;
-  var rm=matchMedia('(prefers-reduced-motion: reduce)');
+  var rm=matchMedia('(max-width:0px)');
   var W=0,H=0,x=0,last=0,col=[],raf=0;
   function g(u,a,b,h){return h*Math.exp(-Math.pow((u-a)/b,2));}
   var F=[
@@ -13966,7 +13966,7 @@ const R=document.getElementById('login-screen');
 if(!R)return;
 const $=s=>R.querySelector(s);
 const TAU=Math.PI*2;
-const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
+const RMQ=matchMedia('(max-width:0px)');
 let reduced=RMQ.matches;
 const rand=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
