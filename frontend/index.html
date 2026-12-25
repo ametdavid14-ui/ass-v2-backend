@@ -75,7 +75,7 @@
     width: 36px; height: 36px; border-radius: 8px;
     background: var(--primary);
     display: flex; align-items: center; justify-content: center;
-    color: #fff; font-weight: 800; font-size: 13px; flex-shrink: 0;
+    color: var(--mn-btn-tx); font-weight: 800; font-size: 13px; flex-shrink: 0;
   }
   .sidebar-title { font-weight: 700; font-size: 14px; color: var(--text); line-height: 1.2; }
   .sidebar-sub { font-size: 10px; color: var(--text3); }
@@ -120,8 +120,8 @@
     overflow: hidden; text-overflow: ellipsis;
   }
   .topbar-admin-badge {
-    font-size: 11px; font-weight: 700; color: #d97706;
-    background: #fef3c7; padding: 4px 8px; border-radius: 50px;
+    font-size: 11px; font-weight: 700; color: var(--mn-warn);
+    background: var(--mn-warn-t); padding: 4px 8px; border-radius: 50px;
     white-space: nowrap; flex-shrink: 0;
   }
   @media (max-width: 480px) {
@@ -221,7 +221,7 @@
   .ef-tile .ef-t-act button { background:none; border:none; cursor:pointer; font-size:12px; line-height:1; padding:5px 3px; opacity:.65; border-radius:6px; }
   .ef-tile .ef-t-act button:hover { opacity:1; background:rgba(127,127,127,.18); }
   .ef-tile .ef-t-ok { display:none; flex:none; font-weight:900; font-size:15px; }
-  .ef-tile.copied { background:rgba(5,150,105,.16); border-color:var(--success,#059669); color:var(--success,#059669); }
+  .ef-tile.copied { background:rgba(5,150,105,.16); border-color:var(--success,var(--mn-ok)); color:var(--success,#059669); }
   .ef-tile.copied .ef-t-ok { display:inline; }
   .ef-tile.copied .ef-t-dot { display:none; }
   .ef-tile.editing { grid-column:1/-1; height:auto; display:block; padding:12px 14px; cursor:default; -webkit-user-select:auto; user-select:auto; }
@@ -249,20 +249,20 @@
     font-weight: 600; cursor: pointer; transition: all .15s;
     border: none;
   }
-  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary { background: var(--primary); color: var(--mn-btn-tx); }
   .btn-primary:hover { background: var(--primary-dark); }
   .btn-outline {
     background: transparent; border: 1.5px solid var(--border);
     color: var(--text2);
   }
   .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
-  .btn-success { background: var(--success); color: #fff; }
+  .btn-success { background: var(--success); color: var(--mn-btn-tx); }
   .btn-sm { padding: 5px 11px; font-size: 12px; }
   .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   /* COPY FEEDBACK */
   .copy-toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(60px);
-    background: var(--success); color: #fff; padding: 10px 22px;
+    background: var(--success); color: var(--mn-btn-tx); padding: 10px 22px;
     border-radius: 50px; font-size: 14px; font-weight: 600;
     box-shadow: var(--shadow-lg); z-index: 9999;
     transition: transform .3s ease, opacity .3s;
@@ -323,7 +323,7 @@
     color: var(--primary); cursor: pointer; white-space: nowrap; transform: translateX(-50%);
     transition: all .15s; z-index: 10;
   }
-  .body-region-btn:hover { background: var(--primary); color: #fff; }
+  .body-region-btn:hover { background: var(--primary); color: var(--mn-btn-tx); }
   /* REGIONS GRID */
   .regions-grid {
     display: grid; grid-template-columns: 1fr 1fr;
@@ -377,14 +377,14 @@
     background: transparent; color: var(--text2); font-size: 13px; font-weight: 500;
     cursor: pointer; transition: all .15s;
   }
-  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab-btn.active { background: var(--primary); color: var(--mn-btn-tx); border-color: var(--primary); }
   /* BADGE */
   .badge {
     display: inline-block; padding: 2px 9px; border-radius: 50px;
     font-size: 11px; font-weight: 700;
   }
   .badge-blue { background: var(--primary-light); color: var(--primary); }
-  .badge-green { background: #dcfce7; color: #166534; }
+  .badge-green { background: var(--mn-ok-t); color: var(--mn-ok); }
   /* GENERATED TEXT */
   .generated-output {
     background: var(--surface2); border: 1.5px solid var(--border);
@@ -406,8 +406,8 @@
     font-family: inherit; text-align: left; transition: background .12s;
   }
   .dd-item:hover { background: var(--surface2); }
-  .dd-danger { color: #dc2626 !important; }
-  .dd-danger:hover { background: #fee2e2 !important; }
+  .dd-danger { color: var(--mn-danger) !important; }
+  .dd-danger:hover { background: var(--mn-danger-t) !important; }
   /* Close dropdown on outside click */
   #module-overlay {
     position: fixed; inset: 0; z-index: 500;
@@ -437,7 +437,7 @@
     cursor: pointer; font-size: 16px; color: var(--text3);
     display: flex; align-items: center; justify-content: center; transition: all .15s;
   }
-  .mp-close:hover { background: #fee2e2; color: #dc2626; border-color: #dc2626; }
+  .mp-close:hover { background: var(--mn-danger-t); color: var(--mn-danger); border-color: var(--mn-danger); }
   .mp-body { padding: 16px 20px 40px; }
 
   /* RESPONSIVE */
@@ -505,6 +505,10 @@
   --mn-line2:#0e7490; --mn-glow:rgba(14,116,144,.25); --mn-btn-tx:#ffffff; --mn-b1:#0e7490; --mn-b2:#0f766e;
   --mn-in:#ffffff; --mn-bg2:#f1f7f9; --mn-side:rgba(255,255,255,.97); --mn-scrim:rgba(10,35,48,.45);
   --mn-g1:rgba(14,116,144,.09); --mn-g2:rgba(14,116,144,.045); --mn-cvo:.15;
+  /* E5: semanticos (texto >=4.5:1 sobre superficie y sobre su tinte) */
+  --mn-ok:#116a30; --mn-warn:#9a4106; --mn-danger:#be123c; --mn-info:#0b6178; --mn-vi:#6d28d9;
+  --mn-ok-t:rgba(17,106,48,.11); --mn-warn-t:rgba(154,65,6,.11); --mn-danger-t:rgba(190,18,60,.10); --mn-info-t:rgba(14,116,144,.11); --mn-vi-t:rgba(109,40,217,.09);
+  --mn-x:rgba(0,0,0,.24); --g-warn:linear-gradient(135deg,#9a4106,#7c3205);
   color-scheme:light;
 }
 [data-theme="dark"]{
@@ -532,6 +536,9 @@
   --mn-line2:#2b7a90; --mn-glow:rgba(34,211,238,.28); --mn-btn-tx:#041018; --mn-b1:#22d3ee; --mn-b2:#34d399;
   --mn-in:#04121b; --mn-bg2:#031017; --mn-side:rgba(2,10,15,.95); --mn-scrim:rgba(0,5,8,.66);
   --mn-g1:rgba(34,211,238,.085); --mn-g2:rgba(34,211,238,.04); --mn-cvo:.22;
+  --mn-ok:#4ade80; --mn-warn:#fbbf24; --mn-danger:#ff7a9c; --mn-info:#22d3ee; --mn-vi:#c4b5fd;
+  --mn-ok-t:rgba(74,222,128,.13); --mn-warn-t:rgba(251,191,36,.13); --mn-danger-t:rgba(255,122,156,.14); --mn-info-t:rgba(34,211,238,.13); --mn-vi-t:rgba(196,181,253,.14);
+  --mn-x:rgba(0,0,0,.16); --g-warn:linear-gradient(135deg,#fbbf24,#f59e0b);
   color-scheme:dark;
 }
 html{background:var(--bg)}
@@ -1022,22 +1029,22 @@ html.mn-login-on #ass-mesh{display:none!important}
 <body>
 
 <!-- ============ WIZARD DE INSTALACIÓN ============ -->
-<div id="wizard-screen" style="display:none;position:fixed;inset:0;z-index:10000;background:linear-gradient(135deg,#0f172a 0%,#1a56db 100%);overflow-y:auto;padding:24px;display:flex;align-items:flex-start;justify-content:center">
-  <div style="background:#fff;border-radius:20px;padding:32px;width:100%;max-width:560px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+<div id="wizard-screen" style="display:none;position:fixed;inset:0;z-index:10000;background:var(--mn-bg2);overflow-y:auto;padding:24px;display:flex;align-items:flex-start;justify-content:center">
+  <div style="background:var(--surface);border-radius:20px;padding:32px;width:100%;max-width:560px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)">
     <!-- Header -->
     <div style="text-align:center;margin-bottom:28px">
-      <div style="font-size:36px;font-weight:900;color:#1a56db;letter-spacing:-2px">ASS</div>
-      <div style="font-size:11px;font-weight:700;color:#475569;letter-spacing:2px">AMET SUITE ASSIST</div>
-      <div style="font-size:13px;color:#1a56db;font-weight:600;margin-top:6px">🔧 Asistente de Instalación v2.0</div>
+      <div style="font-size:36px;font-weight:900;color:var(--mn-info);letter-spacing:-2px">ASS</div>
+      <div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:2px">AMET SUITE ASSIST</div>
+      <div style="font-size:13px;color:var(--mn-info);font-weight:600;margin-top:6px">🔧 Asistente de Instalación v2.0</div>
     </div>
     <!-- Pasos -->
     <div style="display:flex;justify-content:center;gap:6px;margin-bottom:28px" id="wiz-steps">
       <div class="wiz-step active" data-step="1">1</div>
-      <div style="flex:1;height:2px;background:#e2e8f0;align-self:center;border-radius:2px"><div id="wiz-progress" style="height:100%;background:#1a56db;border-radius:2px;width:0%;transition:width .4s"></div></div>
+      <div style="flex:1;height:2px;background:var(--surface2);align-self:center;border-radius:2px"><div id="wiz-progress" style="height:100%;background:var(--primary);border-radius:2px;width:0%;transition:width .4s"></div></div>
       <div class="wiz-step" data-step="2">2</div>
-      <div style="flex:1;height:2px;background:#e2e8f0;align-self:center;border-radius:2px"></div>
+      <div style="flex:1;height:2px;background:var(--surface2);align-self:center;border-radius:2px"></div>
       <div class="wiz-step" data-step="3">3</div>
-      <div style="flex:1;height:2px;background:#e2e8f0;align-self:center;border-radius:2px"></div>
+      <div style="flex:1;height:2px;background:var(--surface2);align-self:center;border-radius:2px"></div>
       <div class="wiz-step" data-step="4">4</div>
     </div>
     <!-- Contenido dinámico -->
@@ -1046,13 +1053,13 @@ html.mn-login-on #ass-mesh{display:none!important}
 </div>
 
 <style>
-.wiz-step{width:32px;height:32px;border-radius:50%;background:#e2e8f0;color:#94a3b8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;transition:all .3s;}
-.wiz-step.active{background:#1a56db;color:#fff;}
-.wiz-step.done{background:#059669;color:#fff;}
+.wiz-step{width:32px;height:32px;border-radius:50%;background:var(--surface2);color:var(--text3);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;transition:all .3s;}
+.wiz-step.active{background:var(--primary);color:var(--mn-btn-tx);}
+.wiz-step.done{background:var(--success);color:var(--mn-btn-tx);}
 .wiz-check{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;margin-bottom:8px;font-size:13px;font-weight:500;}
-.wiz-check.ok{background:#dcfce7;color:#166534;}
-.wiz-check.err{background:#fee2e2;color:#dc2626;}
-.wiz-check.wait{background:#f1f5f9;color:#64748b;}
+.wiz-check.ok{background:var(--mn-ok-t);color:var(--mn-ok);}
+.wiz-check.err{background:var(--mn-danger-t);color:var(--mn-danger);}
+.wiz-check.wait{background:var(--surface2);color:var(--text2);}
 </style>
 
 
@@ -1194,7 +1201,7 @@ html.mn-login-on #ass-mesh{display:none!important}
     <div style="position:relative" id="profile-menu-wrap">
       <button id="profile-btn" onclick="toggleProfileMenu()"
         style="display:flex;align-items:center;gap:7px;background:var(--primary-light);border:1.5px solid var(--primary);border-radius:50px;padding:5px 14px 5px 10px;cursor:pointer;font-family:inherit;transition:all .15s"
-        onmouseenter="this.style.background='var(--primary)';this.querySelectorAll('span').forEach(s=>s.style.color='#fff')"
+        onmouseenter="this.style.background='var(--primary)';this.querySelectorAll('span').forEach(s=>s.style.color='var(--mn-btn-tx)')"
         onmouseleave="this.style.background='var(--primary-light)';this.querySelectorAll('span').forEach(s=>s.style.color='')">
         <span style="font-size:16px">👤</span>
         <span id="profile-name" style="font-size:12px;font-weight:700;color:var(--primary);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">...</span>
@@ -1209,7 +1216,7 @@ html.mn-login-on #ass-mesh{display:none!important}
         </div>
         <!-- Opciones Admin (solo para admin) -->
         <div id="dd-admin-section" style="display:none;border-bottom:1px solid var(--border)">
-          <div style="font-size:10px;font-weight:800;color:#d97706;text-transform:uppercase;letter-spacing:.5px;padding:8px 16px 4px">⚙️ Administrador</div>
+          <div style="font-size:10px;font-weight:800;color:var(--mn-warn);text-transform:uppercase;letter-spacing:.5px;padding:8px 16px 4px">⚙️ Administrador</div>
           <button class="dd-item" onclick="closeProfileMenu();showPage('admin-notas')">📄 Notas del Turno</button>
           <button class="dd-item" onclick="closeProfileMenu();showPage('admin-usuarios')">👥 Gestión de Usuarios</button>
           <button class="dd-item" onclick="closeProfileMenu();showPage('admin-codigos')">🗂️ Gestión de Códigos</button>
@@ -1277,13 +1284,13 @@ html.mn-login-on #ass-mesh{display:none!important}
   <div id="cie10-resultados"></div>
 
   <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border)">
-    <div style="font-size:11px;font-weight:800;color:#7c3aed;text-transform:uppercase;margin-bottom:4px">🩺 Búsqueda por síntoma</div>
+    <div style="font-size:11px;font-weight:800;color:var(--mn-vi);text-transform:uppercase;margin-bottom:4px">🩺 Búsqueda por síntoma</div>
     <p style="font-size:11.5px;color:var(--text3);margin-bottom:8px">Escribe un síntoma (ej: "dolor torácico") y la IA sugiere diagnósticos específicos con su código real — útil cuando no sabes todavía qué diagnóstico buscar.</p>
     <div class="search-box">
       <span>🩺</span>
       <input type="text" id="cie10-sindromatico-search" placeholder="Ej: dolor torácico, dolor abdominal, cefalea..." onkeydown="if(event.key==='Enter')buscarCie10Sindromatico()">
     </div>
-    <button class="btn btn-outline" id="cie10-sindromatico-btn" onclick="buscarCie10Sindromatico()" style="border-color:#7c3aed;color:#7c3aed;width:100%;justify-content:center">🩺 Buscar diagnósticos para este síntoma</button>
+    <button class="btn btn-outline" id="cie10-sindromatico-btn" onclick="buscarCie10Sindromatico()" style="border-color:var(--mn-vi);color:var(--mn-vi);width:100%;justify-content:center">🩺 Buscar diagnósticos para este síntoma</button>
     <div id="cie10-sindromatico-resultados" style="margin-top:10px"></div>
   </div>
 </div>
@@ -1339,9 +1346,9 @@ html.mn-login-on #ass-mesh{display:none!important}
   <div class="tabs" id="examen-tabs"></div>
   <div id="examen-content"></div>
   <!-- Botones flotantes (mismos de los formularios): Antecedentes, Recomendaciones y Códigos CIE-10 -->
-  <button type="button" id="ex_antmodal_btn" onclick="abrirModalAntecedentes()" style="display:inline-flex;position:fixed;right:14px;bottom:114px;z-index:9990;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,.45);align-items:center;gap:6px"><span style="font-size:13px">📋</span><span>Antecedentes</span></button>
-  <button type="button" id="ex_dx_dxsug_btn" onclick="abrirModalPlanesRecosDx('ex_dx','ex')" style="display:inline-flex;position:fixed;right:14px;bottom:64px;z-index:9990;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(2,132,199,.45);align-items:center;gap:6px"><span style="font-size:13px">💡</span><span>Recomendaciones</span><span id="ex_dx_dxsug_badge" style="background:#fff;color:#0284c7;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
-  <button type="button" id="ex_codigos_btn" onclick="abrirModalCie10('ex','ex')" style="display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9990;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(234,88,12,.45);align-items:center;gap:6px"><span style="font-size:13px">📖</span><span>Códigos CIE-10</span><span id="ex_cie10_badge" style="background:#fff;color:#ea580c;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
+  <button type="button" id="ex_antmodal_btn" onclick="abrirModalAntecedentes()" style="display:inline-flex;position:fixed;right:14px;bottom:114px;z-index:9990;background:var(--g-green);color:var(--mn-btn-tx);border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,.45);align-items:center;gap:6px"><span style="font-size:13px">📋</span><span>Antecedentes</span></button>
+  <button type="button" id="ex_dx_dxsug_btn" onclick="abrirModalPlanesRecosDx('ex_dx','ex')" style="display:inline-flex;position:fixed;right:14px;bottom:64px;z-index:9990;background:var(--g-cyan);color:var(--mn-btn-tx);border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(2,132,199,.45);align-items:center;gap:6px"><span style="font-size:13px">💡</span><span>Recomendaciones</span><span id="ex_dx_dxsug_badge" style="background:var(--surface);color:var(--mn-info);border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
+  <button type="button" id="ex_codigos_btn" onclick="abrirModalCie10('ex','ex')" style="display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9990;background:var(--g-warn);color:var(--mn-btn-tx);border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(234,88,12,.45);align-items:center;gap:6px"><span style="font-size:13px">📖</span><span>Códigos CIE-10</span><span id="ex_cie10_badge" style="background:var(--surface);color:var(--mn-warn);border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
 </div>
 
 <!-- TRIAGE -->
@@ -1617,9 +1624,9 @@ html.mn-login-on #ass-mesh{display:none!important}
   <div id="dengue-form"></div>
   <div id="dengue-output-container"></div>
   <!-- Botones flotantes: Antecedentes, Recomendaciones y Códigos CIE-10 -->
-  <button type="button" id="den_antmodal_btn" onclick="abrirModalAntecedentes()" style="display:inline-flex;position:fixed;right:14px;bottom:114px;z-index:9990;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,.45);align-items:center;gap:6px"><span style="font-size:13px">📋</span><span>Antecedentes</span></button>
-  <button type="button" id="den_dx_dxsug_btn" onclick="abrirModalPlanesRecosDx('den_dx','den')" style="display:inline-flex;position:fixed;right:14px;bottom:64px;z-index:9990;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(2,132,199,.45);align-items:center;gap:6px"><span style="font-size:13px">💡</span><span>Recomendaciones</span><span id="den_dx_dxsug_badge" style="background:#fff;color:#0284c7;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
-  <button type="button" id="den_codigos_btn" onclick="abrirModalCie10('den','den')" style="display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9990;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(234,88,12,.45);align-items:center;gap:6px"><span style="font-size:13px">📖</span><span>Códigos CIE-10</span><span id="den_cie10_badge" style="background:#fff;color:#ea580c;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
+  <button type="button" id="den_antmodal_btn" onclick="abrirModalAntecedentes()" style="display:inline-flex;position:fixed;right:14px;bottom:114px;z-index:9990;background:var(--g-green);color:var(--mn-btn-tx);border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,.45);align-items:center;gap:6px"><span style="font-size:13px">📋</span><span>Antecedentes</span></button>
+  <button type="button" id="den_dx_dxsug_btn" onclick="abrirModalPlanesRecosDx('den_dx','den')" style="display:inline-flex;position:fixed;right:14px;bottom:64px;z-index:9990;background:var(--g-cyan);color:var(--mn-btn-tx);border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(2,132,199,.45);align-items:center;gap:6px"><span style="font-size:13px">💡</span><span>Recomendaciones</span><span id="den_dx_dxsug_badge" style="background:var(--surface);color:var(--mn-info);border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
+  <button type="button" id="den_codigos_btn" onclick="abrirModalCie10('den','den')" style="display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9990;background:var(--g-warn);color:var(--mn-btn-tx);border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(234,88,12,.45);align-items:center;gap:6px"><span style="font-size:13px">📖</span><span>Códigos CIE-10</span><span id="den_cie10_badge" style="background:var(--surface);color:var(--mn-warn);border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
 </div>
 
 <!-- ACCIDENTE BIOLÓGICO ARL -->
@@ -1641,7 +1648,7 @@ html.mn-login-on #ass-mesh{display:none!important}
   <style>
     /* Módulo ITU: guía de clasificación (tema bento: usa las variables de la app, claro y oscuro) */
     .itu-rk{border-left:6px solid var(--rk)!important}.itu-rk .card-title{color:var(--rk)}
-    .itu-rk-adv{--rk:#d97706}.itu-rk-res{--rk:#9333ea}.itu-rk-fra{--rk:#0284c7}
+    .itu-rk-adv{--rk:var(--mn-warn)}.itu-rk-res{--rk:var(--mn-vi)}.itu-rk-fra{--rk:var(--mn-info)}
     .itu-rk-blurb{font-size:11.5px;color:var(--text2);margin:-4px 0 8px}
     .itu-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
     /* Una columna (por defecto): barra pegajosa con clasificación y esquema; la guía completa se abre en un panel */
@@ -1676,8 +1683,8 @@ html.mn-login-on #ass-mesh{display:none!important}
     .ituv-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
     .ituv-top h2{font-size:16px;font-weight:800;margin:0;flex:1 1 auto;color:var(--primary)}
     .ituv-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px}
-    .ituv-chip{display:inline-block;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;color:#fff;background:#64748b}
-    .ituv-chip-loc{background:#0e7490}.ituv-chip-sis{background:#b45309}.ituv-chip-tipo{background:#1d4ed8}.ituv-chip-mod{background:#7c3aed}.ituv-chip-no{background:transparent;color:var(--text2);border:1px dashed var(--border)}
+    .ituv-chip{display:inline-block;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;color:var(--mn-btn-tx);background:var(--text3)}
+    .ituv-chip-loc{background:var(--primary)}.ituv-chip-sis{background:var(--warning)}.ituv-chip-tipo{background:var(--primary)}.ituv-chip-mod{background:var(--mn-vi)}.ituv-chip-no{background:transparent;color:var(--text2);border:1px dashed var(--border)}
     .ituv-sep{opacity:.5;font-weight:800}
     .ituv-blk{border:1px solid var(--border);border-radius:12px;margin:0 0 8px;background:var(--surface2,transparent)}
     .ituv-blk>summary{cursor:pointer;list-style:none;padding:9px 12px;font-size:13px;font-weight:800;color:var(--primary);display:flex;gap:8px;align-items:center}
@@ -1693,13 +1700,13 @@ html.mn-login-on #ass-mesh{display:none!important}
     .ituv-mk{display:inline-block;width:16px;font-weight:900;color:var(--success)}.ituv-mk0{color:var(--text3)}
     li.ituv-no{color:var(--text2)}
     .ituv-src{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;font-size:10px;font-weight:700;color:var(--text2);background:var(--border);vertical-align:1px;white-space:nowrap}
-    .ituv-act{background:rgba(29,78,216,.12);border-left:4px solid #1d4ed8;border-radius:8px;padding:4px 8px;margin:3px 0}
+    .ituv-act{background:rgba(29,78,216,.12);border-left:4px solid var(--mn-info);border-radius:8px;padding:4px 8px;margin:3px 0}
     .ituv-lvl{margin:3px 0 3px 0}.ituv-lvl2{margin-left:18px}
     .ituv-def{color:var(--text2);font-size:12px}
     .ituv-warn{background:rgba(217,119,6,.14);border-left:4px solid var(--warning);border-radius:8px;padding:4px 8px;margin:4px 0}
     .ituv-info{background:rgba(8,145,178,.1);border-left:4px solid var(--accent);border-radius:8px;padding:4px 8px;margin:4px 0}
     .ituv-esq{border:1px solid var(--border);border-radius:10px;margin:6px 0;overflow:hidden}
-    .ituv-esq.ituv-esq-act{border:2px solid #1d4ed8}
+    .ituv-esq.ituv-esq-act{border:2px solid var(--mn-info)}
     .ituv-esq-h{padding:5px 9px;font-weight:800;font-size:12px;background:rgba(100,116,139,.12)}
     .ituv-esq-act .ituv-esq-h{background:rgba(29,78,216,.18)}
     .ituv-esq-l{padding:5px 9px;border-top:1px solid var(--border);display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:start}
@@ -1708,7 +1715,7 @@ html.mn-login-on #ass-mesh{display:none!important}
     .ituv-tabla{width:100%;border-collapse:collapse;font-size:12px}.ituv-tabla td,.ituv-tabla th{border:1px solid var(--border);padding:4px 6px;vertical-align:top;text-align:left}
     .ituv-lug{display:grid;grid-template-columns:1fr;gap:6px}
     .ituv-lug>div{border:1px solid var(--border);border-radius:10px;padding:6px 9px}
-    .ituv-lug>div.ituv-act{border:2px solid #1d4ed8}
+    .ituv-lug>div.ituv-act{border:2px solid var(--mn-info)}
     .ituv-foot{font-size:11px;color:var(--text2);margin:6px 2px 2px}
     #itu-ver-btn{display:none!important}  /* reemplazado por la barra #itu-sbar (se conserva el id) */
     .ituv-chip-rk{background:transparent;border:2px solid;padding:2px 9px}
@@ -1722,13 +1729,13 @@ html.mn-login-on #ass-mesh{display:none!important}
     .ituk-l{margin:1px 0}.ituk-s{font-size:11.5px;color:var(--text2);margin:2px 0}
     .ituk-w{display:inline-block;background:rgba(217,119,6,.16);border-radius:6px;padding:0 6px;font-size:11.5px;font-weight:700;margin:1px 0}
     .ituk-h{font-size:11.5px;font-weight:800;margin:4px 0 1px;color:var(--text2)}
-    .ituk-c3{border-left:4px solid #1d4ed8}.ituk-c4{border-left:4px solid #059669}
+    .ituk-c3{border-left:4px solid var(--mn-info)}.ituk-c4{border-left:4px solid var(--mn-ok)}
     .ituv-aviso-1l{font-size:11.5px;color:var(--text2);margin:2px 2px 6px}
     .ituv-aviso-1l .btn{padding:1px 8px;font-size:11px}
     .ituv-mas>summary{font-size:12.5px}
     .ituk-fuera{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px dashed currentColor;opacity:.85;margin:0 0 3px}
     .ituk-btn{margin-top:4px;font-size:11.5px}
-    .ituk-c7{border-left:4px solid #d97706}
+    .ituk-c7{border-left:4px solid var(--mn-warn)}
   </style>
   <div class="itu-layout">
     <div id="itu-colform">
@@ -1745,9 +1752,9 @@ html.mn-login-on #ass-mesh{display:none!important}
   </div>
   <button type="button" id="itu-ver-btn" onclick="ituVerInfo()">📘 Ver guía</button>
   <!-- Botones flotantes: Antecedentes, Recomendaciones y Códigos CIE-10 -->
-  <button type="button" id="itu_antmodal_btn" onclick="abrirModalAntecedentes()" style="display:inline-flex;position:fixed;right:14px;bottom:114px;z-index:9990;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,.45);align-items:center;gap:6px"><span style="font-size:13px">📋</span><span>Antecedentes</span></button>
-  <button type="button" id="itu_dx_dxsug_btn" onclick="abrirModalPlanesRecosDx('itu_dx','itu')" style="display:inline-flex;position:fixed;right:14px;bottom:64px;z-index:9990;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(2,132,199,.45);align-items:center;gap:6px"><span style="font-size:13px">💡</span><span>Recomendaciones</span><span id="itu_dx_dxsug_badge" style="background:#fff;color:#0284c7;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
-  <button type="button" id="itu_codigos_btn" onclick="abrirModalCie10('itu','itu')" style="display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9990;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(234,88,12,.45);align-items:center;gap:6px"><span style="font-size:13px">📖</span><span>Códigos CIE-10</span><span id="itu_cie10_badge" style="background:#fff;color:#ea580c;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
+  <button type="button" id="itu_antmodal_btn" onclick="abrirModalAntecedentes()" style="display:inline-flex;position:fixed;right:14px;bottom:114px;z-index:9990;background:var(--g-green);color:var(--mn-btn-tx);border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,.45);align-items:center;gap:6px"><span style="font-size:13px">📋</span><span>Antecedentes</span></button>
+  <button type="button" id="itu_dx_dxsug_btn" onclick="abrirModalPlanesRecosDx('itu_dx','itu')" style="display:inline-flex;position:fixed;right:14px;bottom:64px;z-index:9990;background:var(--g-cyan);color:var(--mn-btn-tx);border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(2,132,199,.45);align-items:center;gap:6px"><span style="font-size:13px">💡</span><span>Recomendaciones</span><span id="itu_dx_dxsug_badge" style="background:var(--surface);color:var(--mn-info);border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
+  <button type="button" id="itu_codigos_btn" onclick="abrirModalCie10('itu','itu')" style="display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9990;background:var(--g-warn);color:var(--mn-btn-tx);border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(234,88,12,.45);align-items:center;gap:6px"><span style="font-size:13px">📖</span><span>Códigos CIE-10</span><span id="itu_cie10_badge" style="background:var(--surface);color:var(--mn-warn);border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span></button>
 </div>
 
 <!-- REANIMACIÓN CARDIOPULMONAR (RCP) -->
@@ -1899,7 +1906,7 @@ html.mn-login-on #ass-mesh{display:none!important}
     <button class="back-btn" onclick="showPage('home')">← Inicio</button>
     <h2>👥 Gestión de Usuarios</h2>
     <button class="btn btn-outline btn-sm" onclick="abrirGestionPaquetes()">📦 Paquetes de Suscripción</button>
-    <button class="btn btn-outline btn-sm" style="color:#dc2626;border-color:#fca5a5" onclick="borrarDatosPacientes()">🗑️ Borrar datos de pacientes</button>
+    <button class="btn btn-outline btn-sm" style="color:var(--mn-danger);border-color:var(--mn-danger)" onclick="borrarDatosPacientes()">🗑️ Borrar datos de pacientes</button>
     <button class="btn btn-primary btn-sm" onclick="abrirModalUsuario(null)">+ Nuevo Usuario</button>
   </div>
   <div class="card">
@@ -2449,7 +2456,7 @@ async function ejecutarBusquedaCie10() {
         <div style="font-size:12.5px;color:var(--text)">${r.descripcion}</div>
       </div>`).join('');
   } catch (e) {
-    cont.innerHTML = `<p style="text-align:center;padding:16px;color:#dc2626">⚠️ ${e.message}</p>`;
+    cont.innerHTML = `<p style="text-align:center;padding:16px;color:var(--mn-danger)">⚠️ ${e.message}</p>`;
   }
 }
 
@@ -2476,12 +2483,12 @@ async function buscarCie10Sindromatico() {
           return `<div style="background:var(--surface2);border:1.5px dashed var(--border);border-radius:8px;padding:9px 12px;margin-bottom:5px;font-size:12.5px;color:var(--text3)">${r.diagnostico} — <em>sin código exacto en el catálogo, buscar manualmente</em></div>`;
         }
         return `<div class="seccion-generada-card" onclick="copyToClipboard('${r.codigo} - ${r.diagnostico.replace(/'/g,"\\'")}', '✅ Copiado: ${r.codigo}')" style="background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;margin-bottom:5px;cursor:pointer;display:flex;gap:10px;align-items:center">
-          <div style="background:#ede9fe;color:#7c3aed;font-weight:800;font-size:12px;padding:4px 8px;border-radius:6px;flex-shrink:0;font-family:monospace">${r.codigo}</div>
+          <div style="background:var(--mn-vi-t);color:var(--mn-vi);font-weight:800;font-size:12px;padding:4px 8px;border-radius:6px;flex-shrink:0;font-family:monospace">${r.codigo}</div>
           <div style="font-size:12.5px;color:var(--text)">${r.diagnostico}</div>
         </div>`;
       }).join('');
   } catch (e) {
-    cont.innerHTML = `<p style="text-align:center;padding:16px;color:#dc2626">⚠️ ${e.message}</p>`;
+    cont.innerHTML = `<p style="text-align:center;padding:16px;color:var(--mn-danger)">⚠️ ${e.message}</p>`;
   } finally {
     btn.disabled = false; btn.textContent = '🩺 Buscar diagnósticos para este síntoma';
   }
@@ -2931,9 +2938,9 @@ function abrirModalCodigosPlan(fid) {
   panel.style.cssText = 'position:fixed;bottom:58px;right:14px;width:340px;max-width:calc(100vw - 28px);height:min(65vh,460px);background:var(--surface);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,0.28);z-index:9998;display:flex;flex-direction:column;overflow:hidden;animation:fadeIn .15s';
 
   panel.innerHTML = `
-    <div style="background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+    <div style="background:var(--g-warn);color:var(--mn-btn-tx);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
       <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700"><span>💊 Códigos sugeridos</span></div>
-      <button type="button" onclick="cerrarModalCodigosPlan()" style="background:rgba(255,255,255,0.25);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center">✕</button>
+      <button type="button" onclick="cerrarModalCodigosPlan()" style="background:var(--mn-x);border:none;color:var(--mn-btn-tx);width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center">✕</button>
     </div>
     <div style="padding:8px 14px;font-size:11.5px;color:var(--text3);border-bottom:1px solid var(--border)">Toca para copiar. Se cierra solo si tocas afuera — el contenido queda guardado.</div>
     <div id="plan_codigos_modal_body" style="padding:10px 14px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:12px"></div>`;
@@ -2972,11 +2979,11 @@ function renderContenidoModalCodigos(fid) {
         ${b.coincidencias.map((c, cIdx) => `
           <button type="button" onclick="copiarCodigoDetectado('${fid}', ${bIdx}, ${cIdx})"
             style="background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:9px;transition:all .12s"
-            onmouseenter="this.style.borderColor='#f97316';this.style.background='var(--surface)'" onmouseleave="this.style.borderColor='var(--border)';this.style.background='var(--surface2)'">
-            <div style="width:30px;height:30px;background:linear-gradient(135deg,#fed7aa,#fdba74);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">${ICONOS_FUENTE_CODIGOS[c._fuente] || '💊'}</div>
+            onmouseenter="this.style.borderColor='var(--mn-warn)';this.style.background='var(--surface)'" onmouseleave="this.style.borderColor='var(--border)';this.style.background='var(--surface2)'">
+            <div style="width:30px;height:30px;background:var(--mn-warn-t);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">${ICONOS_FUENTE_CODIGOS[c._fuente] || '💊'}</div>
             <div style="flex:1;min-width:0">
               <div style="font-size:12.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.nombre}</div>
-              <div style="font-size:11px;color:var(--text3);margin-top:1px">${c._fuente} · <span style="font-family:monospace;font-weight:700;color:#ea580c">${c._chip}</span></div>
+              <div style="font-size:11px;color:var(--text3);margin-top:1px">${c._fuente} · <span style="font-family:monospace;font-weight:700;color:var(--mn-warn)">${c._chip}</span></div>
             </div>
           </button>
         `).join('')}
@@ -3077,9 +3084,9 @@ function abrirModalPlanesRecosDx(fid, formId) {
   panel.dataset.formId = formId;
   panel.style.cssText = 'position:fixed;bottom:108px;right:14px;width:340px;max-width:calc(100vw - 28px);height:min(65vh,460px);background:var(--surface);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3);z-index:9995;display:flex;flex-direction:column;overflow:hidden';
   panel.innerHTML = `
-    <div style="background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+    <div style="background:var(--g-cyan);color:var(--mn-btn-tx);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
       <div style="font-size:14px;font-weight:700">💡 Recomendaciones</div>
-      <button type="button" onclick="cerrarModalPlanesRecosDx()" style="background:rgba(255,255,255,0.25);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:13px">✕</button>
+      <button type="button" onclick="cerrarModalPlanesRecosDx()" style="background:var(--mn-x);border:none;color:var(--mn-btn-tx);width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:13px">✕</button>
     </div>
     <div style="padding:8px 14px;border-bottom:1px solid var(--border)">
       <input class="form-input" id="dx_reco_q" placeholder="Buscar recomendación (sin tildes, una o varias palabras)..." oninput="renderContenidoPanelDx('${fid}','${formId}')" style="font-size:13px">
@@ -3121,7 +3128,7 @@ function renderContenidoPanelDx(fid, formId) {
         ${b.coincidencias.map((c, cIdx) => `
           <div onclick="copiarPlanRecoDetectado('${key}', ${bIdx}, ${cIdx})"
             style="background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:9px">
-            <div style="width:28px;height:28px;background:linear-gradient(135deg,#bae6fd,#7dd3fc);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">💡</div>
+            <div style="width:28px;height:28px;background:var(--mn-info-t);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">💡</div>
             <div style="flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--text);line-height:1.3">${c.nombre}</div>
             <button type="button" onclick="event.stopPropagation(); verPlanRecoDetectado('${key}', ${bIdx}, ${cIdx})" style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:3px 7px;cursor:pointer;font-size:13px">👁️</button>
           </div>`).join('')}
@@ -3191,9 +3198,9 @@ function abrirModalAntecedentes() {
     ov.onmousedown = e => { if (e.target === ov) cerrarModalAntecedentes(); };
     ov.innerHTML = `
       <div style="background:var(--surface);border-radius:16px;width:100%;max-width:760px;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden">
-        <div style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+        <div style="background:var(--g-green);color:var(--mn-btn-tx);padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
           <div style="font-size:15px;font-weight:700">📋 Antecedentes</div>
-          <button type="button" onclick="cerrarModalAntecedentes()" style="background:rgba(255,255,255,.25);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px">✕</button>
+          <button type="button" onclick="cerrarModalAntecedentes()" style="background:var(--mn-x);border:none;color:var(--mn-btn-tx);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px">✕</button>
         </div>
         <div style="padding:14px 16px">
           <div id="antmodal-ant-widget"></div>
@@ -3322,9 +3329,9 @@ function abrirModalCie10(fid, formId) {
   panel.id = `cie10_panel_${fid}`;
   panel.style.cssText = 'position:fixed;bottom:64px;right:14px;width:340px;max-width:calc(100vw - 28px);height:min(65vh,460px);background:var(--surface);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3);z-index:9995;display:flex;flex-direction:column;overflow:hidden';
   panel.innerHTML = `
-    <div style="background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+    <div style="background:var(--g-warn);color:var(--mn-btn-tx);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
       <div style="font-size:14px;font-weight:700">📖 Códigos CIE-10 sugeridos</div>
-      <button type="button" onclick="cerrarModalCie10()" style="background:rgba(255,255,255,0.25);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:13px">✕</button>
+      <button type="button" onclick="cerrarModalCie10()" style="background:var(--mn-x);border:none;color:var(--mn-btn-tx);width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:13px">✕</button>
     </div>
     <div style="padding:8px 14px;border-bottom:1px solid var(--border)">
       <input class="form-input" id="cie10_panel_q" placeholder="Buscar otro diagnóstico o código..." oninput="clearTimeout(__CIE10_MODAL_TIMER);__CIE10_MODAL_TIMER=setTimeout(()=>buscarCie10Modal('${fid}'),350)" style="font-size:13px">
@@ -3352,7 +3359,7 @@ async function buscarCie10Modal(fid) {
   if (q.length < 2) { renderListaCie10(__CIE10_SUG[fid] || []); return; }
   body.innerHTML = '<p style="text-align:center;padding:16px;color:var(--text3);font-size:12px">Buscando...</p>';
   try { renderListaCie10(await api('GET', `/cie10/buscar?q=${encodeURIComponent(q)}`)); }
-  catch (e) { body.innerHTML = `<p style="text-align:center;padding:16px;color:#dc2626;font-size:12px">⚠️ ${e.message}</p>`; }
+  catch (e) { body.innerHTML = `<p style="text-align:center;padding:16px;color:var(--mn-danger);font-size:12px">⚠️ ${e.message}</p>`; }
 }
 
 function cerrarModalPlanesRecosDx() {
@@ -4974,7 +4981,7 @@ function renderPlanesList(data) {
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0">
         <button onclick="verPlan('${plan.id}')" style="background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:12px" title="Ver completo">👁️</button>
-        <button onclick="copyToClipboard(\`${(plan.texto||'').replace(/`/g,'\\`')}\`,'✅ Plan copiado')" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:12px" title="Copiar">📋</button>
+        <button onclick="copyToClipboard(\`${(plan.texto||'').replace(/`/g,'\\`')}\`,'✅ Plan copiado')" style="background:var(--primary);color:var(--mn-btn-tx);border:none;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:12px" title="Copiar">📋</button>
       </div>
     </div>`;
   }).join('');
@@ -4999,7 +5006,7 @@ function verPlan(id) {
     <div class="btn-group" style="margin-top:14px">
       <button class="btn btn-primary" onclick="copyToClipboard(\`${(plan.texto||'').replace(/`/g,'\\`')}\`,'✅ Plan copiado')">📋 Copiar</button>
       ${CURRENT_USER?.rol === 'admin' ? `<button class="btn btn-outline" onclick="editarPlanUI('${plan.id}')">✏️ Editar</button>
-      <button class="btn" style="background:#fee2e2;color:#dc2626;border:none;border-radius:8px;padding:8px 14px;cursor:pointer" onclick="eliminarPlan('${plan.id}')">🗑️ Eliminar</button>` : ''}
+      <button class="btn" style="background:var(--mn-danger-t);color:var(--mn-danger);border:none;border-radius:8px;padding:8px 14px;cursor:pointer" onclick="eliminarPlan('${plan.id}')">🗑️ Eliminar</button>` : ''}
     </div>`;
   document.getElementById('admin-modal').classList.add('open');
 }
@@ -5156,7 +5163,7 @@ function renderRecList(data) {
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0">
         <button onclick="verRecomendacion('${rec.id}')" style="background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:12px" title="Ver completa">👁️</button>
-        <button onclick="copyToClipboard(\`${rec.texto.replace(/`/g,'\\`')}\`,'✅ Recomendación copiada')" style="background:var(--primary);color:#fff;border:none;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:12px" title="Copiar">📋</button>
+        <button onclick="copyToClipboard(\`${rec.texto.replace(/`/g,'\\`')}\`,'✅ Recomendación copiada')" style="background:var(--primary);color:var(--mn-btn-tx);border:none;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:12px" title="Copiar">📋</button>
       </div>
     </div>
   `).join('') : '<div style="text-align:center;padding:24px;color:var(--text3)">Sin resultados. Agregue recomendaciones desde Gestión de Plantillas.</div>';
@@ -5174,7 +5181,7 @@ function verRecomendacion(id) {
     <div class="btn-group" style="margin-top:14px">
       <button class="btn btn-primary" onclick="copyToClipboard(\`${rec.texto.replace(/`/g,'\\`')}\`,'✅ Recomendación copiada')">📋 Copiar</button>
       ${CURRENT_USER?.rol === 'admin' ? `<button class="btn btn-outline" onclick="editarRecomendacionUI('${rec.id}')">✏️ Editar</button>
-      <button class="btn" style="background:#fee2e2;color:#dc2626;border:none;border-radius:8px;padding:8px 14px;cursor:pointer" onclick="eliminarRecomendacion('${rec.id}')">🗑️ Eliminar</button>` : ''}
+      <button class="btn" style="background:var(--mn-danger-t);color:var(--mn-danger);border:none;border-radius:8px;padding:8px 14px;cursor:pointer" onclick="eliminarRecomendacion('${rec.id}')">🗑️ Eliminar</button>` : ''}
     </div>`;
   document.getElementById('admin-modal').classList.add('open');
 }
@@ -5353,7 +5360,7 @@ function renderCajasExamenFisico(fid, modelo) {
   cont.dataset.modelo = modelo;
   if (!item) {
     cont.style.cssText = '';
-    cont.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:14px;color:#d97706;font-size:12px">⚠️ No se encontró "${modelo.toUpperCase()}" en tu base de datos. Verifica que el nombre de la plantilla sea exactamente ese.</p>`;
+    cont.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:14px;color:var(--mn-warn);font-size:12px">⚠️ No se encontró "${modelo.toUpperCase()}" en tu base de datos. Verifica que el nombre de la plantilla sea exactamente ese.</p>`;
     return;
   }
   cont.style.cssText = 'display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px';
@@ -5753,7 +5760,7 @@ function dengueBloqueResultado(n) {
   return `<div id="den-res-${n}" data-n="${n}" class="den-res-bloque" style="background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
       <div class="den-res-titulo" style="font-size:11px;font-weight:800;color:var(--primary)">HEMOGRAMA / RESULTADO</div>
-      <button type="button" class="btn btn-outline btn-sm" style="color:#dc2626;border-color:#fca5a5;padding:2px 10px;font-size:11px" onclick="eliminarResultadoDengue(${n})">🗑️ Eliminar</button>
+      <button type="button" class="btn btn-outline btn-sm" style="color:var(--mn-danger);border-color:var(--mn-danger);padding:2px 10px;font-size:11px" onclick="eliminarResultadoDengue(${n})">🗑️ Eliminar</button>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">
       <div class="form-group" style="margin:0">${lbl('Fecha del resultado')}<input class="form-input" type="date" id="den-r${n}-fecha"></div>
@@ -5841,7 +5848,7 @@ function dengueReferenciaHtml() {
   const lista = arr => `<ul style="margin:0;padding-left:18px">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
   return `<details class="card" style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:800;font-size:14px">📚 Referencia del protocolo de dengue (informativo)</summary><div style="margin-top:10px">`
     + det('Pruebas diagnósticas y complementarias',
-        `<div class="den-prueba-sug" style="font-weight:700;color:#0369a1;margin-bottom:6px"></div>
+        `<div class="den-prueba-sug" style="font-weight:700;color:var(--mn-info);margin-bottom:6px"></div>
          <div style="font-weight:700;margin:6px 0 4px">Códigos de ayudas diagnósticas</div>${tabla(DENGUE_CODIGOS_AYUDAS, ['Código', 'Nombre', 'Observaciones'])}
          <div style="font-weight:700;margin:10px 0 4px">Otras pruebas complementarias</div>${lista(['Hemograma', 'Proteína C Reactiva', 'ALT-AST', 'Creatinina-BUN', 'Uroanálisis', 'Rx de tórax'])}
          <div style="margin-top:6px;font-weight:700">Recuerde que las ayudas diagnósticas deben ser individualizadas, no es un requisito solicitarlas en su totalidad.</div>`)
@@ -5884,7 +5891,7 @@ function renderDengueForm() {
             <div class="form-group" style="margin:0">${lbl('Presión arterial diastólica (PAD, mmHg)')}<input class="form-input" id="den-pad" inputmode="numeric" placeholder="Ej: 80" oninput="calcularPamDengue()"></div>
             <div class="form-group" style="margin:0">${lbl('Presión arterial media (PAM) — automática')}<input class="form-input" id="den-pam" readonly placeholder="Se calcula sola" style="font-weight:800;color:var(--primary)"></div>`)
       + `<div id="den-dias-info" style="font-size:12px;font-weight:700;color:var(--primary);margin:6px 0"></div>
-         <div class="den-prueba-sug" style="font-size:12px;font-weight:700;color:#0369a1;background:#e0f2fe;border-radius:8px;padding:6px 10px;margin:6px 0"></div>
+         <div class="den-prueba-sug" style="font-size:12px;font-weight:700;color:var(--mn-info);background:var(--mn-info-t);border-radius:8px;padding:6px 10px;margin:6px 0"></div>
          <div id="den-pp-info" style="display:none;font-size:12px;font-weight:700;margin:6px 0"></div>
          <div style="font-size:11px;font-weight:700;color:var(--text2);margin:8px 0 6px">SÍNTOMAS PRESENTES</div>${checksGrid(dengueChecks('den-sint', DENGUE_SINTOMAS))}`)
   + seccion('2. PREGUNTAS EPIDEMIOLÓGICAS',
@@ -5901,7 +5908,7 @@ function renderDengueForm() {
         <div class="form-group" style="margin:0">${lbl('Procedencia / residencia')}<input class="form-input" id="den-proc" placeholder="Barrio / municipio"></div>
         <div class="form-group" style="margin:0">${lbl('¿Dónde estudia o trabaja?')}<input class="form-input" id="den-lugar" placeholder="Colegio / empresa / ocupación y lugar"></div>`))
   + seccion('3. SIGNOS DE ALARMA', checksGrid(dengueChecks('den-alarma', DENGUE_ALARMA, 'actualizarClasificacionDengue()')))
-  + seccion('4. SIGNOS DE GRAVEDAD', `<div style="font-size:11.5px;color:#b45309;font-weight:700;margin-bottom:6px">Recuerda: la probabilidad de dengue grave aumenta si ha tenido infección previa durante el último año.</div>` + checksGrid(dengueChecks('den-grave', DENGUE_GRAVEDAD, 'actualizarClasificacionDengue()')))
+  + seccion('4. SIGNOS DE GRAVEDAD', `<div style="font-size:11.5px;color:var(--mn-warn);font-weight:700;margin-bottom:6px">Recuerda: la probabilidad de dengue grave aumenta si ha tenido infección previa durante el último año.</div>` + checksGrid(dengueChecks('den-grave', DENGUE_GRAVEDAD, 'actualizarClasificacionDengue()')))
   + seccion('5. COMORBILIDAD O RIESGO SOCIAL',
       checksGrid(dengueChecks('den-riesgo', DENGUE_RIESGO, 'actualizarClasificacionDengue()'))
       + `<div class="form-group" style="margin-top:8px">${lbl('Antecedentes relevantes (opcional)')}<textarea class="form-input" id="den-ant" rows="2"></textarea></div>`)
@@ -5909,8 +5916,8 @@ function renderDengueForm() {
       `<div id="den-resultados">${dengueBloqueResultado(DENGUE_N_RESULTADOS++)}</div>
        <button class="btn btn-outline btn-sm" id="den-btn-add-res" onclick="agregarResultadoDengue()">+ Agregar otro hemograma / resultado (máx. 5)</button>
        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;margin-top:10px"><input type="checkbox" id="den-lab-analisis" checked> Incluir análisis de paraclínicos (descenso / aumento / límites normales respecto a los anteriores)</label>
-       <div class="den-prueba-sug" style="font-size:12px;font-weight:700;color:#0369a1;background:#e0f2fe;border-radius:8px;padding:6px 10px;margin-top:8px"></div>
-       <div id="den-plaq-aviso" style="display:none;font-size:12px;font-weight:700;color:#b91c1c;background:#fee2e2;border-radius:8px;padding:6px 10px;margin-top:8px"></div>`)
+       <div class="den-prueba-sug" style="font-size:12px;font-weight:700;color:var(--mn-info);background:var(--mn-info-t);border-radius:8px;padding:6px 10px;margin-top:8px"></div>
+       <div id="den-plaq-aviso" style="display:none;font-size:12px;font-weight:700;color:var(--mn-danger);background:var(--mn-danger-t);border-radius:8px;padding:6px 10px;margin-top:8px"></div>`)
   + dengueReferenciaHtml()
   + `<div class="card" id="den-clasificacion" style="margin-bottom:12px;border:2px solid var(--primary)"></div>`
   + seccion('7. ANÁLISIS Y PLAN',
@@ -6101,7 +6108,7 @@ function asegurarPanelLiquidosDengue(c) {
   const clave = `${key}|${c.especial ? 'E' : 'N'}|${kg ? 1 : 0}|${key === 'A' || key === 'AIV' ? Math.round(kg) : ''}`;
   if (cont.dataset.clave === clave) return;
   cont.dataset.clave = clave;
-  if (!kg) { cont.innerHTML = '<div style="font-size:12px;color:#b45309">Escribe el peso del paciente para armar el esquema de líquidos.</div>'; return; }
+  if (!kg) { cont.innerHTML = '<div style="font-size:12px;color:var(--mn-warn)">Escribe el peso del paciente para armar el esquema de líquidos.</div>'; return; }
   const selStyle = 'padding:5px 8px;font-size:12px';
   cont.innerHTML = `<div style="font-size:11px;color:var(--text2);margin-bottom:6px">Líquido: <strong>SOLUCIÓN CRISTALOIDE (HARTMANN O SSN 0,9 %)</strong>. Elige la dosis de la guía en cada paso, o escoge "OTRO" y escribe los ML para que se calcule.</div>` +
     pasos.map(st => {
@@ -6340,15 +6347,15 @@ function actualizarClasificacionDengue() {
   asegurarPanelLiquidosDengue(c);
   const dxEl = document.getElementById('den_dx');
   if (dxEl && !dxEl.dataset.editado && dxEl.value !== c.nombre) { dxEl.value = c.nombre; detectarPlanesRecosEnDx('den_dx'); }
-  const color = c.cie10 === 'A972' ? '#dc2626' : c.cie10 === 'A971' ? '#d97706' : '#059669';
+  const color = c.cie10 === 'A972' ? 'var(--mn-danger)' : c.cie10 === 'A971' ? 'var(--mn-warn)' : 'var(--mn-ok)';
   box.style.borderColor = color;
   box.innerHTML = `<div style="font-size:10px;font-weight:800;color:${color};text-transform:uppercase">Clasificación automática (OMS 2009 / INS)</div>
     <div style="font-size:15px;font-weight:800;margin-top:2px">${c.nombre} — <span style="color:${color}">${c.cie10}</span></div>
     <div style="font-size:12px;color:var(--text2);margin-top:2px">${c.grupo}</div>
-    ${c.porLab.length ? `<div style="font-size:11px;color:#b45309;margin-top:6px">⚙️ Detectado automáticamente: ${c.porLab.join(' · ')}</div>` : ''}
-    ${avisosProtocoloDengue(c).map(a => `<div style="font-size:11.5px;font-weight:700;color:${a.warn ? '#b91c1c' : '#0369a1'};margin-top:6px">${a.warn ? '⚠️' : 'ℹ️'} ${a.txt}</div>`).join('')}
+    ${c.porLab.length ? `<div style="font-size:11px;color:var(--mn-warn);margin-top:6px">⚙️ Detectado automáticamente: ${c.porLab.join(' · ')}</div>` : ''}
+    ${avisosProtocoloDengue(c).map(a => `<div style="font-size:11.5px;font-weight:700;color:${a.warn ? 'var(--mn-danger)' : 'var(--mn-info)'};margin-top:6px">${a.warn ? '⚠️' : 'ℹ️'} ${a.txt}</div>`).join('')}
     ${(() => { const pl = planProtocoloDengue(c, 'vista'); return pl ? `<div style="font-size:11.5px;white-space:pre-wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)">📋 ${pl.join('\n').replace(/</g,'&lt;')}</div>` : ''; })()}
-    ${(() => { const e = esquemaLiquidosDengue(c, 'vista'); return e ? `<div style="font-size:11.5px;white-space:pre-wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)">💧 ${e.replace(/</g,'&lt;')}</div>` : `<div style="font-size:11.5px;color:#b45309;margin-top:8px">💧 Escribe el peso del paciente para calcular el esquema de líquidos.</div>`; })()}`;
+    ${(() => { const e = esquemaLiquidosDengue(c, 'vista'); return e ? `<div style="font-size:11.5px;white-space:pre-wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)">💧 ${e.replace(/</g,'&lt;')}</div>` : `<div style="font-size:11.5px;color:var(--mn-warn);margin-top:8px">💧 Escribe el peso del paciente para calcular el esquema de líquidos.</div>`; })()}`;
 }
 
 // Encabezado del análisis: SOLO evolución + síntomas + epidemiología.
@@ -6367,14 +6374,14 @@ function calcularPamDengue() {
   const el = document.getElementById('den-pam');
   if (el) {
     el.value = r.pam ? `${r.pam} mmHg${r.pam < 65 ? ' ⚠️ BAJA' : ''}` : '';
-    el.style.color = r.pam && r.pam < 65 ? '#dc2626' : 'var(--primary)';
-    el.style.borderColor = r.pam && r.pam < 65 ? '#dc2626' : '';
+    el.style.color = r.pam && r.pam < 65 ? 'var(--mn-danger)' : 'var(--primary)';
+    el.style.borderColor = r.pam && r.pam < 65 ? 'var(--mn-danger)' : '';
   }
   const ppEl = document.getElementById('den-pp-info');
   if (ppEl) {
     const pp = presionPulsoDengue();
     ppEl.style.display = pp === null ? 'none' : '';
-    ppEl.style.color = pp !== null && pp <= 20 ? '#b91c1c' : 'var(--text2)';
+    ppEl.style.color = pp !== null && pp <= 20 ? 'var(--mn-danger)' : 'var(--text2)';
     ppEl.textContent = pp === null ? '' : `PRESIÓN DE PULSO (PAS − PAD): ${pp} MMHG${pp <= 20 ? ' ⚠️ ≤20: HIPOTENSIÓN DE FASE TARDÍA, CRITERIO DE DENGUE GRAVE (SUGIERE GRUPO C)' : ''}`;
   }
   actualizarClasificacionDengue();
@@ -7625,7 +7632,7 @@ function ituGuiaRender(d, c) {
   if (c.bacAsint && c.loc) chips += `<span class="ituv-chip ituv-chip-mod">Bacteriuria asintomática</span>`;
 
   // Riesgos en 3 tipos con contadores (los factores compartidos cuentan en cada tipo donde aparecen)
-  const RK = [['adv', 'Evolución adversa', '#d97706'], ['res', 'Microorganismo resistente', '#9333ea'], ['fra', 'Fracaso terapéutico', '#0284c7']];
+  const RK = [['adv', 'Evolución adversa', 'var(--mn-warn)'], ['res', 'Microorganismo resistente', 'var(--mn-vi)'], ['fra', 'Fracaso terapéutico', 'var(--mn-info)']];
   let rkc = RK.map(k => { const its = G.factores[k[0]].items.filter(x => d[k[0]].indexOf(x.id) >= 0).map(x => x.t);
     return `<span class="ituv-chip ituv-chip-rk" style="border-color:${k[2]};color:${k[2]}" title="${e(its.join('; ') || 'ninguno marcado')}">${e(k[1])}: ${its.length}</span>`; }).join('');
   const chipsCls = chips; chips = chips + '<span class="ituv-sep">|</span>' + rkc;
@@ -8273,7 +8280,7 @@ function calcularInfusiones() {
         </div>
         <div style="text-align:right;flex-shrink:0">
           ${sinPeso
-            ? '<div style="font-size:11px;color:#d97706;font-weight:700">⚖️ Requiere peso</div>'
+            ? '<div style="font-size:11px;color:var(--mn-warn);font-weight:700">⚖️ Requiere peso</div>'
             : `<div style="font-size:16px;font-weight:800;color:var(--text)">${fmtCc(ccMin)} – ${fmtCc(ccMax)} <span style="font-size:10.5px;color:var(--text3)">cc/h</span></div>`}
         </div>
       </div>
@@ -8281,13 +8288,13 @@ function calcularInfusiones() {
         <label style="font-size:11px;color:var(--text3);font-weight:700">Dosis → CC/h:</label>
         <input class="form-input" id="inf-dosis-${i}" type="text" inputmode="decimal" placeholder="${m.min}" value="${!isNaN(dosisElegida)?dosisElegida:''}" oninput="actualizarDosisInfusion(${i})" style="width:100px;padding:6px 10px;font-size:13px">
         <span style="font-size:11px;color:var(--text3)">${m.unidad}</span>
-        <span id="inf-dosis-res-${i}" style="font-size:14px;font-weight:800;color:#16a34a;margin-left:auto">${ccElegida !== null ? `→ ${fmtCc(ccElegida)} cc/h` : ''}</span>
+        <span id="inf-dosis-res-${i}" style="font-size:14px;font-weight:800;color:var(--mn-ok);margin-left:auto">${ccElegida !== null ? `→ ${fmtCc(ccElegida)} cc/h` : ''}</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">
         <label style="font-size:11px;color:var(--text3);font-weight:700">CC/h en bomba → Dosis:</label>
         <input class="form-input" id="inf-cch-${i}" type="text" inputmode="decimal" placeholder="Ej: 8" value="${!isNaN(ccHActual)?ccHActual:''}" oninput="actualizarCcHInfusion(${i})" style="width:100px;padding:6px 10px;font-size:13px">
         <span style="font-size:11px;color:var(--text3)">cc/h</span>
-        <span id="inf-cch-res-${i}" style="font-size:14px;font-weight:800;color:#0284c7;margin-left:auto">${dosisDesdeCc !== null ? `→ ${fmtDosis(dosisDesdeCc)} ${m.unidad}` : ''}</span>
+        <span id="inf-cch-res-${i}" style="font-size:14px;font-weight:800;color:var(--mn-info);margin-left:auto">${dosisDesdeCc !== null ? `→ ${fmtDosis(dosisDesdeCc)} ${m.unidad}` : ''}</span>
       </div>
     </div>`;
   }).join('');
@@ -8536,7 +8543,7 @@ function abrirPedicalCalcRapida() {
       <button class="btn btn-outline btn-sm" onclick="calcInsert('-')" style="color:var(--primary);font-weight:700">−</button>
       <button class="btn btn-outline btn-sm" onclick="calcInsert('0')">0</button>
       <button class="btn btn-outline btn-sm" onclick="calcInsert('.')">.</button>
-      <button class="btn btn-outline btn-sm" onclick="calcClear()" style="color:#dc2626">C</button>
+      <button class="btn btn-outline btn-sm" onclick="calcClear()" style="color:var(--mn-danger)">C</button>
       <button class="btn btn-outline btn-sm" onclick="calcInsert('+')" style="color:var(--primary);font-weight:700">+</button>
     </div>`;
   document.getElementById('admin-modal').classList.add('open');
@@ -9053,7 +9060,7 @@ async function cargarSolicitudesPendientes() {
     const solicitudes = await api('GET', '/cuenta/solicitudes-pendientes');
     renderSolicitudesPendientes(solicitudes);
   } catch (e) {
-    document.getElementById('admin-modal-body').innerHTML = `<p style="color:#dc2626;text-align:center">${e.message}</p>`;
+    document.getElementById('admin-modal-body').innerHTML = `<p style="color:var(--mn-danger);text-align:center">${e.message}</p>`;
   }
 }
 
@@ -9548,7 +9555,7 @@ function renderNotasRapidas() {
         <button class="btn btn-primary btn-sm" onclick="guardarNotaRapida('${n.id}')">💾 Guardar</button>
         <button class="btn btn-outline btn-sm" onclick="copyText('nr-text-${n.id}')">📋 Copiar</button>
         <button class="btn btn-outline btn-sm" onclick="addFavFromTA('Nota Rápida','nr-text-${n.id}')">⭐ Favorito</button>
-        <button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:none;cursor:pointer;border-radius:8px;padding:5px 12px" onclick="eliminarNotaRapida('${n.id}')">🗑️ Eliminar</button>
+        <button class="btn btn-sm" style="background:var(--mn-danger-t);color:var(--mn-danger);border:none;cursor:pointer;border-radius:8px;padding:5px 12px" onclick="eliminarNotaRapida('${n.id}')">🗑️ Eliminar</button>
       </div>
     </div>
   `).join('');
@@ -9609,7 +9616,7 @@ function verNotaCompleta(idx) {
     <div class="btn-group" style="margin-top:14px">
       <button class="btn btn-primary" onclick="copiarNota(${idx});cerrarAdminModal()">📋 Copiar nota completa</button>
       <button class="btn btn-outline" onclick="cerrarAdminModal()">Cerrar</button>
-      <button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:none;cursor:pointer;border-radius:8px;padding:5px 12px" onclick="cerrarAdminModal();eliminarNotaTurno('${n.id}')">🗑️ Eliminar</button>
+      <button class="btn btn-sm" style="background:var(--mn-danger-t);color:var(--mn-danger);border:none;cursor:pointer;border-radius:8px;padding:5px 12px" onclick="cerrarAdminModal();eliminarNotaTurno('${n.id}')">🗑️ Eliminar</button>
     </div>`;
   document.getElementById('admin-modal').classList.add('open');
 }
@@ -9668,8 +9675,8 @@ async function cargarUsuariosAdmin() {
         const venc = new Date(u.fecha_vencimiento);
         const diasRestantes = Math.ceil((venc - hoy) / (1000*60*60*24));
         const vencida = diasRestantes < 0;
-        const color = vencida ? '#dc2626' : (diasRestantes <= 5 ? '#d97706' : '#166534');
-        const bg = vencida ? '#fee2e2' : (diasRestantes <= 5 ? '#fef3c7' : '#dcfce7');
+        const color = vencida ? 'var(--mn-danger)' : (diasRestantes <= 5 ? 'var(--mn-warn)' : 'var(--mn-ok)');
+        const bg = vencida ? 'var(--mn-danger-t)' : (diasRestantes <= 5 ? 'var(--mn-warn-t)' : 'var(--mn-ok-t)');
         const txt = vencida ? `Vencida (${venc.toLocaleDateString('es-CO')})` : `${u.paquete_nombre||''} · vence ${venc.toLocaleDateString('es-CO')}`;
         subBadge = `<span style="background:${bg};color:${color};padding:2px 9px;border-radius:50px;font-size:11px;font-weight:700">${txt}</span>`;
       }
@@ -9677,18 +9684,18 @@ async function cargarUsuariosAdmin() {
       <tr>
         <td><strong>${u.documento}</strong></td>
         <td>${u.nombre}</td>
-        <td><span style="background:${u.rol==='admin'?'#fef3c7':'var(--primary-light)'};color:${u.rol==='admin'?'#92400e':'var(--primary)'};padding:2px 9px;border-radius:50px;font-size:11px;font-weight:700">${u.rol}</span></td>
-        <td><span style="background:${u.activo?'#dcfce7':'#fee2e2'};color:${u.activo?'#166534':'#dc2626'};padding:2px 9px;border-radius:50px;font-size:11px;font-weight:700">${u.activo?'Activo':'Inactivo'}</span></td>
+        <td><span style="background:${u.rol==='admin'?'var(--mn-warn-t)':'var(--primary-light)'};color:${u.rol==='admin'?'var(--mn-warn)':'var(--primary)'};padding:2px 9px;border-radius:50px;font-size:11px;font-weight:700">${u.rol}</span></td>
+        <td><span style="background:${u.activo?'var(--mn-ok-t)':'var(--mn-danger-t)'};color:${u.activo?'var(--mn-ok)':'var(--mn-danger)'};padding:2px 9px;border-radius:50px;font-size:11px;font-weight:700">${u.activo?'Activo':'Inactivo'}</span></td>
         <td>${subBadge}</td>
         <td style="font-size:12px;color:var(--text3)">${u.last_login ? new Date(u.last_login).toLocaleString('es-CO') : 'Nunca'}</td>
         <td style="white-space:nowrap">
           <button class="btn btn-outline btn-sm" onclick='abrirModalUsuario(${JSON.stringify(u)})'>✏️</button>
           ${u.rol!=='admin' ? `<button class="btn btn-sm" style="background:var(--primary-light);color:var(--primary);border:none;cursor:pointer;margin-left:4px;border-radius:6px;padding:5px 10px" onclick='abrirAsignarPaquete(${JSON.stringify(u)})'>📦</button>` : ''}
-          ${u.id !== CURRENT_USER?.id ? `<button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:none;cursor:pointer;margin-left:4px;border-radius:6px;padding:5px 10px" onclick="desactivarUsuario('${u.id}','${u.nombre}')">🗑️</button>` : ''}
+          ${u.id !== CURRENT_USER?.id ? `<button class="btn btn-sm" style="background:var(--mn-danger-t);color:var(--mn-danger);border:none;cursor:pointer;margin-left:4px;border-radius:6px;padding:5px 10px" onclick="desactivarUsuario('${u.id}','${u.nombre}')">🗑️</button>` : ''}
         </td>
       </tr>`;
     }).join('');
-  } catch (e) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:20px;color:#dc2626">${e.message}</td></tr>`; }
+  } catch (e) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--mn-danger)">${e.message}</td></tr>`; }
 }
 
 // =============================================
@@ -9708,7 +9715,7 @@ async function abrirAsignarPaquete(u) {
       Suscripción actual: <strong>${u.paquete_nombre||'—'}</strong> · vence ${new Date(u.fecha_vencimiento).toLocaleDateString('es-CO')}
     </div>` : ''}
     ${activos.length === 0
-      ? `<p style="color:#dc2626;font-size:13px">No hay paquetes activos. Cree uno primero en "📦 Paquetes de Suscripción".</p>`
+      ? `<p style="color:var(--mn-danger);font-size:13px">No hay paquetes activos. Cree uno primero en "📦 Paquetes de Suscripción".</p>`
       : `<div class="form-group"><label class="form-label">Paquete *</label>
           <select class="form-input" id="asig-paquete">
             ${activos.map(p => `<option value="${p.id}">${p.nombre} (${p.duracion_dias} días)</option>`).join('')}
@@ -9785,15 +9792,15 @@ async function renderListaPaquetes() {
         <div>
           <strong style="font-size:13px">${p.nombre}</strong>
           <span style="font-size:12px;color:var(--text3);margin-left:8px">${p.duracion_dias} días</span>
-          ${!p.activo ? '<span style="margin-left:8px;font-size:11px;color:#dc2626">(inactivo)</span>' : ''}
+          ${!p.activo ? '<span style="margin-left:8px;font-size:11px;color:var(--mn-danger)">(inactivo)</span>' : ''}
         </div>
         <div>
           <button class="btn btn-outline btn-sm" onclick='editarPaquete(${JSON.stringify(p)})'>✏️</button>
-          <button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:none;cursor:pointer;margin-left:4px;border-radius:6px;padding:5px 10px" onclick="eliminarPaquete('${p.id}','${p.nombre}')">🗑️</button>
+          <button class="btn btn-sm" style="background:var(--mn-danger-t);color:var(--mn-danger);border:none;cursor:pointer;margin-left:4px;border-radius:6px;padding:5px 10px" onclick="eliminarPaquete('${p.id}','${p.nombre}')">🗑️</button>
         </div>
       </div>`).join('');
   } catch (e) {
-    el.innerHTML = `<p style="color:#dc2626;font-size:13px">${e.message}</p>`;
+    el.innerHTML = `<p style="color:var(--mn-danger);font-size:13px">${e.message}</p>`;
   }
 }
 
@@ -9894,7 +9901,7 @@ async function cargarCodigosAdmin() {
   try {
     ADMIN_ALL_CODIGOS = await api('GET', `/codigos?tipo=${ADMIN_CODIGOS_TIPO}`);
     renderTablaCodigosAdmin(ADMIN_ALL_CODIGOS);
-  } catch (e) { cont.innerHTML = `<p style="text-align:center;color:#dc2626;padding:20px">${e.message}</p>`; }
+  } catch (e) { cont.innerHTML = `<p style="text-align:center;color:var(--mn-danger);padding:20px">${e.message}</p>`; }
 }
 
 // Renderiza los códigos agrupados por categoría, cada tarjeta arrastrable
@@ -9920,7 +9927,7 @@ function renderTablaCodigosAdmin(codigos) {
       <div style="display:flex;flex-wrap:wrap;gap:8px">
         ${items.map(c => `
           <div draggable="true" ondragstart="arrastrarCodigo(event,'${c.id}')"
-            style="background:${c.activo?'var(--surface2)':'#fee2e2'};border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;cursor:grab;min-width:150px;user-select:none">
+            style="background:${c.activo?'var(--surface2)':'var(--mn-danger-t)'};border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;cursor:grab;min-width:150px;user-select:none">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
               <code style="font-weight:700;color:var(--primary);font-size:12px">${c.codigo}</code>
               <div style="display:flex;gap:2px;flex-shrink:0">
@@ -9929,7 +9936,7 @@ function renderTablaCodigosAdmin(codigos) {
               </div>
             </div>
             <div style="font-size:12px;color:var(--text);margin-top:2px">${c.nombre}</div>
-            ${!c.activo ? `<div style="font-size:10px;color:#dc2626;font-weight:600;margin-top:2px">INACTIVO</div>` : ''}
+            ${!c.activo ? `<div style="font-size:10px;color:var(--mn-danger);font-weight:600;margin-top:2px">INACTIVO</div>` : ''}
           </div>`).join('')}
       </div>
     </div>`).join('');
@@ -10030,7 +10037,7 @@ async function procesarCargaMasivaCodigos() {
   });
   const invalidas = filas.filter(f => !f.codigo || !f.nombre);
   if (invalidas.length) {
-    resultadoEl.innerHTML = `<p style="color:#dc2626">⚠️ ${invalidas.length} línea(s) sin código o nombre — revise el formato antes de continuar.</p>`;
+    resultadoEl.innerHTML = `<p style="color:var(--mn-danger)">⚠️ ${invalidas.length} línea(s) sin código o nombre — revise el formato antes de continuar.</p>`;
     return;
   }
 
@@ -10049,8 +10056,8 @@ async function procesarCargaMasivaCodigos() {
   btn.disabled = false; btn.textContent = '📤 Cargar Códigos';
 
   resultadoEl.innerHTML = `
-    <p style="color:${errores.length?'#dc2626':'#166534'};font-weight:600">✅ ${ok} agregado(s)${errores.length ? `, ⚠️ ${errores.length} con error` : ''}</p>
-    ${errores.length ? `<ul style="margin:6px 0 0 18px;color:#dc2626;font-size:11px">${errores.map(e=>`<li>${e}</li>`).join('')}</ul>` : ''}`;
+    <p style="color:${errores.length?'var(--mn-danger)':'var(--mn-ok)'};font-weight:600">✅ ${ok} agregado(s)${errores.length ? `, ⚠️ ${errores.length} con error` : ''}</p>
+    ${errores.length ? `<ul style="margin:6px 0 0 18px;color:var(--mn-danger);font-size:11px">${errores.map(e=>`<li>${e}</li>`).join('')}</ul>` : ''}`;
 
   if (ok) {
     ADMIN_CODIGOS_TIPO = tipo;
@@ -10316,6 +10323,7 @@ function festivosColombia(anio) {
 const CICLO_TURNOS = ['corrido','noche','posturno','libre'];
 const TURNO_LABELS = { corrido:'Corrido', noche:'Noche', posturno:'Posturno', libre:'Libre' };
 const TURNO_COLORES = { corrido:'#3b82f6', noche:'#7c3aed', posturno:'#f59e0b', libre:'#10b981' };
+const TURNO_TXT = { corrido:'var(--mn-info)', noche:'var(--mn-vi)', posturno:'var(--mn-warn)', libre:'var(--mn-ok)' };
 let TURNO_ANCLA = { fecha:'2026-07-15', turno:'posturno' }; // default de fábrica
 
 async function cargarTurnoAnclaDB() {
@@ -10390,7 +10398,7 @@ async function renderCalendarioMedico() {
     const numNotas = CAL_NOTAS_CONTEO[fechaStr] || 0;
     return `
       <div onclick="irADiaDesdeMes('${fechaStr}')" title="${festivoNombre||''}"
-        style="aspect-ratio:1;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:${TURNO_COLORES[turno]}22;border:1px solid ${esHoy?'var(--primary)':'transparent'};position:relative;font-size:10.5px;font-weight:${esHoy?800:500};color:${festivoNombre?'#dc2626':'var(--text)'}">
+        style="aspect-ratio:1;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:${TURNO_COLORES[turno]}22;border:1px solid ${esHoy?'var(--primary)':'transparent'};position:relative;font-size:10.5px;font-weight:${esHoy?800:500};color:${festivoNombre?'var(--mn-danger)':'var(--text)'}">
         ${fecha.getDate()}
         ${numNotas ? `<span style="position:absolute;bottom:1px;right:1px;width:5px;height:5px;border-radius:50%;background:var(--primary)"></span>` : ''}
       </div>`;
@@ -10452,10 +10460,10 @@ async function renderSemanaCalendario() {
         style="flex:1 1 90px;min-width:78px;max-width:130px;border-radius:14px;padding:12px 6px;cursor:pointer;text-align:center;background:${TURNO_COLORES[turno]}1a;border:1.5px solid ${esHoy?'var(--primary)':TURNO_COLORES[turno]+'55'};position:relative;transition:transform .1s"
         onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
         <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase">${diasNombre[i].slice(0,3)}</div>
-        <div style="font-size:22px;font-weight:${esHoy?800:600};color:${festivoNombre?'#dc2626':'var(--text)'};margin:4px 0">${fecha.getDate()}</div>
-        <div style="font-size:10px;font-weight:700;color:${TURNO_COLORES[turno]};text-transform:uppercase;letter-spacing:.3px">${TURNO_LABELS[turno]}</div>
+        <div style="font-size:22px;font-weight:${esHoy?800:600};color:${festivoNombre?'var(--mn-danger)':'var(--text)'};margin:4px 0">${fecha.getDate()}</div>
+        <div style="font-size:10px;font-weight:700;color:${TURNO_TXT[turno]};text-transform:uppercase;letter-spacing:.3px">${TURNO_LABELS[turno]}</div>
         ${festivoNombre ? `<div style="font-size:13px;margin-top:3px" title="${festivoNombre}">🎉</div>` : ''}
-        ${numNotas ? `<div style="position:absolute;top:6px;right:6px;background:var(--primary);color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700">${numNotas}</div>` : ''}
+        ${numNotas ? `<div style="position:absolute;top:6px;right:6px;background:var(--primary);color:var(--mn-btn-tx);border-radius:50%;width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700">${numNotas}</div>` : ''}
       </div>`;
   }).join('');
 
@@ -10531,7 +10539,7 @@ async function buscarPacientePorDocumento() {
   cont.innerHTML = '<p style="text-align:center;padding:20px;color:var(--text3)">Buscando...</p>';
   let notas;
   try { notas = await api('GET', `/notas/paciente?q=${encodeURIComponent(q)}`); }
-  catch (e) { cont.innerHTML = `<p style="text-align:center;padding:20px;color:#dc2626">${e.message}</p>`; return; }
+  catch (e) { cont.innerHTML = `<p style="text-align:center;padding:20px;color:var(--mn-danger)">${e.message}</p>`; return; }
 
   if (!notas.length) {
     cont.innerHTML = '<div class="card"><p style="text-align:center;color:var(--text3);padding:20px">No se encontraron notas con ese nombre o documento (solo se buscan las notas de retención indefinida — recuerda que las de 24h ya se habrán borrado).</p></div>';
@@ -10600,7 +10608,7 @@ async function abrirFichaPaciente(documento, nombre) {
   try {
     FP_NOTAS_TODAS = await api('GET', `/notas/paciente/ingresos?documento=${encodeURIComponent(documento)}`);
   } catch (e) {
-    document.getElementById('fp-header-card').innerHTML = `<div style="text-align:center;padding:24px;color:#dc2626"><div style="font-size:24px;margin-bottom:6px">⚠️</div>${e.message}</div>`;
+    document.getElementById('fp-header-card').innerHTML = `<div style="text-align:center;padding:24px;color:var(--mn-danger)"><div style="font-size:24px;margin-bottom:6px">⚠️</div>${e.message}</div>`;
     return;
   }
   renderFichaPaciente();
@@ -10625,7 +10633,7 @@ function renderFichaPaciente() {
   });
 
   document.getElementById('fp-header-card').innerHTML = `
-    <div style="background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:16px;padding:22px 20px;color:#fff">
+    <div style="background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:16px;padding:22px 20px;color:var(--mn-btn-tx)">
       <div style="display:flex;align-items:center;gap:14px">
         <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex-shrink:0">${iniciales}</div>
         <div style="min-width:0">
@@ -10643,7 +10651,7 @@ function renderFichaPaciente() {
           <div style="font-size:9.5px;opacity:.8;text-transform:uppercase;letter-spacing:.5px">Ingreso${ordenGrupos.length===1?'':'s'}</div>
         </div>
       </div>
-      <button onclick="verHistorialAnalisisIA('${documento}')" style="width:100%;margin-top:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px;color:#fff;font-size:12px;font-weight:700;cursor:pointer">🤖 Ver Historial de Análisis IA</button>
+      <button onclick="verHistorialAnalisisIA('${documento}')" style="width:100%;margin-top:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px;color:var(--mn-btn-tx);font-size:12px;font-weight:700;cursor:pointer">🤖 Ver Historial de Análisis IA</button>
     </div>`;
 
   if (!ordenGrupos.length) {
@@ -10665,15 +10673,15 @@ function renderFichaPaciente() {
       : `${new Date(masAntigua.created_at).toLocaleDateString('es-CO')} — ${new Date(masReciente.created_at).toLocaleDateString('es-CO')}`;
 
     return `
-      <div class="card" style="margin-bottom:14px;padding:0;overflow:hidden;border-left:4px solid ${activo?'#16a34a':'var(--border)'}">
+      <div class="card" style="margin-bottom:14px;padding:0;overflow:hidden;border-left:4px solid ${activo?'var(--mn-ok)':'var(--border)'}">
         <div onclick="toggleIngresoFicha('${episodioId}')" style="padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer">
           <div style="display:flex;align-items:center;gap:12px;min-width:0">
-            <div style="width:36px;height:36px;border-radius:10px;background:${activo?'#dcfce7':'var(--surface2)'};display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">${activo?'🟢':'⚫'}</div>
+            <div style="width:36px;height:36px;border-radius:10px;background:${activo?'var(--mn-ok-t)':'var(--surface2)'};display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">${activo?'🟢':'⚫'}</div>
             <div style="min-width:0">
               <div style="font-weight:700;font-size:14.5px;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                 <span>Ingreso ${numeroIngreso}</span>
                 ${activo
-                  ? '<span style="color:#16a34a;font-size:10px;font-weight:800;background:#dcfce7;padding:2px 9px;border-radius:20px;letter-spacing:.3px">ACTIVO</span>'
+                  ? '<span style="color:var(--mn-ok);font-size:10px;font-weight:800;background:var(--mn-ok-t);padding:2px 9px;border-radius:20px;letter-spacing:.3px">ACTIVO</span>'
                   : '<span style="color:var(--text3);font-size:10px;font-weight:700;background:var(--surface2);padding:2px 9px;border-radius:20px;letter-spacing:.3px">CERRADO</span>'}
               </div>
               <div style="font-size:12px;color:var(--text3);margin-top:2px">${rangoFechas} · ${notasIngreso.length} nota${notasIngreso.length===1?'':'s'}</div>
@@ -10728,7 +10736,7 @@ function verNotaFicha(nota) {
       <button class="btn btn-outline" onclick="editarNotaFichaUI()">✏️ Editar</button>
       <button class="btn btn-outline" onclick="usarComoBaseViajarAFormulario(FP_NOTA_ACTIVA, () => usarComoBaseDesdeFichaUI())">📋 Usar como base</button>
       <button class="btn btn-outline" onclick="duplicarNota(FP_NOTA_ACTIVA, () => { cerrarAdminModal(); abrirFichaPaciente(FP_DOCUMENTO_ACTUAL, FP_NOTA_ACTIVA.paciente); })">🗐 Duplicar</button>
-      ${CURRENT_USER?.rol === 'admin' ? `<button class="btn" style="background:#fee2e2;color:#dc2626;border:none;border-radius:8px;padding:8px 14px;cursor:pointer" onclick="eliminarNotaFicha('${nota.id}')">🗑️ Eliminar</button>` : ''}
+      ${CURRENT_USER?.rol === 'admin' ? `<button class="btn" style="background:var(--mn-danger-t);color:var(--mn-danger);border:none;border-radius:8px;padding:8px 14px;cursor:pointer" onclick="eliminarNotaFicha('${nota.id}')">🗑️ Eliminar</button>` : ''}
     </div>`;
   document.getElementById('admin-modal').classList.add('open');
 }
@@ -10917,7 +10925,7 @@ function verNotaDesdeBusqueda(nota) {
       <button class="btn btn-outline" onclick="editarNotaDesdeBusquedaUI()">✏️ Editar</button>
       <button class="btn btn-outline" onclick="usarComoBaseViajarAFormulario()">📋 Usar como base</button>
       <button class="btn btn-outline" onclick="duplicarNota(BP_NOTA_ACTIVA, () => { cerrarAdminModal(); buscarPacientePorDocumento(); })">🗐 Duplicar</button>
-      ${CURRENT_USER?.rol === 'admin' ? `<button class="btn" style="background:#fee2e2;color:#dc2626;border:none;border-radius:8px;padding:8px 14px;cursor:pointer" onclick="eliminarNotaDesdeBusqueda('${nota.id}')">🗑️ Eliminar</button>` : ''}
+      ${CURRENT_USER?.rol === 'admin' ? `<button class="btn" style="background:var(--mn-danger-t);color:var(--mn-danger);border:none;border-radius:8px;padding:8px 14px;cursor:pointer" onclick="eliminarNotaDesdeBusqueda('${nota.id}')">🗑️ Eliminar</button>` : ''}
     </div>`;
   document.getElementById('admin-modal').classList.add('open');
 }
@@ -11071,7 +11079,7 @@ function renderPanelCalendario() {
 
   const sidebar = `
     <div style="flex:1 1 190px;min-width:170px">
-      <div style="font-size:11px;color:var(--text2);margin-bottom:8px">Turno: <strong style="color:${TURNO_COLORES[turno]}">${TURNO_LABELS[turno]}</strong></div>
+      <div style="font-size:11px;color:var(--text2);margin-bottom:8px">Turno: <strong style="color:${TURNO_TXT[turno]}">${TURNO_LABELS[turno]}</strong></div>
       <div style="display:flex;flex-direction:column;gap:4px;max-height:56vh;overflow-y:auto">
         ${CATEGORIAS_NOTAS_CALENDARIO.map(c => `
           <button onclick="seleccionarCategoriaCalendario('${c.id}')"
@@ -11123,7 +11131,7 @@ function renderPanelCalendario() {
         <button class="btn btn-outline btn-sm" onclick="editarNotaCalendario('${n.id}')">✏️ Editar</button>
         <button class="btn btn-outline btn-sm" onclick="usarComoBaseViajarAFormulario(CAL_NOTA_ACTIVA, () => usarComoBaseNota(CAL_NOTA_ACTIVA.id))">📋 Usar como base</button>
         <button class="btn btn-outline btn-sm" onclick="duplicarNota(CAL_NOTA_ACTIVA, () => abrirDiaCalendario(CAL_FECHA_SELECCIONADA))">🗐 Duplicar</button>
-        ${CURRENT_USER?.rol === 'admin' ? `<button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:none;border-radius:8px;padding:8px 14px;cursor:pointer" onclick="eliminarNotaCalendario('${n.id}')">🗑️ Eliminar</button>` : ''}
+        ${CURRENT_USER?.rol === 'admin' ? `<button class="btn btn-sm" style="background:var(--mn-danger-t);color:var(--mn-danger);border:none;border-radius:8px;padding:8px 14px;cursor:pointer" onclick="eliminarNotaCalendario('${n.id}')">🗑️ Eliminar</button>` : ''}
       </div>`;
   } else if ((CAL_VISTA === 'editar' || CAL_VISTA === 'basar') && CAL_NOTA_ACTIVA) {
     const n = CAL_NOTA_ACTIVA;
@@ -11759,7 +11767,7 @@ function abrirEditorModulos() {
   EDITOR_MODO_PERSONAL = CURRENT_USER?.rol !== 'admin';
   setModalWidth('xwide');
   const btn = document.getElementById('home-edit-btn');
-  if (btn) { btn.textContent='✅ Guardar'; btn.style.background='var(--primary)'; btn.style.color='#fff'; btn.style.borderColor='var(--primary)'; }
+  if (btn) { btn.textContent='✅ Guardar'; btn.style.background='var(--primary)'; btn.style.color='var(--mn-btn-tx)'; btn.style.borderColor='var(--primary)'; }
 
   const cats = getCategoriasEditor();
   document.getElementById('admin-modal-title').textContent = EDITOR_MODO_PERSONAL
@@ -11834,7 +11842,7 @@ function renderEditorCategorias(cats) {
           style="flex:1;padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:12px;font-weight:700;text-transform:uppercase;background:var(--surface2)">
         <button onclick="moverCategoria('${cat.id}',-1)" style="background:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:12px" title="Subir">▲</button>
         <button onclick="moverCategoria('${cat.id}',1)" style="background:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:12px" title="Bajar">▼</button>
-        <button onclick="eliminarCategoria('${cat.id}')" style="background:#fee2e2;color:#dc2626;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:12px" title="Eliminar">🗑️</button>
+        <button onclick="eliminarCategoria('${cat.id}')" style="background:var(--mn-danger-t);color:var(--mn-danger);border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:12px" title="Eliminar">🗑️</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;min-height:40px;background:var(--surface2);border-radius:8px;padding:8px;border:2px dashed var(--border)"
         id="drop-${cat.id}"
@@ -11911,7 +11919,7 @@ function actualizarBotonesTamano() {
     if (!btn) return;
     if (s === actual) {
       btn.style.background = 'var(--primary)';
-      btn.style.color = '#fff';
+      btn.style.color = 'var(--mn-btn-tx)';
       btn.style.borderColor = 'var(--primary)';
     } else {
       btn.style.background = 'var(--surface)';
@@ -12443,7 +12451,7 @@ function renderCamposConstructor() {
           <input type="checkbox" ${c.requerido?'checked':''} onchange="CTOR_CAMPOS.find(x=>x.uid==='${c.uid}').requerido=this.checked" style="cursor:pointer"> Campo requerido *
         </label>
       </div>
-      <button onclick="eliminarCampo('${c.uid}')" style="background:#fee2e2;color:#dc2626;border:none;border-radius:6px;cursor:pointer;padding:6px 10px;font-size:13px;flex-shrink:0" title="Eliminar">✕</button>
+      <button onclick="eliminarCampo('${c.uid}')" style="background:var(--mn-danger-t);color:var(--mn-danger);border:none;border-radius:6px;cursor:pointer;padding:6px 10px;font-size:13px;flex-shrink:0" title="Eliminar">✕</button>
     </div>`;
   }).join('');
   actualizarVarsChips();
@@ -12686,7 +12694,7 @@ function construirCamposHTML(campos, formId) {
           <div><label style="font-size:9.5px;color:var(--text3)">SAT (%)</label><input class="form-input" id="${fid}_sat" type="number" placeholder="98" style="padding:6px 8px;font-size:12.5px"></div>
           <div><label style="font-size:9.5px;color:var(--text3)">Temp (°C)</label><input class="form-input" id="${fid}_temp" placeholder="36.5" style="padding:6px 8px;font-size:12.5px"></div>
           <div><label style="font-size:9.5px;color:var(--text3)">Glasgow</label><input class="form-input" id="${fid}_glasgow" placeholder="15/15" style="padding:6px 8px;font-size:12.5px"></div>
-          <div><label style="font-size:9.5px;color:var(--text3)">⚖️ Peso (kg) <span id="${fid}_peso_req" title="Obligatorio: paciente pediátrico (documento TI)" style="color:#dc2626;font-weight:700;display:none">*</span></label><input class="form-input" id="${fid}_peso" oninput="validarPesoSignosVitales('${formId}')" placeholder="Solo pediátrico" style="padding:6px 8px;font-size:12.5px"></div>
+          <div><label style="font-size:9.5px;color:var(--text3)">⚖️ Peso (kg) <span id="${fid}_peso_req" title="Obligatorio: paciente pediátrico (documento TI)" style="color:var(--mn-danger);font-weight:700;display:none">*</span></label><input class="form-input" id="${fid}_peso" oninput="validarPesoSignosVitales('${formId}')" placeholder="Solo pediátrico" style="padding:6px 8px;font-size:12.5px"></div>
         </div>
       </div>`;
     if (c.tipo === 'documento') return `
@@ -12785,16 +12793,16 @@ function construirCamposHTML(campos, formId) {
       return `
       <div class="form-group"><label class="form-label">${c.icon||''} ${label}${req}</label>
         <textarea id="${fid}" data-campo="${c.id}" rows="3" placeholder="${CAMPO_DEFS[c.id]?.placeholder||''}"${esPlan?` oninput="detectarCodigosEnPlan('${fid}')"`:''}${esDx?` oninput="detectarPlanesRecosEnDx('${fid}')"`:''}>${c.valorFijo||''}</textarea>
-        ${esPlan ? `<button type="button" id="${fid}_antmodal_btn" onclick="abrirModalAntecedentes()" style="display:inline-flex;position:fixed;right:14px;bottom:114px;z-index:9990;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,.45);align-items:center;gap:6px"><span style="font-size:13px">📋</span><span>Antecedentes</span></button>` : ''}
-        ${esPlan ? `<button type="button" id="${fid}_codigos_btn" onclick="abrirModalCie10('${fid}','${formId}')" style="display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9990;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;border-radius:20px;padding:7px 12px;cursor:pointer;font-size:11.5px;font-weight:600;box-shadow:0 3px 10px rgba(249,115,22,0.35);align-items:center;gap:6px;user-select:none">
+        ${esPlan ? `<button type="button" id="${fid}_antmodal_btn" onclick="abrirModalAntecedentes()" style="display:inline-flex;position:fixed;right:14px;bottom:114px;z-index:9990;background:var(--g-green);color:var(--mn-btn-tx);border:none;border-radius:24px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(5,150,105,.45);align-items:center;gap:6px"><span style="font-size:13px">📋</span><span>Antecedentes</span></button>` : ''}
+        ${esPlan ? `<button type="button" id="${fid}_codigos_btn" onclick="abrirModalCie10('${fid}','${formId}')" style="display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:9990;background:var(--g-warn);color:var(--mn-btn-tx);border:none;border-radius:20px;padding:7px 12px;cursor:pointer;font-size:11.5px;font-weight:600;box-shadow:0 3px 10px rgba(249,115,22,0.35);align-items:center;gap:6px;user-select:none">
           <span style="font-size:13px">📖</span>
           <span>Códigos CIE-10</span>
-          <span id="${fid}_cie10_badge" style="background:#fff;color:#ea580c;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span>
+          <span id="${fid}_cie10_badge" style="background:var(--surface);color:var(--mn-warn);border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span>
         </button>` : ''}
-        ${esDx ? `<button type="button" id="${fid}_dxsug_btn" onclick="abrirModalPlanesRecosDx('${fid}','${formId}')" style="display:inline-flex;position:fixed;right:14px;bottom:64px;z-index:9990;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;border:none;border-radius:20px;padding:7px 12px;cursor:pointer;font-size:11.5px;font-weight:600;box-shadow:0 3px 10px rgba(2,132,199,0.35);align-items:center;gap:6px;user-select:none">
+        ${esDx ? `<button type="button" id="${fid}_dxsug_btn" onclick="abrirModalPlanesRecosDx('${fid}','${formId}')" style="display:inline-flex;position:fixed;right:14px;bottom:64px;z-index:9990;background:var(--g-cyan);color:var(--mn-btn-tx);border:none;border-radius:20px;padding:7px 12px;cursor:pointer;font-size:11.5px;font-weight:600;box-shadow:0 3px 10px rgba(2,132,199,0.35);align-items:center;gap:6px;user-select:none">
           <span style="font-size:13px">💡</span>
           <span>Recomendaciones</span>
-          <span id="${fid}_dxsug_badge" style="background:#fff;color:#0284c7;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span>
+          <span id="${fid}_dxsug_badge" style="background:var(--surface);color:var(--mn-info);border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span>
         </button>` : ''}
       </div>`;
     }
@@ -12805,10 +12813,10 @@ function construirCamposHTML(campos, formId) {
     return `
       <div class="form-group"><label class="form-label">${c.icon||''} ${label}${req}</label>
         <input class="form-input" id="${fid}" data-campo="${c.id}" value="${c.valorFijo||''}" placeholder="${CAMPO_DEFS[c.id]?.placeholder||''}"${esDxTexto?` oninput="detectarPlanesRecosEnDx('${fid}')"`:''}>
-        ${esDxTexto ? `<button type="button" id="${fid}_dxsug_btn" onclick="abrirModalPlanesRecosDx('${fid}','${formId}')" style="display:inline-flex;position:fixed;right:14px;bottom:64px;z-index:9990;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;border:none;border-radius:20px;padding:7px 12px;cursor:pointer;font-size:11.5px;font-weight:600;box-shadow:0 3px 10px rgba(2,132,199,0.35);align-items:center;gap:6px;user-select:none">
+        ${esDxTexto ? `<button type="button" id="${fid}_dxsug_btn" onclick="abrirModalPlanesRecosDx('${fid}','${formId}')" style="display:inline-flex;position:fixed;right:14px;bottom:64px;z-index:9990;background:var(--g-cyan);color:var(--mn-btn-tx);border:none;border-radius:20px;padding:7px 12px;cursor:pointer;font-size:11.5px;font-weight:600;box-shadow:0 3px 10px rgba(2,132,199,0.35);align-items:center;gap:6px;user-select:none">
           <span style="font-size:13px">💡</span>
           <span>Recomendaciones</span>
-          <span id="${fid}_dxsug_badge" style="background:#fff;color:#0284c7;border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span>
+          <span id="${fid}_dxsug_badge" style="background:var(--surface);color:var(--mn-info);border-radius:10px;padding:0px 6px;font-weight:800;font-size:10px">0</span>
         </button>` : ''}
       </div>`;
   }).join('');
@@ -12966,9 +12974,9 @@ async function analizarConIA(formId, nombreFormulario) {
     // y poder copiarse, así que también se muestra en el panel fijo.
     const cont = document.getElementById(`${formId}_ia_output`);
     if (cont) {
-      cont.style.cssText = 'display:block;background:#fef2f2;border:1.5px solid #fca5a5;border-radius:10px;padding:14px;margin-top:12px';
-      cont.innerHTML = `<div style="font-size:11px;font-weight:800;color:#dc2626;text-transform:uppercase;margin-bottom:6px">⚠️ Error del Asistente Clínico</div>
-        <div style="font-size:12.5px;color:#7f1d1d;user-select:text;-webkit-user-select:text">${(e.message || 'No se pudo conectar con la IA')}</div>
+      cont.style.cssText = 'display:block;background:var(--mn-danger-t);border:1.5px solid var(--mn-danger);border-radius:10px;padding:14px;margin-top:12px';
+      cont.innerHTML = `<div style="font-size:11px;font-weight:800;color:var(--mn-danger);text-transform:uppercase;margin-bottom:6px">⚠️ Error del Asistente Clínico</div>
+        <div style="font-size:12.5px;color:var(--mn-danger);user-select:text;-webkit-user-select:text">${(e.message || 'No se pudo conectar con la IA')}</div>
         <div style="text-align:center;margin-top:10px"><button onclick="document.getElementById('${formId}_ia_output').style.display='none'" style="background:none;border:none;color:var(--text3);font-size:11px;cursor:pointer;text-decoration:underline">Ocultar</button></div>`;
       cont.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -13010,7 +13018,7 @@ async function verHistorialAnalisisIA(documento) {
       </div>`;
     }).join('');
   } catch (e) {
-    document.getElementById('admin-modal-body').innerHTML = `<p style="color:#dc2626;text-align:center">${e.message}</p>`;
+    document.getElementById('admin-modal-body').innerHTML = `<p style="color:var(--mn-danger);text-align:center">${e.message}</p>`;
   }
 }
 
@@ -13023,7 +13031,7 @@ function mostrarDetalleHistorialIA(jsonStr) {
   setModalWidth('wide');
   document.getElementById('admin-modal-title').textContent = `🤖 ${h.tipo_formulario} — ${new Date(h.created_at).toLocaleDateString('es-CO')}`;
   const partes = [`<button onclick="verHistorialAnalisisIA('${h.documento_paciente || ''}')" style="background:none;border:none;cursor:pointer;color:var(--primary);font-size:12px;margin-bottom:10px">← Volver al historial</button>`];
-  if (r.alertas?.length) partes.push(`<div style="background:#fee2e2;border:1.5px solid #fca5a5;border-radius:10px;padding:12px;margin-bottom:10px"><div style="font-size:11px;font-weight:800;color:#dc2626;text-transform:uppercase;margin-bottom:6px">⚠️ Alertas</div>${r.alertas.map(a=>`<div style="font-size:12.5px;color:#7f1d1d">• ${a}</div>`).join('')}</div>`);
+  if (r.alertas?.length) partes.push(`<div style="background:var(--mn-danger-t);border:1.5px solid var(--mn-danger);border-radius:10px;padding:12px;margin-bottom:10px"><div style="font-size:11px;font-weight:800;color:var(--mn-danger);text-transform:uppercase;margin-bottom:6px">⚠️ Alertas</div>${r.alertas.map(a=>`<div style="font-size:12.5px;color:var(--mn-danger)">• ${a}</div>`).join('')}</div>`);
   if (r.escalas?.length) { partes.push(`<div style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;margin:8px 0 6px">📊 Escalas Clínicas</div>`); r.escalas.forEach(e => partes.push(`<div style="background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:6px"><div style="display:flex;justify-content:space-between"><span style="font-weight:700;font-size:13px">${e.nombre}</span><span style="font-weight:800;color:var(--primary)">${e.puntaje}</span></div><div style="font-size:12px;color:var(--text2)">${e.interpretacion}</div></div>`)); }
   if (r.analisis_ampliado) partes.push(`<div style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;margin:8px 0 6px">📝 Análisis Ampliado</div><div style="background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:6px;font-size:12.5px;white-space:pre-wrap">${r.analisis_ampliado}</div>`);
   if (r.diagnosticos_diferenciales?.length) { partes.push(`<div style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;margin:8px 0 6px">🩺 Diagnósticos Diferenciales</div>`); r.diagnosticos_diferenciales.forEach(d => partes.push(`<div style="background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;margin-bottom:5px;font-size:12.5px"><strong>${d.diagnostico}</strong> — ${d.cie10}<div style="font-size:11px;color:var(--text3)">${d.razonamiento}</div></div>`)); }
@@ -13039,19 +13047,20 @@ function mostrarResultadosIA(r, formId) {
   // qué devolvió la IA si algo se ve vacío o raro (F12 → Console).
   console.log('Respuesta completa del Asistente Clínico:', r);
   const partes = [];
-  partes.push(`<div style="font-size:11px;font-weight:800;color:#7c3aed;text-transform:uppercase;margin-bottom:2px">🤖 Asistente Clínico</div>`);
+  partes.push(`<div style="font-size:11px;font-weight:800;color:var(--mn-vi);text-transform:uppercase;margin-bottom:2px">🤖 Asistente Clínico</div>`);
 
   // Chip visible indicando cuál proveedor de IA generó esta respuesta —
   // el backend lo manda en _proveedor ('claude' u 'openai'), incluido
   // automáticamente cuando hubo que usar el respaldo porque el principal falló.
   const nombreProveedor = { claude: 'Claude (Anthropic)', openai: 'ChatGPT (OpenAI)' }[r._proveedor] || r._proveedor;
   if (nombreProveedor) {
-    const colorProveedor = r._proveedor === 'openai' ? '#059669' : '#7c3aed';
-    partes.push(`<div style="display:inline-flex;align-items:center;gap:5px;background:${colorProveedor}1a;color:${colorProveedor};border-radius:20px;padding:3px 10px;font-size:10.5px;font-weight:700;margin-bottom:10px">🤖 Respondido por ${nombreProveedor}</div>`);
+    const colorProveedor = r._proveedor === 'openai' ? 'var(--mn-ok)' : 'var(--mn-vi)';
+    const bgProveedor = r._proveedor === 'openai' ? 'var(--mn-ok-t)' : 'var(--mn-vi-t)';
+    partes.push(`<div style="display:inline-flex;align-items:center;gap:5px;background:${bgProveedor};color:${colorProveedor};border-radius:20px;padding:3px 10px;font-size:10.5px;font-weight:700;margin-bottom:10px">🤖 Respondido por ${nombreProveedor}</div>`);
   }
 
   if (r.insuficiente) {
-    partes.push(`<div style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;color:#92400e">ℹ️ La información escrita hasta ahora es insuficiente para sugerir algo útil. Completa más la nota e intenta de nuevo.</div>`);
+    partes.push(`<div style="background:var(--mn-warn-t);border:1.5px solid var(--mn-warn);border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;color:var(--mn-warn)">ℹ️ La información escrita hasta ahora es insuficiente para sugerir algo útil. Completa más la nota e intenta de nuevo.</div>`);
   }
 
   // Respaldo: si NINGUNA de las categorías trajo contenido (aunque la IA
@@ -13059,13 +13068,13 @@ function mostrarResultadosIA(r, formId) {
   // se vea un panel casi vacío sin explicación.
   const hayAlgoDeContenido = r.reafirmacion_diagnostico?.argumento || r.escalas?.length || r.analisis_ampliado || r.preguntas_sugeridas?.length || r.diagnosticos_diferenciales?.length || r.secciones_historia_completa?.length;
   if (!r.insuficiente && !hayAlgoDeContenido) {
-    partes.push(`<div style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;color:#92400e">ℹ️ La IA no encontró nada específico que sugerir con lo que hay escrito hasta ahora. Agrega más detalle (antecedentes, signos vitales, examen físico, diagnóstico) e intenta de nuevo.</div>`);
+    partes.push(`<div style="background:var(--mn-warn-t);border:1.5px solid var(--mn-warn);border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;color:var(--mn-warn)">ℹ️ La IA no encontró nada específico que sugerir con lo que hay escrito hasta ahora. Agrega más detalle (antecedentes, signos vitales, examen físico, diagnóstico) e intenta de nuevo.</div>`);
   }
 
   if (r.alertas?.length) {
-    partes.push(`<div style="background:#fee2e2;border:1.5px solid #fca5a5;border-radius:10px;padding:12px;margin-bottom:12px">
-      <div style="font-size:11px;font-weight:800;color:#dc2626;text-transform:uppercase;margin-bottom:6px">⚠️ Alertas</div>
-      ${r.alertas.map(a => `<div style="font-size:12.5px;color:#7f1d1d;margin-bottom:4px">• ${a}</div>`).join('')}
+    partes.push(`<div style="background:var(--mn-danger-t);border:1.5px solid var(--mn-danger);border-radius:10px;padding:12px;margin-bottom:12px">
+      <div style="font-size:11px;font-weight:800;color:var(--mn-danger);text-transform:uppercase;margin-bottom:6px">⚠️ Alertas</div>
+      ${r.alertas.map(a => `<div style="font-size:12.5px;color:var(--mn-danger);margin-bottom:4px">• ${a}</div>`).join('')}
     </div>`);
   }
 
@@ -13078,7 +13087,7 @@ function mostrarResultadosIA(r, formId) {
       <div style="background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:6px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:13px">${rd.diagnostico||''}</strong><span style="font-size:11px;color:var(--primary);font-weight:700">${rd.cie10||''}</span></div>
         <div style="font-size:12.5px;color:var(--text2);margin-top:4px">${rd.argumento}</div>
-        ${rd.estudio_para_score ? `<div style="font-size:11.5px;color:#b45309;background:#fef3c7;border-radius:6px;padding:5px 8px;margin-top:6px">🔬 ${rd.estudio_para_score}</div>` : ''}
+        ${rd.estudio_para_score ? `<div style="font-size:11.5px;color:var(--mn-warn);background:var(--mn-warn-t);border-radius:6px;padding:5px 8px;margin-top:6px">🔬 ${rd.estudio_para_score}</div>` : ''}
       </div>`);
   }
 
@@ -13097,7 +13106,7 @@ function mostrarResultadosIA(r, formId) {
         <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">${e.nombre}</span><span style="font-size:14px;font-weight:800;color:var(--primary)">${e.puntaje}</span></div>
         <div style="font-size:12px;color:var(--text2);margin-top:2px">${e.interpretacion}</div>
         <div style="font-size:10.5px;color:var(--text3);margin-top:3px">Basado en: ${e.criterios_usados}</div>
-        ${e.estudio_faltante ? `<div style="font-size:11.5px;color:#b45309;background:#fef3c7;border-radius:6px;padding:5px 8px;margin-top:6px">🔬 Para completarla: ${e.estudio_faltante}</div>` : ''}
+        ${e.estudio_faltante ? `<div style="font-size:11.5px;color:var(--mn-warn);background:var(--mn-warn-t);border-radius:6px;padding:5px 8px;margin-top:6px">🔬 Para completarla: ${e.estudio_faltante}</div>` : ''}
       </div>`);
     });
   }
@@ -13122,7 +13131,7 @@ function mostrarResultadosIA(r, formId) {
           <button class="btn btn-outline btn-sm" onclick="agregarSugerenciaIA('diagnosticos', \`${texto.replace(/`/g,'\\`')}\`)">➕</button>
         </div>
         <div style="font-size:11px;color:var(--text3);margin-top:2px">${d.razonamiento}</div>
-        ${d.pregunta_esclarecedora ? `<div style="font-size:11.5px;color:#0369a1;background:#e0f2fe;border-radius:6px;padding:5px 8px;margin-top:6px">❓ Para esclarecer: ${d.pregunta_esclarecedora}</div>` : ''}
+        ${d.pregunta_esclarecedora ? `<div style="font-size:11.5px;color:var(--mn-info);background:var(--mn-info-t);border-radius:6px;padding:5px 8px;margin-top:6px">❓ Para esclarecer: ${d.pregunta_esclarecedora}</div>` : ''}
       </div>`);
     });
   }
@@ -13134,9 +13143,9 @@ function mostrarResultadosIA(r, formId) {
   // mismo nombre que una del médico, prevalece la de la IA (ya complementada).
   IA_SECCIONES_COMPLETAS = construirHistoriaCompletaSecciones(formId, r.secciones_historia_completa || []);
   if (IA_SECCIONES_COMPLETAS.length) {
-    partes.push(`<div style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;margin:12px 0 6px;border-top:1px solid #d8b4fe;padding-top:10px">📋 Historia Clínica Completa (toca para copiar)</div>`);
+    partes.push(`<div style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;margin:12px 0 6px;border-top:1px solid var(--mn-vi);padding-top:10px">📋 Historia Clínica Completa (toca para copiar)</div>`);
     IA_SECCIONES_COMPLETAS.forEach((s, i) => {
-      partes.push(`<div class="seccion-generada-card" onclick="copySeccionIA(${i})" style="background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;margin-bottom:5px;cursor:pointer">${s.seccion ? `<div style="font-size:10px;font-weight:800;color:${s.ia ? '#7c3aed' : 'var(--primary)'};text-transform:uppercase;line-height:1.3">${s.seccion}${s.ia ? ' · IA' : ''}</div>` : ''}<div style="font-size:12.5px;white-space:pre-wrap;line-height:1.35;color:var(--text)">${s.texto || '—'}</div></div>`);
+      partes.push(`<div class="seccion-generada-card" onclick="copySeccionIA(${i})" style="background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;margin-bottom:5px;cursor:pointer">${s.seccion ? `<div style="font-size:10px;font-weight:800;color:${s.ia ? 'var(--mn-vi)' : 'var(--primary)'};text-transform:uppercase;line-height:1.3">${s.seccion}${s.ia ? ' · IA' : ''}</div>` : ''}<div style="font-size:12.5px;white-space:pre-wrap;line-height:1.35;color:var(--text)">${s.texto || '—'}</div></div>`);
     });
     partes.push(`<div style="text-align:center;margin:6px 0"><button class="btn btn-outline btn-sm" onclick="copiarHistoriaCompletaIA()">📋 Copiar toda la historia</button></div>`);
   }
@@ -13151,7 +13160,7 @@ function mostrarResultadosIA(r, formId) {
     </details>`);
   partes.push(`<div style="text-align:center;margin-top:8px"><button onclick="document.getElementById('${formId}_ia_output').style.display='none'" style="background:none;border:none;color:var(--text3);font-size:11px;cursor:pointer;text-decoration:underline">Ocultar</button></div>`);
 
-  cont.style.cssText = 'display:block;background:#faf5ff;border:1.5px solid #d8b4fe;border-radius:10px;padding:14px;margin-top:12px';
+  cont.style.cssText = 'display:block;background:var(--mn-vi-t);border:1.5px solid var(--mn-vi);border-radius:10px;padding:14px;margin-top:12px';
   cont.innerHTML = partes.join('');
   cont.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -13374,20 +13383,20 @@ async function cargarPlantillasAdmin() {
           ${tieneCampos && p.tipo!=='formulario' ? `<br><span style="font-size:10px;color:var(--primary)">⚡ Creado con constructor</span>` : ''}
         </td>
         <td><span style="background:var(--primary-light);color:var(--primary);padding:2px 8px;border-radius:50px;font-size:11px">${p.tipo}</span></td>
-        <td>${enMenu?'<span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:50px;font-size:11px">✅ Sí</span>':'<span style="color:var(--text3);font-size:12px">—</span>'}</td>
-        <td><span style="background:${p.activo?'#dcfce7':'#fee2e2'};color:${p.activo?'#166534':'#dc2626'};padding:2px 8px;border-radius:50px;font-size:11px">${p.activo?'Activa':'Inactiva'}</span></td>
+        <td>${enMenu?'<span style="background:var(--mn-ok-t);color:var(--mn-ok);padding:2px 8px;border-radius:50px;font-size:11px">✅ Sí</span>':'<span style="color:var(--text3);font-size:12px">—</span>'}</td>
+        <td><span style="background:${p.activo?'var(--mn-ok-t)':'var(--mn-danger-t)'};color:${p.activo?'var(--mn-ok)':'var(--mn-danger)'};padding:2px 8px;border-radius:50px;font-size:11px">${p.activo?'Activa':'Inactiva'}</span></td>
         <td>
           ${esFormulario
             ? `<button class="btn btn-outline btn-sm" onclick="editarFormulario('${p.id}')">⚡ Editar</button>`
             : `<button class="btn btn-outline btn-sm" onclick='abrirModalPlantilla(${pJson})'>✏️ Editar</button>`}
           ${esFormulario
-            ? `<button class="btn btn-sm" style="background:${enInicio?'#dcfce7':'var(--surface2)'};color:${enInicio?'#166534':'var(--text3)'};border:1px solid var(--border);cursor:pointer;margin-left:4px;border-radius:6px;padding:5px 10px" onclick="toggleFormularioEnInicio('${p.id}',${!enInicio})" title="${enInicio ? 'Quitar acceso directo del Inicio' : 'Poner acceso directo en el Inicio'}">📌 ${enInicio ? 'En Inicio' : 'Fijar'}</button>`
+            ? `<button class="btn btn-sm" style="background:${enInicio?'var(--mn-ok-t)':'var(--surface2)'};color:${enInicio?'var(--mn-ok)':'var(--text3)'};border:1px solid var(--border);cursor:pointer;margin-left:4px;border-radius:6px;padding:5px 10px" onclick="toggleFormularioEnInicio('${p.id}',${!enInicio})" title="${enInicio ? 'Quitar acceso directo del Inicio' : 'Poner acceso directo en el Inicio'}">📌 ${enInicio ? 'En Inicio' : 'Fijar'}</button>`
             : ''}
-          <button class="btn btn-sm" style="background:#fee2e2;color:#dc2626;border:none;cursor:pointer;margin-left:4px;border-radius:6px;padding:5px 10px" onclick="desactivarPlantilla('${p.id}','${p.nombre}',${!!p.es_sistema})" title="${p.es_sistema ? 'Plantilla de sistema — se puede eliminar, con cuidado' : 'Eliminar'}">${p.es_sistema ? '🔒🗑️' : '🗑️'}</button>
+          <button class="btn btn-sm" style="background:var(--mn-danger-t);color:var(--mn-danger);border:none;cursor:pointer;margin-left:4px;border-radius:6px;padding:5px 10px" onclick="desactivarPlantilla('${p.id}','${p.nombre}',${!!p.es_sistema})" title="${p.es_sistema ? 'Plantilla de sistema — se puede eliminar, con cuidado' : 'Eliminar'}">${p.es_sistema ? '🔒🗑️' : '🗑️'}</button>
         </td>
       </tr>`;
     }).join('');
-  } catch (e) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#dc2626;padding:20px">${e.message}</td></tr>`; }
+  } catch (e) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--mn-danger);padding:20px">${e.message}</td></tr>`; }
 }
 
 // Marca (o quita) un formulario como acceso directo visible en la pantalla
@@ -13516,7 +13525,7 @@ function renderSeccionesEF() {
         <div style="font-size:11px;font-weight:700;color:var(--primary)">${s.label}</div>
         <div style="font-size:12px;color:var(--text2)">${s.texto}</div>
       </div>
-      <button onclick="eliminarSeccionEF(${i})" style="background:none;border:none;color:#dc2626;cursor:pointer;font-size:14px">✕</button>
+      <button onclick="eliminarSeccionEF(${i})" style="background:none;border:none;color:var(--mn-danger);cursor:pointer;font-size:14px">✕</button>
     </div>`).join('');
 }
 
@@ -13624,14 +13633,14 @@ function mostrarPasoWizard(paso) {
     0: `
       <div style="text-align:center;padding:20px">
         <div style="font-size:48px;margin-bottom:12px">⚠️</div>
-        <h3 style="font-size:18px;font-weight:700;color:#dc2626;margin-bottom:8px">Sin conexión al servidor</h3>
-        <p style="font-size:13px;color:#64748b;margin-bottom:20px">No se puede conectar al backend. Verifique que el servidor esté corriendo en:<br><code style="background:#f1f5f9;padding:4px 8px;border-radius:6px;font-size:12px">${API_URL}</code></p>
-        <p style="font-size:12px;color:#94a3b8;margin-bottom:16px">Si acaba de desplegar en Render, espere ~30 segundos y reintente.</p>
+        <h3 style="font-size:18px;font-weight:700;color:var(--mn-danger);margin-bottom:8px">Sin conexión al servidor</h3>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:20px">No se puede conectar al backend. Verifique que el servidor esté corriendo en:<br><code style="background:var(--surface2);padding:4px 8px;border-radius:6px;font-size:12px">${API_URL}</code></p>
+        <p style="font-size:12px;color:var(--text3);margin-bottom:16px">Si acaba de desplegar en Render, espere ~30 segundos y reintente.</p>
         <button class="btn btn-primary" onclick="verificarInstalacion()">🔄 Reintentar conexión</button>
       </div>`,
     1: `
-      <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin-bottom:6px">Paso 1 — Verificar conexión</h3>
-      <p style="font-size:13px;color:#64748b;margin-bottom:18px">Verificando que todos los servicios estén disponibles...</p>
+      <h3 style="font-size:17px;font-weight:700;color:var(--text);margin-bottom:6px">Paso 1 — Verificar conexión</h3>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:18px">Verificando que todos los servicios estén disponibles...</p>
       <div id="wiz-checks">
         <div class="wiz-check wait">⏳ Conectando a la base de datos...</div>
       </div>
@@ -13639,9 +13648,9 @@ function mostrarPasoWizard(paso) {
         <button class="btn btn-primary" id="wiz-btn-1" onclick="verificarConexionWiz()">🔍 Verificar conexión</button>
       </div>`,
     2: `
-      <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin-bottom:6px">Paso 2 — Crear tablas</h3>
-      <p style="font-size:13px;color:#64748b;margin-bottom:18px">Se crearán las siguientes tablas en su base de datos PostgreSQL:</p>
-      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:18px;font-size:12px;font-family:monospace;color:#475569">
+      <h3 style="font-size:17px;font-weight:700;color:var(--text);margin-bottom:6px">Paso 2 — Crear tablas</h3>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:18px">Se crearán las siguientes tablas en su base de datos PostgreSQL:</p>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:18px;font-size:12px;font-family:monospace;color:var(--text2)">
         <div>✦ usuarios — Médicos y administradores</div>
         <div>✦ codigos — Labs, RX, CUPS, No Quirúrgico</div>
         <div>✦ plantillas — Evoluciones, Historias, Planes</div>
@@ -13654,15 +13663,15 @@ function mostrarPasoWizard(paso) {
         <button class="btn btn-outline" onclick="mostrarPasoWizard(1)">← Atrás</button>
       </div>`,
     3: `
-      <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin-bottom:6px">Paso 3 — Crear Administrador</h3>
-      <p style="font-size:13px;color:#64748b;margin-bottom:18px">Configure la cuenta del administrador principal del sistema.</p>
+      <h3 style="font-size:17px;font-weight:700;color:var(--text);margin-bottom:6px">Paso 3 — Crear Administrador</h3>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:18px">Configure la cuenta del administrador principal del sistema.</p>
       <div class="form-group"><label class="form-label">Nombre completo *</label><input class="form-input" id="wiz-nombre" placeholder="Ej: Dr. Juan García"></div>
       <div class="form-group"><label class="form-label">Documento / Usuario *</label><input class="form-input" id="wiz-doc" placeholder="Número de documento"></div>
       <div class="form-group"><label class="form-label">Email (opcional)</label><input class="form-input" id="wiz-email" type="email" placeholder="correo@institución.com"></div>
       <div class="form-group"><label class="form-label">Contraseña *</label><input class="form-input" id="wiz-pass" type="password" placeholder="Mínimo 6 caracteres"></div>
       <div class="form-group"><label class="form-label">Confirmar contraseña *</label><input class="form-input" id="wiz-pass2" type="password" placeholder="Repita la contraseña"></div>
       <div class="form-group"><label class="form-label">Nombre de la institución</label><input class="form-input" id="wiz-inst" placeholder="Ej: AMET IPS — Urgencias" value="ASS — AMET Suite Assist"></div>
-      <div id="wiz-err" style="display:none;background:#fee2e2;color:#dc2626;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:10px"></div>
+      <div id="wiz-err" style="display:none;background:var(--mn-danger-t);color:var(--mn-danger);border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:10px"></div>
       <div class="btn-group">
         <button class="btn btn-primary" onclick="instalarWiz()">🚀 Instalar sistema</button>
         <button class="btn btn-outline" onclick="mostrarPasoWizard(2)">← Atrás</button>
@@ -13670,13 +13679,13 @@ function mostrarPasoWizard(paso) {
     4: `
       <div style="text-align:center;padding:20px">
         <div style="font-size:56px;margin-bottom:16px">✅</div>
-        <h3 style="font-size:22px;font-weight:800;color:#059669;margin-bottom:8px">¡Instalación completada!</h3>
-        <p style="font-size:14px;color:#64748b;margin-bottom:6px">ASS v2.0 está listo para usar.</p>
-        <div style="background:#dcfce7;border:1px solid #86efac;border-radius:10px;padding:14px;margin:18px 0;text-align:left">
-          <div style="font-size:12px;font-weight:700;color:#166534;margin-bottom:6px">📋 Resumen de instalación:</div>
-          <div style="font-size:13px;color:#166534" id="wiz-resumen"></div>
+        <h3 style="font-size:22px;font-weight:800;color:var(--mn-ok);margin-bottom:8px">¡Instalación completada!</h3>
+        <p style="font-size:14px;color:var(--text2);margin-bottom:6px">ASS v2.0 está listo para usar.</p>
+        <div style="background:var(--mn-ok-t);border:1px solid var(--mn-ok);border-radius:10px;padding:14px;margin:18px 0;text-align:left">
+          <div style="font-size:12px;font-weight:700;color:var(--mn-ok);margin-bottom:6px">📋 Resumen de instalación:</div>
+          <div style="font-size:13px;color:var(--mn-ok)" id="wiz-resumen"></div>
         </div>
-        <div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:10px;padding:12px;margin-bottom:18px;font-size:12px;color:#92400e">
+        <div style="background:var(--mn-warn-t);border:1px solid var(--mn-warn);border-radius:10px;padding:12px;margin-bottom:18px;font-size:12px;color:var(--mn-warn)">
           ⚠️ <strong>Guarde sus credenciales de acceso.</strong> Si olvida la contraseña del admin no hay recuperación automática.
         </div>
         <button class="btn btn-primary btn-full" onclick="irAlLogin()">🔐 Ir al Login</button>
@@ -13696,7 +13705,7 @@ async function verificarConexionWiz() {
     if (data.estado === 'instalado') {
       html += '<div class="wiz-check ok">✅ Base de datos configurada</div>';
       html += '<div class="wiz-check ok">✅ Administrador creado</div>';
-      html += '<div style="margin-top:14px;font-size:13px;color:#059669;font-weight:600">El sistema ya está instalado. Redirigiendo al login...</div>';
+      html += '<div style="margin-top:14px;font-size:13px;color:var(--mn-ok);font-weight:600">El sistema ya está instalado. Redirigiendo al login...</div>';
       checks.innerHTML = html;
       setTimeout(() => { document.getElementById('wizard-screen').style.display='none'; document.getElementById('login-screen').style.display='flex'; }, 2000);
       return;
