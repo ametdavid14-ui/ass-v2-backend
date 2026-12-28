@@ -2495,7 +2495,19 @@ async function buscarCie10Sindromatico() {
 }
 
 
+// Quita de lo que se copia el campo NOMBRE (rodeado de marcas invisibles al generar), con su etiqueta si la tiene.
+function quitarNombreDeCopia(text) {
+  const t = String(text == null ? '' : text);
+  if (t.indexOf('\u2062') === -1 && t.indexOf('\u2063') === -1) return t;
+  const N = '\u2062[^\u2063]*\u2063';
+  return t
+    .replace(new RegExp('(^|\\n)[ \\t]*NOMBRE(?: DEL PACIENTE| PACIENTE)?[ \\t]*:[ \\t]*(?:\\n[ \\t]*)?' + N + '[ \\t]*(?=\\n|$)', 'gi'), '$1')
+    .replace(new RegExp(N, 'g'), '')
+    .replace(/[\u2062\u2063]/g, '')
+    .replace(/^\s+/, '').replace(/\n{3,}/g, '\n\n');
+}
 function copyToClipboard(text, msg) {
+  text = quitarNombreDeCopia(text);
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => showToast(msg || '✅ Copiado al portapapeles'));
   } else {
@@ -9625,10 +9637,10 @@ function copiarNota(idx) {
   const n = NOTAS_TURNO[idx];
   if (!n) return;
   if (navigator.clipboard) {
-    navigator.clipboard.writeText(n.contenido || '').then(() => showToast('✅ Nota copiada'));
+    navigator.clipboard.writeText(quitarNombreDeCopia(n.contenido || '')).then(() => showToast('✅ Nota copiada'));
   } else {
     const ta = document.createElement('textarea');
-    ta.value = n.contenido || '';
+    ta.value = quitarNombreDeCopia(n.contenido || '');
     document.body.appendChild(ta);
     ta.select();
     document.execCommand('copy');
@@ -13278,6 +13290,10 @@ function generarFormularioDinamico(formId, template) {
     // El motivo de consulta se genera entre comillas (tal como lo dijo/
     // escribió el paciente), solo si trae contenido real.
     if (campo === 'motivo' && val) val = `"${val}"`;
+    // El campo NOMBRE nunca se copia: se rodea de marcas invisibles (U+2062/U+2063) y
+    // copyToClipboard / copiarNota las quitan junto con el nombre. La nota guardada no cambia a la vista.
+    const _lblNombre = (el.closest('.form-group')?.querySelector('label')?.textContent || '').replace(/[^A-ZÁÉÍÓÚÑa-záéíóúñ ]/g,'').trim().toUpperCase();
+    if (val && (['nombre','nombres','nombre_paciente'].includes(campo) || _lblNombre === 'NOMBRE')) val = '\u2062' + val + '\u2063';
     // Si es el campo de diagnósticos (dx, diagnostico, diagnosticos, impresion_dx)
     // y el formulario tiene widget de antecedentes → se anexa la alergia al final.
     const esDx = ['dx','diagnostico','diagnosticos','impresion_dx','impresion_diagnostica'].includes(campo);
