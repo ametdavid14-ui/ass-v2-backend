@@ -14,6 +14,48 @@ const NORM_SQL = "translate(lower(descripcion), 'áéíóúüñàèìòù', 'aei
 function normalizarBusqueda(s) {
   return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 }
+// Códigos vigentes que faltaban en el catálogo cargado (edición anterior a 2018/2020).
+// Fuentes: CIE-10 OMS (A97 desde la edición 2018; U07.1/U07.2 emergencia COVID-19, Minsalud
+// 2020; K35.2/K35.3/K35.8 actualización OMS). Se agregan sin tocar los existentes
+// (ON CONFLICT DO NOTHING), una sola vez por arranque.
+const CODIGOS_ACTUALIZADOS = [
+  ['A97.0', 'Dengue sin signos de alarma'],
+  ['A97.1', 'Dengue con signos de alarma'],
+  ['A97.2', 'Dengue severo (dengue grave)'],
+  ['A97.9', 'Dengue no especificado'],
+  ['U07.1', 'COVID-19, virus identificado'],
+  ['U07.2', 'COVID-19, virus no identificado'],
+  ['K35.2', 'Apendicitis aguda con peritonitis generalizada'],
+  ['K35.3', 'Apendicitis aguda con peritonitis localizada'],
+  ['K35.8', 'Otras apendicitis agudas y las no especificadas']
+];
+async function asegurarCodigosActualizados() {
+  try {
+    for (const [codigo, descripcion] of CODIGOS_ACTUALIZADOS) {
+      await db.query('INSERT INTO cie10_codigos (codigo, descripcion) VALUES ($1, $2) ON CONFLICT (codigo) DO NOTHING', [codigo, descripcion]);
+    }
+  } catch (e) { /* si la tabla aún no existe, la búsqueda lo informará */ }
+}
+asegurarCodigosActualizados();
+
+// Términos de uso clínico que el catálogo escribe distinto: se busca con el término del catálogo.
+const SINONIMOS_BUSQUEDA = {
+  'epoc': 'pulmonar obstructiva cronica',
+  'itu': 'infeccion vias urinarias',
+  'covid': 'covid',
+  'covid 19': 'covid',
+  'dolor lumbar': 'lumbago',
+  'lumbalgia': 'lumbago',
+  'conmocion cerebral': 'concusion',
+  'conmocion': 'concusion',
+  'estrenimiento': 'constipacion',
+  'dengue clasico': 'dengue',
+  'dengue grave': 'dengue severo'
+};
+function aplicarSinonimo(q) {
+  const n = normalizarBusqueda(q).replace(/[^a-z0-9]+/g, ' ').trim();
+  return SINONIMOS_BUSQUEDA[n] || q;
+}
 // Palabras vacías que se ignoran en la búsqueda por texto (/buscar).
 const PALABRAS_VACIAS_CIE = new Set(['de', 'del', 'la', 'el', 'en', 'por', 'con', 'y', 'o', 'a', 'al', 'los', 'las', 'un', 'una', 'que', 'se', 'su', 'sin', 'para']);
 function condicionPalabras(texto, desdeParam, quitarVacias) {
@@ -45,12 +87,13 @@ router.get('/buscar', authMiddleware, async (req, res) => {
       // Relevancia: 0 = la descripción empieza con el texto buscado; 1 = contiene todas
       // las palabras completas; 2 = el resto. Luego longitud y código. Todo parametrizado
       // (las palabras solo llevan [a-z0-9], sin comodines ni metacaracteres de regex).
-      const cond = condicionPalabras(q, 1, true);
+      const qBuscar = aplicarSinonimo(q);
+      const cond = condicionPalabras(qBuscar, 1, true);
       const params = cond.params.slice();
       let orden = 'length(descripcion) ASC, codigo';
       if (params.length) {
         const palabras = params.map(p => p.slice(1, -1));
-        const prefijo = normalizarBusqueda(q).split(/[^a-z0-9]+/).filter(Boolean).join(' ');
+        const prefijo = normalizarBusqueda(qBuscar).split(/[^a-z0-9]+/).filter(Boolean).join(' ');
         params.push(`${prefijo}%`);
         const iPref = params.length;
         const regex = palabras.map(p => { params.push(`\\m${p}(es|s)?\\M`); return `${NORM_SQL} ~ $${params.length}`; }).join(' AND ');
