@@ -715,6 +715,13 @@ select option{background:var(--mn-in);color:var(--text)}
 .dxi-hs{color:var(--mn-gr)}
 .dxi-sug{background:var(--surface2);border-color:var(--mn-gr);color:var(--text);white-space:normal;line-height:1.25}
 @media (pointer:coarse),(max-width:700px){.dxi-sug{min-height:36px;padding:7px 14px}}
+.dxi-sug-alt{background:var(--mn-warn-t);border-color:var(--mn-warn);color:var(--mn-warn);font-weight:700}
+.sug-alt-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;padding:8px 10px;border:1.5px solid var(--mn-warn);border-radius:10px;background:var(--surface2);color:var(--text)}
+.sug-alt-rot{flex:1 1 100%;font:800 11.5px/1.2 var(--mn-mono);letter-spacing:.04em;color:var(--mn-warn);overflow-wrap:anywhere}
+.sug-alt-res{flex:1 1 200px;min-width:0;width:auto;font-size:16px;padding:7px 10px}
+.sug-alt-btns{display:flex;gap:8px;flex:0 0 auto}
+.sug-alt-btns button{min-height:36px;padding:6px 14px;font-size:13px}
+@media (max-width:700px){.sug-alt-btns{flex:1 1 100%}.sug-alt-btns button{flex:1 1 0;min-height:40px}}
 .sug-aviso{font-size:12.5px;color:var(--text2);margin:0 0 12px;line-height:1.45}
 .sug-item{background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;color:var(--text)}
 .sug-item.sug-off{opacity:.8}
@@ -4121,35 +4128,35 @@ function abrirConfigTriage() {
 // genéricas, sin cifras ni datos de paciente. Editar/ocultar desde "Textos sugeridos".
 const SUG_TEXTOS_SEED = [
   { id: 'seed_hemograma', claves: ['hemograma', 'hemoleucograma', 'cuadro hematico', 'leucocitos', 'hemoglobina', 'plaquetas'], nombre: 'Normal',
-    texto: 'HEMOGRAMA SIN LEUCOCITOSIS, SIN ANEMIA, SIN TROMBOCITOPENIA, DENTRO DE RANGOS NORMALES', borrador: true },
+    texto: 'HEMOGRAMA SIN LEUCOCITOSIS, SIN ANEMIA, SIN TROMBOCITOPENIA, DENTRO DE RANGOS NORMALES', alterado: 'HEMOGRAMA ALTERADO', borrador: true },
   { id: 'seed_parcial_orina', claves: ['parcial de orina', 'uroanalisis', 'orina', 'pdo', 'elemental y microscopico'], nombre: 'Normal',
-    texto: 'PARCIAL DE ORINA SIN SIGNOS DE INFECCIÓN, SIN HEMATURIA, SIN PROTEINURIA, SIN GLUCOSURIA, DENTRO DE RANGOS NORMALES', borrador: true },
+    texto: 'PARCIAL DE ORINA SIN SIGNOS DE INFECCIÓN, SIN HEMATURIA, SIN PROTEINURIA, SIN GLUCOSURIA, DENTRO DE RANGOS NORMALES', alterado: 'PARCIAL DE ORINA ALTERADO', borrador: true },
   { id: 'seed_glucosa', claves: ['glucosa', 'glicemia', 'glucometria'], nombre: 'Normal',
-    texto: 'GLUCOSA DENTRO DE RANGOS NORMALES, SIN HIPOGLUCEMIA NI HIPERGLUCEMIA', borrador: true },
+    texto: 'GLUCOSA DENTRO DE RANGOS NORMALES, SIN HIPOGLUCEMIA NI HIPERGLUCEMIA', alterado: 'GLUCOSA ALTERADA', borrador: true },
   { id: 'seed_funcion_renal', claves: ['creatinina', 'bun', 'nitrogeno ureico', 'urea', 'funcion renal'], nombre: 'Normal',
-    texto: 'CREATININA Y BUN DENTRO DE RANGOS NORMALES, SIN SIGNOS DE LESIÓN RENAL AGUDA', borrador: true },
+    texto: 'CREATININA Y BUN DENTRO DE RANGOS NORMALES, SIN SIGNOS DE LESIÓN RENAL AGUDA', alterado: 'CREATININA Y BUN ALTERADOS', borrador: true },
   { id: 'seed_electrolitos', claves: ['electrolitos', 'ionograma', 'sodio', 'potasio', 'cloro'], nombre: 'Normal',
-    texto: 'ELECTROLITOS (SODIO, POTASIO, CLORO) DENTRO DE RANGOS NORMALES, SIN ALTERACIONES HIDROELECTROLÍTICAS', borrador: true },
+    texto: 'ELECTROLITOS (SODIO, POTASIO, CLORO) DENTRO DE RANGOS NORMALES, SIN ALTERACIONES HIDROELECTROLÍTICAS', alterado: 'ELECTROLITOS ALTERADOS', borrador: true },
   { id: 'seed_pcr', claves: ['pcr', 'proteina c reactiva'], nombre: 'Normal',
-    texto: 'PROTEÍNA C REACTIVA DENTRO DE RANGOS NORMALES, SIN ELEVACIÓN DE REACTANTES DE FASE AGUDA', borrador: true },
+    texto: 'PROTEÍNA C REACTIVA DENTRO DE RANGOS NORMALES, SIN ELEVACIÓN DE REACTANTES DE FASE AGUDA', alterado: 'PCR ALTERADA', borrador: true },
   { id: 'seed_troponina', claves: ['troponina', 'troponinas', 'marcadores cardiacos'], nombre: 'Normal',
-    texto: 'TROPONINA DENTRO DE RANGOS NORMALES, SIN ELEVACIÓN DE MARCADORES DE DAÑO MIOCÁRDICO', borrador: true },
+    texto: 'TROPONINA DENTRO DE RANGOS NORMALES, SIN ELEVACIÓN DE MARCADORES DE DAÑO MIOCÁRDICO', alterado: 'TROPONINA ALTERADA', borrador: true },
   { id: 'seed_gases', claves: ['gases arteriales', 'gasometria', 'gases'], nombre: 'Normal',
-    texto: 'GASES ARTERIALES DENTRO DE RANGOS NORMALES, SIN ACIDOSIS NI ALCALOSIS, SIN HIPOXEMIA', borrador: true },
+    texto: 'GASES ARTERIALES DENTRO DE RANGOS NORMALES, SIN ACIDOSIS NI ALCALOSIS, SIN HIPOXEMIA', alterado: 'GASES ARTERIALES ALTERADOS', borrador: true },
   { id: 'seed_rx_torax', claves: ['radiografia de torax', 'rx de torax', 'radiografia', 'torax'], nombre: 'Normal',
-    texto: 'RADIOGRAFÍA DE TÓRAX SIN INFILTRADOS, SIN CONSOLIDACIONES, SIN DERRAME PLEURAL, SIN NEUMOTÓRAX, SILUETA CARDIACA DE TAMAÑO NORMAL', borrador: true },
+    texto: 'RADIOGRAFÍA DE TÓRAX SIN INFILTRADOS, SIN CONSOLIDACIONES, SIN DERRAME PLEURAL, SIN NEUMOTÓRAX, SILUETA CARDIACA DE TAMAÑO NORMAL', alterado: 'RADIOGRAFÍA DE TÓRAX ALTERADA', borrador: true },
   { id: 'seed_eco_abdominal', claves: ['ecografia abdominal', 'ecografia de abdomen', 'ecografia', 'eco abdominal'], nombre: 'Normal',
-    texto: 'ECOGRAFÍA ABDOMINAL SIN LÍQUIDO LIBRE, SIN COLECCIONES, ÓRGANOS SÓLIDOS DE ASPECTO NORMAL, VÍA BILIAR NO DILATADA', borrador: true },
+    texto: 'ECOGRAFÍA ABDOMINAL SIN LÍQUIDO LIBRE, SIN COLECCIONES, ÓRGANOS SÓLIDOS DE ASPECTO NORMAL, VÍA BILIAR NO DILATADA', alterado: 'ECOGRAFÍA ABDOMINAL ALTERADA', borrador: true },
   { id: 'seed_ecg', claves: ['ecg', 'electrocardiograma'], nombre: 'Normal',
-    texto: 'ECG EN RITMO SINUSAL, FRECUENCIA CARDÍACA NORMAL, SIN ALTERACIONES AGUDAS DEL SEGMENTO ST NI DE LA ONDA T', borrador: true },
+    texto: 'ECG EN RITMO SINUSAL, FRECUENCIA CARDÍACA NORMAL, SIN ALTERACIONES AGUDAS DEL SEGMENTO ST NI DE LA ONDA T', alterado: 'ECG ALTERADO', borrador: true },
   { id: 'seed_ekg', claves: ['ekg'], nombre: 'Normal',
-    texto: 'EKG EN RITMO SINUSAL, FRECUENCIA CARDÍACA NORMAL, SIN ALTERACIONES AGUDAS DEL SEGMENTO ST NI DE LA ONDA T', borrador: true },
+    texto: 'EKG EN RITMO SINUSAL, FRECUENCIA CARDÍACA NORMAL, SIN ALTERACIONES AGUDAS DEL SEGMENTO ST NI DE LA ONDA T', alterado: 'EKG ALTERADO', borrador: true },
   { id: 'seed_tac_craneo', claves: ['tac de craneo', 'tac craneo', 'tac', 'tomografia de craneo', 'tomografia'], nombre: 'Normal',
-    texto: 'TAC DE CRÁNEO SIMPLE SIN LESIONES AGUDAS, SIN HEMORRAGIA, SIN EFECTO DE MASA, LÍNEA MEDIA CONSERVADA', borrador: true },
+    texto: 'TAC DE CRÁNEO SIMPLE SIN LESIONES AGUDAS, SIN HEMORRAGIA, SIN EFECTO DE MASA, LÍNEA MEDIA CONSERVADA', alterado: 'TAC DE CRÁNEO ALTERADO', borrador: true },
   { id: 'seed_coprologico', claves: ['coprologico', 'coproscopico', 'materia fecal', 'heces'], nombre: 'Normal',
-    texto: 'COPROLÓGICO SIN LEUCOCITOS, SIN SANGRE, SIN PARÁSITOS, DENTRO DE RANGOS NORMALES', borrador: true },
+    texto: 'COPROLÓGICO SIN LEUCOCITOS, SIN SANGRE, SIN PARÁSITOS, DENTRO DE RANGOS NORMALES', alterado: 'COPROLÓGICO ALTERADO', borrador: true },
   { id: 'seed_paraclinicos', claves: ['paraclinicos normales', 'paraclinicos', 'laboratorios', 'laboratorios normales'], nombre: 'Normales',
-    texto: 'PARACLÍNICOS DENTRO DE RANGOS NORMALES, SIN ALTERACIONES AGUDAS', borrador: true },
+    texto: 'PARACLÍNICOS DENTRO DE RANGOS NORMALES, SIN ALTERACIONES AGUDAS', alterado: 'PARACLÍNICOS ALTERADOS', borrador: true },
 ];
 
 let SUG_TEXTOS_PERSONAL = { propios: [], ocultos: [] };
@@ -4168,7 +4175,10 @@ function __sugLimpiarEstado(v) {
       if (!p || typeof p !== 'object' || typeof p.texto !== 'string' || !p.texto.trim()) return;
       const claves = (Array.isArray(p.claves) ? p.claves : []).filter(k => typeof k === 'string' && k.trim()).map(k => k.trim().slice(0, 60)).slice(0, 10);
       if (!claves.length) return;
-      out.propios.push({ id: String(p.id || ('p_' + out.propios.length)).slice(0, 40), claves, nombre: String(p.nombre || 'Texto').slice(0, 40), texto: p.texto.slice(0, 800) });
+      const it = { id: String(p.id || ('p_' + out.propios.length)).slice(0, 40), claves, nombre: String(p.nombre || 'Texto').slice(0, 40), texto: p.texto.slice(0, 800) };
+      const alt = typeof p.alterado === 'string' ? p.alterado.trim().slice(0, 80) : '';
+      if (alt && !/\d{6,}/.test(alt)) it.alterado = alt;
+      out.propios.push(it);
     });
   }
   return out;
@@ -4235,7 +4245,7 @@ function __sugCampoValido(el) {
 }
 function __sugOcultar(el) {
   const box = el && document.getElementById(el.id + '_sug');
-  if (box) { box.innerHTML = ''; box.__items = []; }
+  if (box) { box.innerHTML = ''; box.__items = []; box.__alt = null; }
 }
 function __sugMostrar(el) {
   const pos = typeof el.selectionStart === 'number' ? el.selectionStart : el.value.length;
@@ -4251,12 +4261,14 @@ function __sugMostrar(el) {
     el.insertAdjacentElement('afterend', box);
   }
   box.__items = items;
+  box.__alt = null;
   const filas = [];
   items.forEach((t, i) => {
     const k = (t.claves && t.claves[0]) || '';
     let f = filas.find(x => x.k === k);
     if (!f) { f = { k, chips: [] }; filas.push(f); }
     f.chips.push(`<button type="button" class="dxi-chip dxi-sug" data-i="${i}" title="${__escDx(t.texto)}">${__escDx(t.nombre)}</button>`);
+    if (t.alterado) f.chips.push(`<button type="button" class="dxi-chip dxi-sug dxi-sug-alt" data-i="${i}" data-alt="1" title="${__escDx(t.alterado)}">Alterado</button>`);
   });
   box.innerHTML = filas.map(f => `<div class="dxi-row"><span class="dxi-h dxi-hs">✍️ ${__escDx(String(f.k).toUpperCase())}</span>${f.chips.join('')}</div>`).join('');
 }
@@ -4281,9 +4293,9 @@ function __sugFragmentoLen(linea, t) {
   }
   return 0;
 }
-function __sugInsertar(el, t) {
+function __sugInsertar(el, t, posGuardada) {
   const val = el.value;
-  const pos = typeof el.selectionStart === 'number' ? el.selectionStart : val.length;
+  const pos = typeof posGuardada === 'number' ? Math.max(0, Math.min(posGuardada, val.length)) : (typeof el.selectionStart === 'number' ? el.selectionStart : val.length);
   let antes = val.slice(0, pos);
   const despues = val.slice(pos);
   // El texto REEMPLAZA lo que se estaba escribiendo (p. ej. "Hemog"); lo anterior no se toca.
@@ -4308,20 +4320,82 @@ function __sugInsertar(el, t) {
 }
 document.addEventListener('input', e => { if (!__SUG_SKIP && __sugCampoValido(e.target)) __sugMostrar(e.target); }, true);
 document.addEventListener('focusin', e => { if (__sugCampoValido(e.target)) __sugMostrar(e.target); });
+// --- Chip "Alterado": panel con casilla de resultado (no inserta hasta Insertar/Enter) ---
+function __sugAbrirAlt(el, box, t) {
+  box.__alt = { t, pos: typeof el.selectionStart === 'number' ? el.selectionStart : el.value.length };
+  box.querySelectorAll('.sug-alt-panel').forEach(n => n.remove());
+  const rot = String(t.alterado || '').toUpperCase();
+  const p = document.createElement('div');
+  p.className = 'sug-alt-panel';
+  p.setAttribute('role', 'group');
+  p.setAttribute('aria-label', 'Resultado alterado');
+  p.innerHTML = `<span class="sug-alt-rot">${__escDx(rot)}</span>`
+    + `<input type="text" class="form-input sug-alt-res" id="${__escDx(el.id)}_sug_res" maxlength="300" autocomplete="off" spellcheck="false" placeholder="Resultado (opcional)…" aria-label="Resultado (opcional)">`
+    + `<div class="sug-alt-btns"><button type="button" class="btn btn-primary btn-sm sug-alt-ok">Insertar</button><button type="button" class="btn btn-outline btn-sm sug-alt-cancel">Cancelar</button></div>`;
+  box.appendChild(p);
+  const inp = p.querySelector('.sug-alt-res');
+  inp.focus();
+  try { p.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+}
+function __sugAltCerrar(box, el, volverAlCampo) {
+  const pos = box.__alt ? box.__alt.pos : null;
+  box.querySelectorAll('.sug-alt-panel').forEach(n => n.remove());
+  box.__alt = null;
+  if (volverAlCampo && el) {
+    const p = pos == null ? el.value.length : Math.min(pos, el.value.length);
+    el.focus();
+    try { el.setSelectionRange(p, p); } catch (e) {}
+    __sugMostrar(el);
+  }
+}
+function __sugAltInsertar(box, el) {
+  const a = box.__alt, inp = box.querySelector('.sug-alt-res');
+  if (!a || !el) return;
+  const rot = String(a.t.alterado || '').toUpperCase().trim();
+  const res = inp ? inp.value.replace(/\s+/g, ' ').trim().toUpperCase() : '';
+  const texto = res ? rot + ': ' + res : rot;
+  box.__alt = null;
+  __sugInsertar(el, { claves: a.t.claves, texto }, a.pos);
+}
 document.addEventListener('focusout', e => {
-  const el = e.target;
-  if (__sugCampoValido(el)) setTimeout(() => { if (document.activeElement !== el) __sugOcultar(el); }, 200);
+  const t = e.target;
+  if (!t || !t.closest) return;
+  let el = null, box = null;
+  if (__sugCampoValido(t)) { el = t; box = document.getElementById(t.id + '_sug'); }
+  else { box = t.closest('.sug-inline'); el = box && document.getElementById(box.id.replace(/_sug$/, '')); }
+  if (!el) return;
+  setTimeout(() => {
+    const ac = document.activeElement;
+    if (ac !== el && !(box && box.contains(ac))) __sugOcultar(el);
+  }, 200);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && __sugCampoValido(e.target)) __sugOcultar(e.target); });
-// Evita que el campo pierda el foco (y el cursor) al tocar un chip
-document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.dxi-sug')) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  if (e.target && e.target.classList && e.target.classList.contains('sug-alt-res')) {
+    const box = e.target.closest('.sug-inline');
+    const el = box && document.getElementById(box.id.replace(/_sug$/, ''));
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); __sugAltInsertar(box, el); }
+    else if (e.key === 'Escape') { e.preventDefault(); __sugAltCerrar(box, el, true); }
+    return;
+  }
+  if (e.key === 'Escape' && __sugCampoValido(e.target)) __sugOcultar(e.target);
+});
+// Evita que el campo pierda el foco (y el cursor) al tocar un chip o un botón del panel
+document.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.dxi-sug, .sug-alt-panel button')) e.preventDefault(); });
 document.addEventListener('click', e => {
+  const pb = e.target.closest && e.target.closest('.sug-alt-panel button');
+  if (pb) {
+    const box = pb.closest('.sug-inline');
+    const el = box && document.getElementById(box.id.replace(/_sug$/, ''));
+    if (pb.classList.contains('sug-alt-ok')) __sugAltInsertar(box, el); else __sugAltCerrar(box, el, true);
+    return;
+  }
   const b = e.target.closest && e.target.closest('.dxi-sug');
   if (!b) return;
   const box = b.closest('.sug-inline');
   const el = box && document.getElementById(box.id.replace(/_sug$/, ''));
   const t = box && box.__items && box.__items[+b.dataset.i];
-  if (el && t) __sugInsertar(el, t);
+  if (!el || !t) return;
+  if (b.dataset.alt) __sugAbrirAlt(el, box, t); else __sugInsertar(el, t);
 });
 
 // ---------- Modal "Textos sugeridos" (usa el modal admin existente) ----------
@@ -4345,7 +4419,7 @@ function sugRender() {
       ? `<button type="button" class="btn btn-outline btn-sm" onclick="sugForm('${id}')">✏️ Editar</button><button type="button" class="btn btn-outline btn-sm" onclick="sugEliminar('${id}')">🗑️ Eliminar</button>`
       : `<button type="button" class="btn btn-outline btn-sm" onclick="sugForm(null,'${id}')">✏️ Editar como propio</button><button type="button" class="btn btn-outline btn-sm" onclick="sugToggleOculto('${id}')">${off ? '👁️ Mostrar' : '🙈 Ocultar'}</button>`;
     return `<div class="sug-item${off ? ' sug-off' : ''}"><div class="sug-top"><b>${__escDx(t.claves[0])}</b> → ${__escDx(t.nombre)} ${tags}</div>`
-      + `<div class="sug-claves">Palabras clave: ${__escDx(t.claves.join(', '))}</div><div class="sug-texto">${__escDx(t.texto)}</div><div class="sug-acc">${acc}</div></div>`;
+      + `<div class="sug-claves">Palabras clave: ${__escDx(t.claves.join(', '))}</div><div class="sug-texto">${__escDx(t.texto)}</div>${t.alterado ? `<div class="sug-claves">Rótulo si está alterado: <b>${__escDx(t.alterado)}</b></div>` : ''}<div class="sug-acc">${acc}</div></div>`;
   };
   body.innerHTML = `
     <p class="sug-aviso">Al escribir una palabra clave en Análisis de Salida aparecen estos textos como chips; al tocar uno se inserta en el cursor. Escribe solo plantillas genéricas: <b>no incluyas nombres, números de identificación ni datos de pacientes</b>. Los textos de la semilla son un borrador para tu revisión.</p>
@@ -4373,6 +4447,8 @@ function sugFormHTML() {
       <input class="form-input" id="sug-f-nombre" maxlength="40" placeholder="Ej: Normal" value="${__escDx(p.nombre)}"></div>
     <div class="form-group"><label class="form-label" for="sug-f-texto">Texto que se inserta</label>
       <textarea class="form-input" id="sug-f-texto" rows="4" maxlength="800" placeholder="Ej: HEMOGRAMA DENTRO DE RANGOS NORMALES">${__escDx(p.texto)}</textarea></div>
+    <div class="form-group"><label class="form-label" for="sug-f-alt">Rótulo si está alterado (opcional, p. ej. "HEMOGRAMA ALTERADO")</label>
+      <input class="form-input" id="sug-f-alt" maxlength="80" autocomplete="off" placeholder="Ej: HEMOGRAMA ALTERADO" value="${__escDx(p.alterado || '')}"></div>
     <div id="sug-f-error" role="alert" style="color:var(--mn-danger);font-size:12.5px;margin-bottom:8px"></div>
     <div class="btn-group">
       <button type="button" class="btn btn-primary" onclick="sugGuardarForm()">💾 Guardar</button>
@@ -4385,11 +4461,13 @@ async function sugGuardarForm() {
   const claves = g('sug-f-claves').split(',').map(k => k.trim()).filter(Boolean).slice(0, 10);
   const nombre = g('sug-f-nombre') || 'Texto';
   const texto = g('sug-f-texto').toUpperCase();
+  const alterado = g('sug-f-alt').toUpperCase().slice(0, 80);
   if (!claves.some(k => __sugNorm(k).replace(/ /g, '').length >= 3)) return err('Escribe al menos una palabra clave de 3 letras o más.');
   if (!texto) return err('Escribe el texto que se va a insertar.');
-  if (/\d{6,}/.test(claves.join(' ') + nombre + texto)) return err('No incluyas números de identificación ni datos de pacientes.');
+  if (/\d{6,}/.test(claves.join(' ') + nombre + texto + ' ' + alterado)) return err('No incluyas números de identificación ni datos de pacientes.');
   if (!__SUG_VISTA.editId && SUG_TEXTOS_PERSONAL.propios.length >= 100) return err('Llegaste al máximo de 100 textos propios.');
   const item = { id: __SUG_VISTA.editId || ('p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), claves: claves.map(k => k.slice(0, 60)), nombre: nombre.slice(0, 40), texto: texto.slice(0, 800) };
+  if (alterado) item.alterado = alterado;
   const i = SUG_TEXTOS_PERSONAL.propios.findIndex(p => p.id === item.id);
   if (i >= 0) SUG_TEXTOS_PERSONAL.propios[i] = item; else SUG_TEXTOS_PERSONAL.propios.push(item);
   __SUG_VISTA = { modo: 'lista', editId: null, pre: null };
