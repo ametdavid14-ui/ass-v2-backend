@@ -4260,10 +4260,40 @@ function __sugMostrar(el) {
   });
   box.innerHTML = filas.map(f => `<div class="dxi-row"><span class="dxi-h dxi-hs">✍️ ${__escDx(String(f.k).toUpperCase())}</span>${f.chips.join('')}</div>`).join('');
 }
+// Longitud (en caracteres) del fragmento que se estaba tecleando y que activó el texto t (la última palabra o frase de la línea).
+function __sugFragmentoLen(linea, t) {
+  const toks = linea.match(/\S+/g) || [];
+  for (let n = Math.min(4, toks.length); n >= 1; n--) {
+    const frag = toks.slice(-n).join(' ');
+    const fr = __sugNorm(frag);
+    const last = __sugNorm(toks[toks.length - 1]);
+    const ok = (t.claves || []).some(k => {
+      const kn = __sugNorm(k);
+      if (!kn) return false;
+      if (n >= 2) return fr.length >= 3 && kn.startsWith(fr);
+      const kws = kn.split(' ').filter(w => w.length >= 3);
+      return last.length >= 3 && (kn === last || kws.some(w => w.startsWith(last)));
+    });
+    if (ok) {
+      const m = linea.match(new RegExp('(?:\\S+\\s+){' + (n - 1) + '}\\S+\\s*$'));
+      return m ? m[0].length : 0;
+    }
+  }
+  return 0;
+}
 function __sugInsertar(el, t) {
   const val = el.value;
   const pos = typeof el.selectionStart === 'number' ? el.selectionStart : val.length;
-  const antes = val.slice(0, pos), despues = val.slice(pos);
+  let antes = val.slice(0, pos);
+  const despues = val.slice(pos);
+  // El texto REEMPLAZA lo que se estaba escribiendo (p. ej. "Hemog"); lo anterior no se toca.
+  const iniLinea = antes.lastIndexOf('\n') + 1;
+  const linea = antes.slice(iniLinea);
+  const flen = __sugFragmentoLen(linea, t);
+  if (flen) {
+    antes = antes.slice(0, antes.length - flen);
+    if (el.tagName === 'TEXTAREA' && antes.length > iniLinea && /\S/.test(antes.slice(iniLinea))) antes = antes.replace(/[ \t]+$/, '') + '\n';
+  }
   let sep = '';
   if (antes && !/\s$/.test(antes)) sep = (el.tagName === 'TEXTAREA' && (!despues || despues[0] === '\n')) ? '\n' : ' ';
   const suf = despues && !/^\s/.test(despues) ? ' ' : '';
