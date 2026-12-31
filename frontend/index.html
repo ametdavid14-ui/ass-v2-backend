@@ -3045,13 +3045,15 @@ function ejecutarDeteccionDx(fid) {
     let total = 0;
     lineas.forEach(linea => {
       // cada diagnóstico separado por coma, punto y coma, "/" o "+" se busca por aparte
-      const terminos = linea.split(/\s*(?:,|;|\/|\+)\s*/).map(s => s.trim()).filter(s => s.length >= 3);
+      const terminos = linea.split(/\s*(?:,|;|\/|\+)\s*/).map(s => s.trim()).filter(s => s.length >= 3 || dxExpandirSinonimos(s).length);
       const vistos = new Set();
       const coincidencias = [];
       (terminos.length ? terminos : [linea]).forEach(t => {
-        buscarRecomendaciones(t, 4).forEach(r => { if (!vistos.has(r.nombre)) { vistos.add(r.nombre); coincidencias.push(r); } });
+        const deTermino = [];
+        dxConsultasTermino(t).forEach(c => buscarRecomendaciones(c, 3).forEach(r => { if (!deTermino.some(x => x.nombre === r.nombre)) deTermino.push(r); }));
+        deTermino.slice(0, 3).forEach(r => { if (!vistos.has(r.nombre)) { vistos.add(r.nombre); coincidencias.push(r); } });
       });
-      if (coincidencias.length) { __DX_SUGERENCIAS_DETECTADAS[fid].push({ linea, coincidencias: coincidencias.slice(0, 6) }); total += Math.min(coincidencias.length, 6); }
+      if (coincidencias.length) { __DX_SUGERENCIAS_DETECTADAS[fid].push({ linea, coincidencias: coincidencias.slice(0, 5) }); total += Math.min(coincidencias.length, 5); }
     });
     if (badge) badge.textContent = total;
   }
@@ -3062,23 +3064,64 @@ function ejecutarDeteccionDx(fid) {
   actualizarSugerenciasCie10(fid, texto);
 }
 
-// Búsqueda eficiente de Recomendaciones: ignora tildes, plurales y mayúsculas,
-// separa por palabras (en cualquier orden) y ordena por relevancia: una
-// palabra en el TÍTULO pesa más que en el texto. No hace falta escribir el
-// nombre exacto: "gastritis", "colon", "lumbalgia" ya traen resultados.
+// ---- Ayudas compartidas por Recomendaciones y CIE-10 bajo el campo Diagnóstico ----
+// Palabras demasiado generales: SOLAS no deben traer sugerencias (editable).
+const DX_GENERICAS = new Set(['dolor','infeccion','agudo','aguda','crisis','sindrome','paciente','enfermedad','cuadro','trastorno','cronico','cronica','leve','grave','tipo'].map(w => dxRaiz(w)));
+// Palabras vacías del CIE-10 (iguales a las del servidor, routes/cie10.js).
+const DX_VACIAS_CIE = new Set(['de','del','la','el','en','por','con','y','o','a','al','los','las','un','una','que','se','su','sin','para']);
+// SINÓNIMOS (editable): solo equivalencias de NOMBRE (abreviaturas y variantes de forma
+// comunes en urgencias). Clave en minúsculas y sin tildes. Se usan como términos de
+// búsqueda ADICIONALES; el texto escrito en el campo Diagnóstico no se modifica.
+const DX_SINONIMOS = {
+  'asmatica': ['asma'], 'asmatico': ['asma'], 'crisis asmatica': ['asma'],
+  'itu': ['infección urinaria'], 'ivu': ['infección urinaria'], 'cistitis': ['infección urinaria'],
+  'epoc': ['enfermedad pulmonar obstructiva crónica'], 'epoc exacerbado': ['enfermedad pulmonar obstructiva crónica'],
+  'hta': ['hipertensión'],
+  'dm': ['diabetes mellitus'], 'dm2': ['diabetes mellitus'],
+  'iam': ['infarto agudo de miocardio', 'síndrome coronario agudo'], 'sca': ['infarto agudo de miocardio', 'síndrome coronario agudo'],
+  'acv': ['accidente cerebrovascular'], 'evc': ['accidente cerebrovascular'],
+  'tep': ['tromboembolia pulmonar'],
+  'eda': ['gastroenteritis', 'diarrea'],
+  'ira': ['infección respiratoria aguda'],
+  'tce': ['traumatismo craneoencefálico'],
+  'cefalea tensional': ['cefalea'],
+};
+function dxNormTexto(s) { return quitarTildesBusqueda(s).replace(/[^a-z0-9]+/g, ' ').trim(); }
+// Raíz simple (plural): "urinarias"→"urinaria", "infecciones"→"infeccion".
+function dxRaiz(p) { p = quitarTildesBusqueda(p); return p.length > 4 ? p.replace(/(es|s)$/, '') : (p.length > 3 ? p.replace(/s$/, '') : p); }
+// Expansiones de un término según DX_SINONIMOS (palabra o frase completa dentro del término).
+function dxExpandirSinonimos(t) {
+  const n = ' ' + dxNormTexto(t) + ' ', out = [];
+  Object.keys(DX_SINONIMOS).forEach(k => { if (n.includes(' ' + k + ' ')) DX_SINONIMOS[k].forEach(x => { if (!out.includes(x)) out.push(x); }); });
+  return out;
+}
+// Lista de consultas para un término: él mismo (salvo que sea solo una abreviatura, que
+// por sí sola da ruido) + sus equivalencias.
+function dxConsultasTermino(t) {
+  const exp = dxExpandirSinonimos(t);
+  if (!exp.length) return [t];
+  return DX_SINONIMOS[dxNormTexto(t)] ? exp : [t, ...exp];
+}
+
+// Búsqueda de Recomendaciones por PALABRA completa en el TÍTULO (ignora tildes,
+// mayúsculas y plurales simples). Una palabra genérica sola no trae nada: con 1 palabra
+// debe estar en el título; con 2+ debe estar la más específica y al menos otra.
+// El texto del cuerpo solo sirve para desempatar. Un registro puede traer r.alias
+// (texto opcional) que cuenta como título.
 function buscarRecomendaciones(q, max) {
   const norm = quitarTildesBusqueda(q);
-  const palabras = [...new Set(norm.split(/[^a-z0-9]+/).filter(p => p.length >= 3 && !PALABRAS_VACIAS_BUSQUEDA.has(p) && !p.startsWith('recomend')).map(p => p.length > 4 ? p.replace(/(es|s)$/, '') : p))];
-  if (!palabras.length) return [];
+  const palabras = [...new Set(norm.split(/[^a-z0-9]+/).filter(p => p.length >= 3 && !PALABRAS_VACIAS_BUSQUEDA.has(p) && !p.startsWith('recomend')).map(dxRaiz))];
+  const especificas = palabras.filter(p => !DX_GENERICAS.has(p));
+  if (!especificas.length) return [];
+  const clave = especificas.slice().sort((a, b) => b.length - a.length)[0];
   return (RECOMENDACIONES_BD || []).map(r => {
-    const tit = quitarTildesBusqueda(r.titulo), txt = quitarTildesBusqueda(r.texto);
-    let score = 0, enTitulo = 0, hits = 0;
-    palabras.forEach(p => {
-      if (tit.includes(p)) { score += 3; enTitulo++; hits++; }
-      else if (txt.includes(p)) { score += 1; hits++; }
-    });
-    return { r, score, enTitulo, hits };
-  }).filter(x => x.enTitulo > 0 || (palabras.length > 1 ? x.hits >= 2 : x.hits >= 1))
+    const palTit = new Set(dxNormTexto((r.titulo || '') + ' ' + (Array.isArray(r.alias) ? r.alias.join(' ') : (r.alias || ''))).split(' ').map(dxRaiz));
+    const txt = quitarTildesBusqueda(r.texto);
+    const enTitulo = palabras.filter(p => palTit.has(p)).length;
+    const cuerpo = palabras.filter(p => txt.includes(p)).length;
+    const ok = palabras.length === 1 ? enTitulo === 1 : palTit.has(clave);
+    return { r, ok, score: enTitulo * 10 + cuerpo };
+  }).filter(x => x.ok)
     .sort((a, b) => b.score - a.score || a.r.titulo.length - b.r.titulo.length)
     .slice(0, max || 10)
     .map(x => ({ nombre: x.r.titulo, _fuente: 'Reco', _copiar: x.r.texto, _chip: 'Reco' }));
@@ -3290,7 +3333,7 @@ function renderInlineDx(fid) {
   const recs = [];
   (__DX_SUGERENCIAS_DETECTADAS[fid] || []).forEach(g => g.coincidencias.forEach(c => { if (!recs.find(x => x.nombre === c.nombre)) recs.push(c); }));
   const cie = __DX_INLINE_CIE[fid] || [];
-  box.__recs = recs.slice(0, 6);
+  box.__recs = recs.slice(0, 5);
   if (!el.value.trim() || (!recs.length && !cie.length)) { box.innerHTML = ''; return; }
   box.innerHTML =
     (recs.length ? `<div class="dxi-row"><span class="dxi-h dxi-hr">💡 Recomendaciones</span>${box.__recs.map((c, i) => `<button type="button" class="dxi-chip dxi-reco" title="Tocar para copiar" onclick="copiarChipRecoDx('${fid}',${i})">${__escDx(c.nombre)}</button>`).join('')}</div>` : '')
@@ -3301,21 +3344,28 @@ function copiarChipRecoDx(fid, i) {
   const c = box && box.__recs && box.__recs[i];
   if (c) copyToClipboard(c._copiar || c.nombre, '✅ Recomendación copiada');
 }
-// Busca en el catálogo cada diagnóstico escrito (separado por comas / líneas); si no hay
-// resultado con todas las palabras, reintenta con la palabra más larga.
+// Busca en el catálogo cada diagnóstico escrito (separado por comas / líneas). Quita palabras
+// vacías, añade las equivalencias de DX_SINONIMOS y, si no hay resultado con todas las
+// palabras, reintenta con la palabra MÁS específica (no genérica); si solo hay genéricas, nada.
 async function sugerirCie10(texto) {
-  const terminos = (texto || '').split(/\n|,|;|\/|\+/).map(s => s.trim()).filter(s => s.length >= 3).slice(0, 6);
+  const terminos = (texto || '').split(/\n|,|;|\/|\+/).map(s => s.trim()).filter(s => s.length >= 3 || dxExpandirSinonimos(s).length).slice(0, 6);
   const out = [], vistos = new Set();
-  for (const t of terminos) {
-    let r = [];
-    const kc = t.toLowerCase();
-    if (__CIE10_CACHE[kc]) r = __CIE10_CACHE[kc];
-    else { try { r = await api('GET', `/cie10/buscar?q=${encodeURIComponent(t)}`); } catch (e) { r = []; } if (r.length) __CIE10_CACHE[kc] = r; }
-    if (!r.length && t.split(/\s+/).length > 1) {
-      const w = t.split(/\s+/).sort((a, b) => b.length - a.length)[0];
-      if (w.length >= 4) { try { r = await api('GET', `/cie10/buscar?q=${encodeURIComponent(w)}`); } catch (e) { r = []; } }
+  const buscar = async (q) => { try { return await api('GET', `/cie10/buscar?q=${encodeURIComponent(q)}`); } catch (e) { return []; } };
+  for (const t0 of terminos) {
+    for (const c of dxConsultasTermino(t0)) {
+      const palabras = c.split(/\s+/).filter(w => w && !DX_VACIAS_CIE.has(quitarTildesBusqueda(w)));
+      const t = palabras.join(' ');
+      if (t.length < 3) continue;
+      let r = [];
+      const kc = t.toLowerCase();
+      if (__CIE10_CACHE[kc]) r = __CIE10_CACHE[kc];
+      else { r = await buscar(t); if (r.length) __CIE10_CACHE[kc] = r; }
+      if (!r.length && palabras.length > 1) {
+        const w = palabras.filter(x => x.length >= 4 && !DX_GENERICAS.has(dxRaiz(x))).sort((a, b) => b.length - a.length)[0];
+        if (w) r = await buscar(w);
+      }
+      r.slice(0, 4).forEach(x => { if (!vistos.has(x.codigo)) { vistos.add(x.codigo); out.push(x); } });
     }
-    r.slice(0, 5).forEach(x => { if (!vistos.has(x.codigo)) { vistos.add(x.codigo); out.push(x); } });
   }
   return out;
 }

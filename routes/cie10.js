@@ -14,8 +14,12 @@ const NORM_SQL = "translate(lower(descripcion), 'áéíóúüñàèìòù', 'aei
 function normalizarBusqueda(s) {
   return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 }
-function condicionPalabras(texto, desdeParam) {
-  const palabras = normalizarBusqueda(texto).split(/[^a-z0-9]+/).filter(p => p.length >= 2).slice(0, 8).map(p => p.length > 3 ? p.replace(/(es|s)$/, '') : p);
+// Palabras vacías que se ignoran en la búsqueda por texto (/buscar).
+const PALABRAS_VACIAS_CIE = new Set(['de', 'del', 'la', 'el', 'en', 'por', 'con', 'y', 'o', 'a', 'al', 'los', 'las', 'un', 'una', 'que', 'se', 'su', 'sin', 'para']);
+function condicionPalabras(texto, desdeParam, quitarVacias) {
+  let palabras = normalizarBusqueda(texto).split(/[^a-z0-9]+/).filter(p => p.length >= 2).slice(0, 8);
+  if (quitarVacias) { const utiles = palabras.filter(p => !PALABRAS_VACIAS_CIE.has(p)); if (utiles.length) palabras = utiles; }
+  palabras = palabras.map(p => p.length > 3 ? p.replace(/(es|s)$/, '') : p);
   if (!palabras.length) return { sql: 'TRUE', params: [] };
   return { sql: palabras.map((_, i) => `${NORM_SQL} LIKE $${desdeParam + i}`).join(' AND '), params: palabras.map(p => `%${p}%`) };
 }
@@ -38,12 +42,25 @@ router.get('/buscar', authMiddleware, async (req, res) => {
         [`${q.replace(/\./g, '').toUpperCase()}%`]
       );
     } else {
-      const cond = condicionPalabras(q, 1);
+      // Relevancia: 0 = la descripción empieza con el texto buscado; 1 = contiene todas
+      // las palabras completas; 2 = el resto. Luego longitud y código. Todo parametrizado
+      // (las palabras solo llevan [a-z0-9], sin comodines ni metacaracteres de regex).
+      const cond = condicionPalabras(q, 1, true);
+      const params = cond.params.slice();
+      let orden = 'length(descripcion) ASC, codigo';
+      if (params.length) {
+        const palabras = params.map(p => p.slice(1, -1));
+        const prefijo = normalizarBusqueda(q).split(/[^a-z0-9]+/).filter(Boolean).join(' ');
+        params.push(`${prefijo}%`);
+        const iPref = params.length;
+        const regex = palabras.map(p => { params.push(`\\m${p}(es|s)?\\M`); return `${NORM_SQL} ~ $${params.length}`; }).join(' AND ');
+        orden = `CASE WHEN ${NORM_SQL} LIKE $${iPref} THEN 0 WHEN ${regex} THEN 1 ELSE 2 END, ${orden}`;
+      }
       resultado = await db.query(
         `SELECT replace(codigo, '.', '') AS codigo, descripcion FROM cie10_codigos
          WHERE ${cond.sql}
-         ORDER BY length(descripcion) ASC, codigo LIMIT 50`,
-        cond.params
+         ORDER BY ${orden} LIMIT 50`,
+        params
       );
     }
     res.json(resultado.rows);
