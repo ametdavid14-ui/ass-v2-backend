@@ -716,6 +716,15 @@ select option{background:var(--mn-in);color:var(--text)}
 .dxi-sug{background:var(--surface2);border-color:var(--mn-gr);color:var(--text);white-space:normal;line-height:1.25}
 @media (pointer:coarse),(max-width:700px){.dxi-sug{min-height:36px;padding:7px 14px}}
 .dxi-sug-alt{background:var(--mn-warn-t);border-color:var(--mn-warn);color:var(--mn-warn);font-weight:700}
+.guia-linea:empty{display:none}
+.guia-linea{margin:4px 0 2px;display:flex;flex-direction:column;gap:4px}
+.guia-fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--surface2);border:1.5px dashed var(--mn-info);border-radius:8px;padding:5px 8px;font-size:12px;color:var(--text)}
+.guia-clasico{border-color:var(--border);opacity:.9}
+.guia-texto{font-weight:700;flex:1 1 220px}
+.guia-fuente{font-size:11px;color:var(--text3)}
+.guia-nodeguia{font-size:10.5px;font-weight:700;color:var(--mn-warn);text-transform:none}
+.guia-btn{background:var(--primary);color:#fff;border:0;border-radius:6px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer}
+@media (pointer:coarse),(max-width:700px){.guia-btn{min-height:34px;padding:6px 14px}}
 .sug-alt-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;padding:8px 10px;border:1.5px solid var(--mn-warn);border-radius:10px;background:var(--surface2);color:var(--text)}
 .sug-alt-rot{flex:1 1 100%;font:800 11.5px/1.2 var(--mn-mono);letter-spacing:.04em;color:var(--mn-warn);overflow-wrap:anywhere}
 .sug-alt-res{flex:1 1 200px;min-width:0;width:auto;font-size:16px;padding:7px 10px;min-height:40px}
@@ -1580,6 +1589,16 @@ html.mn-login-on #ass-mesh{display:none!important}
   <div id="salida-formulario-container"><p style="color:var(--text3);text-align:center;padding:20px">Cargando...</p></div>
 </div>
 
+<!-- ANÁLISIS 2 (pruebas) — copia de Salida con guías clínicas sugeridas -->
+<div class="page" id="page-analisis2">
+  <div class="section-hdr">
+    <button class="back-btn" onclick="showPage('home')">← Inicio</button>
+    <h2>🧪 Análisis 2 (pruebas)</h2>
+    <button type="button" class="btn btn-outline btn-sm" id="sug-open-btn-a2" onclick="abrirSugTextos()" style="margin-left:auto" title="Plantillas de texto genéricas que se sugieren al escribir una palabra clave">✍️ Textos sugeridos</button>
+  </div>
+  <div id="analisis2-formulario-container"><p style="color:var(--text3);text-align:center;padding:20px">Cargando...</p></div>
+</div>
+
 <!-- NOTA RÁPIDA -->
 <div class="page" id="page-nota">
   <div class="section-hdr">
@@ -2412,7 +2431,7 @@ function showPage(id) {
   const titles = {
     home: 'ASS — AMET Suite Assist', rx: 'RX / TAC / Ecografía', labs: 'Laboratorios',
     examen: 'Exámenes Físicos', triage: 'Triage', evoluciones: 'Evoluciones',
-    salida: 'Análisis de Salida', nota: 'Nota Rápida', evolucion: 'Evolución Médica', pedical: 'Pedical — Calculadora Pediátrica',
+    salida: 'Análisis de Salida', analisis2: 'Análisis 2 (pruebas)', nota: 'Nota Rápida', evolucion: 'Evolución Médica', pedical: 'Pedical — Calculadora Pediátrica',
     toxicologica: 'Línea Toxicológica', fallecido: 'Fallecido en Casa', dengue: 'Historia Clínica de Dengue',
     arl: 'Accidente Biológico ARL', itu: 'Infección de Vías Urinarias',
     'admin-notas': '📄 Notas del Turno', 'admin-usuarios': '⚙️ Gestión de Usuarios',
@@ -2435,6 +2454,7 @@ function showPage(id) {
   if (id === 'historia') cargarFormularioPrincipal('historia', 'Historia Clínica', 'historia-formulario-container', HISTORIA_CAMPOS_SEED, HISTORIA_CONTENIDO_SEED);
   if (id === 'evolucion') cargarFormularioPrincipal('evolucion', 'Evolución Médica', 'evolucion-formulario-container', EVOLUCION_CAMPOS_SEED, EVOLUCION_CONTENIDO_SEED);
   if (id === 'salida') cargarFormularioPrincipal('salida', 'Análisis de Salida', 'salida-formulario-container', SALIDA_CAMPOS_SEED, SALIDA_CONTENIDO_SEED);
+  if (id === 'analisis2') cargarAnalisis2();
   if (id === 'calendario') { CAL_FECHA_VISIBLE = new Date(); CAL_SEMANA_VISIBLE = new Date(); renderCalendarioMedico(); renderSemanaCalendario(); }
   if (id === 'fallecido') cargarFormularioPrincipal('formulario', 'Fallecido en Casa', 'fallecido-formulario-container', FALLECIDO_CAMPOS_SEED, FALLECIDO_CONTENIDO_SEED);
   if (id === 'antecedentes') montarAntecedentesWidget('antpage');
@@ -3833,6 +3853,7 @@ const NOTA_TIPO_A_PAGINA = {
   'Historia Clínica': 'historia',
   'Evolución Médica': 'evolucion',
   'Análisis de Salida': 'salida',
+  'Análisis 2': 'analisis2',
   'Fallecido en Casa': 'fallecido',
   'Remisión': 'remisiones',
 };
@@ -3962,7 +3983,7 @@ async function usarComoBaseViajarAFormulario(notaParam, fallbackFn) {
     : '⚠️ La plantilla cambió desde que se generó esta nota — revisa y completa los campos a mano');
 }
 
-async function cargarFormularioPrincipal(tipo, nombre, containerId, camposSeed, contenidoSeed) {
+async function cargarFormularioPrincipal(tipo, nombre, containerId, camposSeed, contenidoSeed, prefijo = tipo) {
   const cont = document.getElementById(containerId);
   if (!cont) return;
   let p = null;
@@ -4026,13 +4047,43 @@ async function cargarFormularioPrincipal(tipo, nombre, containerId, camposSeed, 
     } catch (e) { console.warn('No se pudo migrar el campo Documento en', nombre, e.message); }
   }
 
-  const formId = `${tipo}_principal_${p.id}`;
+  const formId = `${prefijo}_principal_${p.id}`;
   FORMULARIO_PRINCIPAL_NOMBRES[formId] = p.nombre;
-  cont.innerHTML = tarjetaFormularioHTML(p.nombre, campos, p.contenido, formId, '', p.id);
+  cont.innerHTML = tarjetaFormularioHTML(p.nombre, campos, p.contenido, formId, '', p.id, prefijo === 'analisis2');
   montarWidgetsFormulario(campos, formId);
   // Se guarda para que "Usar como base" (desde Búsqueda de Paciente / Calendario)
   // sepa exactamente con qué formId, plantilla y campos trabajar al repoblarlo.
   ULTIMO_FORMULARIO_PRINCIPAL = { tipo, nombre: p.nombre, formId, contenido: p.contenido, campos };
+}
+
+// Análisis 2 (pruebas): se guarda como plantilla tipo 'formulario' con nombre "Análisis 2"
+// (el tipo 'analisis2' no existe en la base). Si aún no existe, se siembra con una copia
+// de la plantilla viva de Análisis de Salida; si esa trae campos antiguos, con la de fábrica.
+async function cargarAnalisis2() {
+  const cont = document.getElementById('analisis2-formulario-container');
+  if (!cont) return;
+  let campos = SALIDA_CAMPOS_SEED, contenido = SALIDA_CONTENIDO_SEED;
+  try {
+    const lista = await api('GET', '/plantillas?tipo=formulario');
+    if (!lista.find(x => x.nombre === 'Análisis 2')) {
+      const sal = await api('GET', '/plantillas?tipo=salida');
+      const vivo = sal.find(x => x.nombre === 'Análisis de Salida');
+      if (vivo) {
+        let secs;
+        try { secs = typeof vivo.secciones === 'string' ? JSON.parse(vivo.secciones) : vivo.secciones; } catch (e) { secs = null; }
+        const cs = (secs && Array.isArray(secs.campos)) ? secs.campos : [];
+        const antiguo = cs.some(c => ['sexo', 'tiempo', 'paciente', 'documento'].includes(c.id));
+        if (cs.length && !antiguo && vivo.contenido) {
+          campos = JSON.parse(JSON.stringify(cs));
+          contenido = vivo.contenido;
+        }
+      }
+    }
+  } catch (e) {
+    cont.innerHTML = mensajeSinConexionHTML();
+    return;
+  }
+  await cargarFormularioPrincipal('formulario', 'Análisis 2', 'analisis2-formulario-container', campos, contenido, 'analisis2');
 }
 // =============================================
 // PESTAÑAS VISIBLES — Examen Físico / Evoluciones / Triage
@@ -4250,8 +4301,10 @@ function __sugBuscar(linea) {
   return res.map(r => r.t);
 }
 function __sugCampoValido(el) {
-  if (!el || !el.tagName || !el.closest || !el.closest('#salida-formulario-container')) return false;
-  if (!/^salida_principal_/.test(el.id || '')) return false;
+  if (!el || !el.tagName || !el.closest) return false;
+  const okSalida = el.closest('#salida-formulario-container') && /^salida_principal_/.test(el.id || '');
+  const okA2 = el.closest('#analisis2-formulario-container') && /^analisis2_principal_/.test(el.id || '');
+  if (!okSalida && !okA2) return false;
   if (el.tagName === 'INPUT' && el.type && el.type !== 'text') return false;
   if (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') return false;
   const campo = (el.dataset.campo || '').toLowerCase();
@@ -4424,6 +4477,164 @@ document.addEventListener('click', e => {
   const t = box && box.__items && box.__items[+b.dataset.i];
   if (!el || !t) return;
   if (b.dataset.alt) __sugAbrirAlt(el, box, t); else __sugInsertar(el, t);
+});
+
+// =============================================
+// GUÍAS CLÍNICAS SUGERIDAS — solo Análisis 2 (pruebas)
+// Todo ocurre en memoria: se lee lo escrito en el formulario, se muestra una
+// sugerencia con su guía y año, y solo se inserta si el médico toca "Agregar".
+// No se envía, no se conserva y no se registra el texto del paciente.
+// Sin dosis de medicamentos. Apoyos redactados "CONSIDERAR …".
+// =============================================
+const SUG_GUIAS = [
+  { id:'sca-st-dx', campos:['motivo','paraclinicos'], todos:[], alguno:['SUPRA ST','SUPRADESNIVEL','ELEVACION DEL ST'], ninguno:[], destino:'dx', tipo:'dx',
+    texto:'SÍNDROME CORONARIO AGUDO CON ELEVACIÓN DEL ST', guia:{ nombre:'ESC', anio:'2023' }, revisado:true },
+  { id:'sca-st-apoyo', campos:['motivo','paraclinicos'], todos:[], alguno:['SUPRA ST','SUPRADESNIVEL','ELEVACION DEL ST'], ninguno:[], destino:'plan', tipo:'apoyo',
+    texto:'CONSIDERAR ECG DE 12 DERIVACIONES SERIADOS Y TROPONINA DE ALTA SENSIBILIDAD SERIADA', guia:{ nombre:'ESC; 4.ª Definición Universal del IM', anio:'2023; 2018' }, revisado:true },
+  { id:'isquemia-dx', campos:['motivo','paraclinicos'], todos:[], alguno:['INFRA ST','INFRADESNIVEL','DEPRESION DEL ST','T INVERTIDA'], ninguno:[], destino:'dx', tipo:'dx',
+    texto:'ISQUEMIA MIOCÁRDICA / SCA SIN ELEVACIÓN DEL ST', guia:{ nombre:'4.ª Definición Universal del IM', anio:'2018' }, revisado:true },
+  { id:'ekg-inferior', campos:['motivo','paraclinicos'], todos:['INFERIOR'], alguno:['ELEVACION DEL ST','SUPRA ST','SUPRADESNIVEL'], ninguno:[], destino:'plan', tipo:'apoyo',
+    texto:'CONSIDERAR DERIVACIONES DERECHAS V3R-V4R', guia:{ nombre:'ESC', anio:'2023' }, revisado:true },
+  { id:'ekg-posterior', campos:['motivo','paraclinicos'], todos:[], alguno:['DEPRESION ST V1','DEPRESION ST V2','DEPRESION ST V3','DEPRESION DEL ST V1','DEPRESION DEL ST V2','DEPRESION DEL ST V3'], ninguno:[], destino:'plan', tipo:'apoyo',
+    texto:'CONSIDERAR DERIVACIONES POSTERIORES V7-V9', guia:{ nombre:'ESC', anio:'2023' }, revisado:true },
+  { id:'anemia', campos:['motivo','paraclinicos'], todos:[], alguno:['HEMOGLOBINA BAJA','ANEMIA'], ninguno:[], destino:'plan', tipo:'apoyo',
+    texto:'CONSIDERAR FERRITINA Y MARCADORES DE INFLAMACIÓN', guia:{ nombre:'OMS', anio:'2024' }, revisado:true },
+  { id:'neutropenia-dx', campos:['motivo','paraclinicos'], todos:['NEUTROPENIA','FIEBRE'], alguno:[], ninguno:[], destino:'dx', tipo:'dx',
+    texto:'NEUTROPENIA FEBRIL', guia:{ nombre:'IDSA; ASCO/IDSA', anio:'2010; 2018' }, revisado:true },
+  { id:'neutropenia-apoyo', campos:['motivo','paraclinicos'], todos:['NEUTROPENIA','FIEBRE'], alguno:[], ninguno:[], destino:'plan', tipo:'apoyo',
+    texto:'CONSIDERAR HEMOCULTIVOS x2 Y ANTIBIÓTICO EMPÍRICO URGENTE', guia:{ nombre:'IDSA; ASCO/IDSA', anio:'2010; 2018' }, revisado:true },
+  { id:'hiponatremia', campos:['motivo','paraclinicos'], todos:[], alguno:['HIPONATREMIA'], ninguno:[], destino:'plan', tipo:'apoyo',
+    texto:'CONSIDERAR GLUCOSA, OSMOLALIDAD SÉRICA Y URINARIA Y SODIO URINARIO', guia:{ nombre:'ESE/ESICM/ERA-EDTA', anio:'2014' }, revisado:true },
+  { id:'hiperpotasemia', campos:['motivo','paraclinicos'], todos:[], alguno:['HIPERPOTASEMIA','HIPERKALEMIA','POTASIO ALTO'], ninguno:[], destino:'plan', tipo:'apoyo',
+    texto:'CONSIDERAR ECG DE 12 DERIVACIONES Y MONITOREO', guia:{ nombre:'UKKA', anio:'2026' }, revisado:true },
+  { id:'cetoacidosis', campos:['motivo','paraclinicos'], todos:[], alguno:['CETOACIDOSIS'], ninguno:[], destino:'plan', tipo:'apoyo',
+    texto:'CONSIDERAR GASO VENOSO, CETONAS, ELECTROLITOS Y ECG', guia:{ nombre:'Consenso hiperglucémico', anio:'2024' }, revisado:true },
+  { id:'hipoglucemia', campos:['motivo','paraclinicos'], todos:[], alguno:['HIPOGLUCEMIA'], ninguno:[], destino:'dx', tipo:'dx',
+    texto:'HIPOGLUCEMIA', guia:{ nombre:'ADA', anio:'2026' }, revisado:true },
+  // Solo si el texto dice "lesión renal aguda"; "creatinina elevada" por sí sola no sugiere el diagnóstico.
+  { id:'lra', campos:['motivo','paraclinicos'], todos:['LESION RENAL AGUDA'], alguno:[], ninguno:[], destino:'dx', tipo:'dx',
+    texto:'LESIÓN RENAL AGUDA', guia:{ nombre:'KDIGO', anio:'2012' }, revisado:true },
+  // Rótulos de terminología clásica: se muestran marcados "no de guía"; al agregar solo se inserta el rótulo.
+  { id:'clasico-subepi', campos:['motivo','paraclinicos'], todos:[], alguno:['SUPRA ST'], ninguno:[], destino:'dx', tipo:'dx', etiqueta:'Terminología clásica, no de guía:',
+    texto:'LESIÓN SUBEPICÁRDICA', guia:{ nombre:'no de guía', anio:'' }, revisado:true },
+  { id:'clasico-subendo', campos:['motivo','paraclinicos'], todos:[], alguno:['INFRA ST'], ninguno:[], destino:'dx', tipo:'dx', etiqueta:'Terminología clásica, no de guía:',
+    texto:'LESIÓN SUBENDOCÁRDICA', guia:{ nombre:'no de guía', anio:'' }, revisado:true },
+  { id:'clasico-t-inv', campos:['motivo','paraclinicos'], todos:[], alguno:['T INVERTIDA'], ninguno:[], destino:'dx', tipo:'dx', etiqueta:'Terminología clásica, no de guía:',
+    texto:'ISQUEMIA SUBEPICÁRDICA', guia:{ nombre:'no de guía', anio:'' }, revisado:true },
+  { id:'clasico-t-picuda', campos:['motivo','paraclinicos'], todos:[], alguno:['T PICUDA'], ninguno:[], destino:'dx', tipo:'dx', etiqueta:'Terminología clásica, no de guía:',
+    texto:'ISQUEMIA SUBENDOCÁRDICA', guia:{ nombre:'no de guía', anio:'' }, revisado:true },
+];
+const __GUIA_NEGADORES = ['NIEGA', 'NIEGAN', 'SIN', 'NO'];
+let __guiaTimer = null;
+
+function __guiaRaiz(el) { return el && el.closest ? el.closest('#analisis2-formulario-container') : null; }
+// Texto de un campo del formulario ('paraclinicos' junta los cuadros de texto de su widget)
+function __guiaLeerCampo(raiz, campo) {
+  if (campo === 'paraclinicos') {
+    const g = raiz.querySelector('[data-campo-paraclinicos-narrativo]');
+    return g ? Array.from(g.querySelectorAll('input,textarea')).filter(x => x.type === 'text' || x.tagName === 'TEXTAREA').map(x => x.value).join('\n') : '';
+  }
+  const f = raiz.querySelector('[data-campo="' + campo + '"]');
+  return f ? f.value : '';
+}
+// Cada segmento (separado por coma, punto, punto y coma, paréntesis o salto) se normaliza aparte para que una negación no cruce hallazgos.
+function __guiaSegmentos(texto) {
+  return String(texto || '').split(/[,;.\n()]+/).map(__sugNorm).filter(Boolean);
+}
+// 'si' = presente sin negar; 'neg' = solo aparece negado; '' = no aparece. Palabras completas.
+function __guiaHallazgo(segs, term) {
+  let visto = '';
+  for (const seg of segs) {
+    const s = ' ' + seg + ' ';
+    let i = s.indexOf(' ' + term + ' ');
+    while (i >= 0) {
+      const previas = s.slice(0, i).trim().split(' ').filter(Boolean).slice(-3);
+      if (previas.some(w => __GUIA_NEGADORES.includes(w))) visto = visto || 'neg';
+      else return 'si';
+      i = s.indexOf(' ' + term + ' ', i + 1);
+    }
+  }
+  return visto;
+}
+function __guiaYaEscrito(destEl, texto) {
+  const d = ' ' + __sugNorm(destEl ? destEl.value : '') + ' ';
+  return d.includes(' ' + __sugNorm(texto) + ' ');
+}
+// Devuelve las sugerencias vigentes (máx. 2 por campo destino), sin tocar nada.
+function __guiaEvaluar(el) {
+  const raiz = __guiaRaiz(el);
+  if (!raiz) return [];
+  const cuenta = { dx: 0, plan: 0 };
+  const res = [];
+  const cache = {};
+  SUG_GUIAS.forEach(r => {
+    if (!r.revisado || cuenta[r.destino] >= 2) return;
+    const segs = [].concat(...r.campos.map(c => cache[c] || (cache[c] = __guiaSegmentos(__guiaLeerCampo(raiz, c)))));
+    const h = t => __guiaHallazgo(segs, t);
+    if (r.todos.length && !r.todos.every(t => h(t) === 'si')) return;
+    if (r.alguno.length && !r.alguno.some(t => h(t) === 'si')) return;
+    if (r.ninguno.some(t => h(t))) return;
+    const destEl = raiz.querySelector('[data-campo="' + r.destino + '"]');
+    if (!destEl || __guiaYaEscrito(destEl, r.texto)) return;
+    cuenta[r.destino]++;
+    res.push(r);
+  });
+  return res;
+}
+// Pinta una línea bajo cada campo destino (dx / plan) con la sugerencia, su guía y año, y el botón Agregar.
+function __guiaMostrar(el) {
+  const raiz = __guiaRaiz(el);
+  if (!raiz) return;
+  const items = __guiaEvaluar(el);
+  ['dx', 'plan'].forEach(dest => {
+    const destEl = raiz.querySelector('[data-campo="' + dest + '"]');
+    if (!destEl) return;
+    let box = document.getElementById(destEl.id + '_guia');
+    const lista = items.filter(r => r.destino === dest);
+    if (!lista.length) { if (box) { box.innerHTML = ''; box.__items = []; } return; }
+    if (!box) {
+      box = document.createElement('div');
+      box.id = destEl.id + '_guia';
+      box.className = 'guia-linea';
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', 'Guías clínicas sugeridas');
+      destEl.insertAdjacentElement('afterend', box);
+    }
+    box.__items = lista;
+    box.innerHTML = lista.map((r, i) => {
+      const fuente = r.guia.anio ? r.guia.nombre + ' ' + r.guia.anio : r.guia.nombre;
+      const marca = r.etiqueta ? '<span class="guia-nodeguia">' + __escDx(r.etiqueta) + '</span> ' : '';
+      return '<div class="guia-fila' + (r.etiqueta ? ' guia-clasico' : '') + '"><span class="guia-texto">' + marca + __escDx(r.texto) + '</span>'
+        + '<span class="guia-fuente">' + __escDx(fuente) + '</span>'
+        + '<button type="button" class="guia-btn" data-i="' + i + '">Agregar</button></div>';
+    }).join('');
+  });
+}
+function __guiaInsertar(destEl, r) {
+  // En el diagnóstico los elementos se separan con coma; en el plan, cada sugerencia va en su línea.
+  if (r.destino === 'dx' && destEl.value.trim()) destEl.value = destEl.value.replace(/[\s,]+$/, '') + ',';
+  __sugInsertar(destEl, { claves: [], texto: r.texto }, destEl.value.length);
+  __guiaMostrar(destEl);
+}
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (!t || !/^analisis2_principal_/.test(t.id || '')) return;
+  clearTimeout(__guiaTimer);
+  __guiaTimer = setTimeout(() => __guiaMostrar(t), 250);
+}, true);
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const b = t.closest('.guia-btn');
+  if (b) {
+    const box = b.closest('.guia-linea');
+    const destEl = box && document.getElementById(box.id.replace(/_guia$/, ''));
+    const r = box && box.__items && box.__items[+b.dataset.i];
+    if (destEl && r) __guiaInsertar(destEl, r);
+    return;
+  }
+  // Limpiar / cambios por botones: refresca las líneas para que no queden sugerencias viejas
+  if (__guiaRaiz(t)) { clearTimeout(__guiaTimer); __guiaTimer = setTimeout(() => __guiaMostrar(t), 250); }
 });
 
 // ---------- Modal "Textos sugeridos" (usa el modal admin existente) ----------
@@ -6128,7 +6339,7 @@ function showGenerated(outputId, btnsId, text) {
   let secciones = parsearSeccionesGeneradas(text);
   secciones = explodirExamenFisico(secciones);
   // Análisis de Salida: UNA sola tarjeta con todo el texto, para copiar de una vez
-  if (outputId.startsWith('salida_principal_') || outputId === 'sal-output' || outputId === 'ant-output' || /^(salida|evolucion|formulario|remision|procedimiento)_principal_/.test(outputId) || outputId === 'ev-output') {
+  if (outputId.startsWith('salida_principal_') || outputId === 'sal-output' || outputId === 'ant-output' || /^(salida|analisis2|evolucion|formulario|remision|procedimiento)_principal_/.test(outputId) || outputId === 'ev-output') {
     secciones = [{ label: '', contenido: (text || '').trim() }];
   }
   // white-space:normal aquí ANULA el "pre-wrap" heredado de .generated-output
@@ -11808,6 +12019,7 @@ const MODULOS_MASTER = {
   historia:        { icon:'📝', label:'Historia Clínica',    page:'historia' },
   evolucion:       { icon:'🩺', label:'Evolución Médica',    page:'evolucion' },
   salida:          { icon:'🚪', label:'Análisis de Salida',  page:'salida' },
+  analisis2:       { icon:'🧪', label:'Análisis 2 (pruebas)', page:'analisis2' },
   examen:          { icon:'👁️', label:'Examen Físico',       page:'examen' },
   antecedentes:    { icon:'📋', label:'Antecedentes',        page:'antecedentes' },
   evoluciones:     { icon:'📄', label:'Evoluciones',         page:'evoluciones' },
@@ -11836,7 +12048,7 @@ const MODULOS_MASTER = {
 
 // Configuración por defecto de categorías
 const CATEGORIAS_DEFAULT = [
-  { id:'notas',       label:'NOTAS',               color:'var(--primary)', modulos:['triage','historia','evolucion','salida','examen','antecedentes','evoluciones','nota','fallecido','rcp','dengue','arl','itu'] },
+  { id:'notas',       label:'NOTAS',               color:'var(--primary)', modulos:['triage','historia','evolucion','salida','analisis2','examen','antecedentes','evoluciones','nota','fallecido','rcp','dengue','arl','itu'] },
   { id:'diagnosticas',label:'AYUDAS DIAGNÓSTICAS', color:'var(--primary)', modulos:['labs','rx','cie10'] },
   { id:'miscelaneos', label:'MISCELÁNEOS',          color:'var(--primary)', modulos:['remisiones','procedimientos','pedical','infusiones','planes','recomendaciones','mapa'] },
   { id:'extras',      label:'EXTRAS',               color:'var(--primary)', modulos:['buscador','asistente','favoritos','toxicologica','calendario'] },
@@ -11914,7 +12126,7 @@ function getCategoriasEditor() {
 function arlAsegurarEnCategorias(cats) {
   const copia = (cats || []).map(c => ({ ...c, modulos: [...(c.modulos || [])] }));
   if (!copia.length) return copia;
-  [['arl', 'dengue'], ['itu', 'arl']].forEach(([id, despuesDe]) => {
+  [['arl', 'dengue'], ['itu', 'arl'], ['analisis2', 'salida']].forEach(([id, despuesDe]) => {
     if (copia.some(c => c.modulos.includes(id))) return;
     const destino = copia.find(c => c.modulos.includes(despuesDe)) || copia.find(c => c.id === 'notas') || copia[0];
     const i = destino.modulos.indexOf(despuesDe);
@@ -12173,7 +12385,7 @@ document.addEventListener('visibilitychange', () => document.documentElement.cla
 
 const MC_DESC = {
   triage:'Clasificación inicial del paciente', historia:'Nota de ingreso completa', evolucion:'Seguimiento y plan por turno',
-  salida:'Epicrisis, diagnóstico y recomendaciones', examen:'Hallazgos por sistemas', antecedentes:'Personales, familiares y alergias',
+  salida:'Epicrisis, diagnóstico y recomendaciones', analisis2:'Salida con guías clínicas sugeridas (pruebas)', examen:'Hallazgos por sistemas', antecedentes:'Personales, familiares y alergias',
   evoluciones:'Notas de evolución previas', nota:'Apunte breve del turno', fallecido:'Certificación y nota de defunción',
   rcp:'Registro de reanimación', dengue:'Clasificación, líquidos y plan según fase', arl:'Registro de accidente biológico', itu:'Guía de clasificación y orientación de manejo',
   infusiones:'Cálculo de dosis y velocidades', labs:'Interpretación de paraclínicos', rx:'Lectura de imágenes diagnósticas',
@@ -12679,7 +12891,7 @@ const HOME_CONFIG_DEFAULT = {
   color_primary: '#1a56db',
   mostrar_stats: true,
   grupos: [
-    { id: 'notas', label: 'NOTAS', visible: true, modulos: ['triage','historia','evolucion','salida','examen','antecedentes','evoluciones','nota','fallecido','rcp','dengue','arl','itu'] },
+    { id: 'notas', label: 'NOTAS', visible: true, modulos: ['triage','historia','evolucion','salida','analisis2','examen','antecedentes','evoluciones','nota','fallecido','rcp','dengue','arl','itu'] },
     { id: 'diagnosticas', label: 'AYUDAS DIAGNÓSTICAS', visible: true, modulos: ['labs','rx','cie10'] },
     { id: 'miscelaneos', label: 'MISCELÁNEOS', visible: true, modulos: ['remisiones','procedimientos','pedical','infusiones','planes','recomendaciones','mapa'] },
     { id: 'extras', label: 'EXTRAS', visible: true, modulos: ['buscador','asistente','favoritos','toxicologica','calendario'] },
@@ -13357,7 +13569,7 @@ function sanitizarPlantillaSinPaciente(texto) {
   return t.replace(/^\s+/, '').replace(/\n{3,}/g, '\n\n');
 }
 
-function tarjetaFormularioHTML(nombre, campos, salidaTemplate, formId, iconPrefix, plantillaId) {
+function tarjetaFormularioHTML(nombre, campos, salidaTemplate, formId, iconPrefix, plantillaId, sinFavorito) {
   campos = sanitizarCamposSinPaciente(campos);
   salidaTemplate = sanitizarPlantillaSinPaciente(salidaTemplate);
   const fieldsHtml = construirCamposHTML(campos || [], formId);
@@ -13389,7 +13601,7 @@ function tarjetaFormularioHTML(nombre, campos, salidaTemplate, formId, iconPrefi
       <div class="generated-output" id="${formId}_output" style="display:none"></div>
       <div id="${formId}_btns" class="btn-group" style="display:none">
         <button class="btn btn-primary" onclick="copyGenerated('${formId}_output')">📋 Copiar</button>
-        <button class="btn btn-outline btn-sm" onclick="addFavFromOutput('${nombre}','${formId}_output')">⭐ Favorito</button>
+        ${sinFavorito ? '' : `<button class="btn btn-outline btn-sm" onclick="addFavFromOutput('${nombre}','${formId}_output')">⭐ Favorito</button>`}
       </div>
       ${tieneAsistenteIA ? `<div id="${formId}_ia_output" style="display:none"></div>` : ''}
     </div>`;
