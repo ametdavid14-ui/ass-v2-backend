@@ -19,6 +19,7 @@ const setupRoutes    = require('./routes/setup');  // ← Wizard instalación
 const cuentaRoutes   = require('./routes/cuenta');  // ← Recuperación de contraseña
 const iaRoutes       = require('./routes/ia');       // ← Asistente clínico (Claude)
 const cie10Routes    = require('./routes/cie10');    // ← Buscador CIE-10 completo
+const pushRoutes     = require('./routes/push');     // ← Avisos push del turno
 const { db }         = require('./db');
 
 const app  = express();
@@ -87,6 +88,9 @@ app.use('/api/config-personal', configPersonalRoutes);
 app.use('/api/cuenta',     loginLimiter, cuentaRoutes);
 app.use('/api/ia',         iaRoutes);
 app.use('/api/cie10',      cie10Routes);
+// Disparador diario (pg_cron): límite propio contra intentos de adivinar la clave
+app.use('/api/push/recordar', rateLimit({ windowMs: 15 * 60 * 1000, max: 20, message: { error: 'Demasiadas solicitudes' } }));
+app.use('/api/push',       pushRoutes);
 
 // Health check — usado por keep-alive y Render
 app.get('/api/health', (req, res) => {

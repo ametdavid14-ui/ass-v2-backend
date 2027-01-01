@@ -8,6 +8,11 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#02070b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ASS">
 <style>
   :root {
     --primary: #1a56db;
@@ -10062,7 +10067,7 @@ function turnosOcultar(si) {
 }
 function turnosToque() {
   if (TURNOS_PERSONAL.oculto) { turnosOcultar(false); return; }
-  if (document.getElementById('turnos-panel')) turnosCerrarPanel(); else turnosAbrirPanel();
+  if (document.getElementById('turnos-panel')) turnosCerrarPanel(); else { turnosAbrirPanel(); avisosRefrescar(); }
 }
 function turnosRender() {
   let el = document.getElementById('turnos-burbuja');
@@ -10101,12 +10106,88 @@ function turnosAbrirPanel() {
     || '<div class="tn-fila"><span>Sin turnos próximos</span></div>';
   const p = document.createElement('div');
   p.id = 'turnos-panel';
-  p.innerHTML = `<h4>Próximos turnos</h4>${filas}<div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn btn-primary btn-sm" onclick="turnosEditor()">Editar turnos</button><button type="button" class="btn btn-outline btn-sm" onclick="turnosCerrarPanel()">Cerrar</button></div>`;
+  p.innerHTML = `<h4>Próximos turnos</h4>${filas}${avisosHTML()}<div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn btn-primary btn-sm" onclick="turnosEditor()">Editar turnos</button><button type="button" class="btn btn-outline btn-sm" onclick="turnosCerrarPanel()">Cerrar</button></div>`;
   document.body.appendChild(p);
   const r = b.getBoundingClientRect(), W = document.documentElement.clientWidth, H = window.innerHeight;
   const pw = p.offsetWidth, ph = p.offsetHeight;
   p.style.left = Math.max(8, Math.min(r.right - pw, W - pw - 8)) + 'px';
   p.style.top = Math.max(8, (r.top - ph - 8 >= 8) ? r.top - ph - 8 : Math.min(r.bottom + 8, H - ph - 8)) + 'px';
+}
+// ---------- Avisos de turno (push): el día anterior, con la app cerrada ----------
+let AVISOS = { est: 'cargando', msg: '' };
+function avisosEsIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function avisosEnInicio() { return navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches); }
+function avisosSoporta() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
+function avisosClave(b64) {
+  const pad = '='.repeat((4 - b64.length % 4) % 4);
+  const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+async function avisosSub() {
+  const reg = await navigator.serviceWorker.getRegistration();
+  return reg ? await reg.pushManager.getSubscription() : null;
+}
+function avisosPintar() { if (document.getElementById('turnos-panel')) turnosAbrirPanel(); }
+async function avisosRefrescar() {
+  try {
+    if (avisosEsIOS() && !avisosEnInicio()) AVISOS.est = 'ios';
+    else if (!avisosSoporta()) AVISOS.est = 'nosop';
+    else if (Notification.permission === 'denied') AVISOS.est = 'denegado';
+    else if (Notification.permission === 'granted') AVISOS.est = (await avisosSub()) ? 'on' : 'off';
+    else AVISOS.est = 'off';
+  } catch (_) { AVISOS.est = 'off'; }
+  avisosPintar();
+}
+function avisosHTML() {
+  const e = AVISOS.est;
+  const txt = {
+    cargando: 'Comprobando…',
+    ios: 'En iPhone: Compartir → Añadir a pantalla de inicio, abre la app desde ahí y activa los avisos',
+    nosop: 'Este navegador no permite avisos.',
+    denegado: 'Bloqueados: permite las notificaciones de este sitio en los ajustes del navegador.',
+    off: 'Sin avisos. Recibirás el horario del día siguiente a las 8:00 a. m.',
+    on: 'Activos: recibirás el horario del día siguiente a las 8:00 a. m.'
+  }[e] || '';
+  let bt = '';
+  if (e === 'off') bt = '<button type="button" class="btn btn-primary btn-sm" onclick="avisosActivar()">Activar avisos</button>';
+  if (e === 'on') bt = '<button type="button" class="btn btn-outline btn-sm" onclick="avisosProbar()">Enviar prueba</button><button type="button" class="btn btn-outline btn-sm" onclick="avisosDesactivar()">Desactivar</button>';
+  return `<div id="tn-avisos" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border)"><h4>🔔 Avisos de turno</h4><div style="color:var(--text2);line-height:1.4">${__escDx(txt)}</div>${bt ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${bt}</div>` : ''}${AVISOS.msg ? `<div role="status" style="margin-top:6px;color:var(--text2)">${__escDx(AVISOS.msg)}</div>` : ''}</div>`;
+}
+async function avisosActivar() {
+  try {
+    AVISOS.msg = 'Activando…'; avisosPintar();
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { AVISOS.est = perm === 'denied' ? 'denegado' : 'off'; AVISOS.msg = ''; avisosPintar(); return; }
+    const reg = await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    const c = await api('GET', '/push/clave');
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: avisosClave(c.publica) });
+    await api('POST', '/push/suscribir', { ...sub.toJSON(), ua: navigator.userAgent.slice(0, 200) });
+    AVISOS.est = 'on'; AVISOS.msg = '';
+    showToast('✅ Avisos activados');
+  } catch (e) {
+    AVISOS.msg = 'No se pudo activar: ' + (e && e.message ? e.message : 'error');
+  }
+  avisosPintar();
+}
+async function avisosProbar() {
+  try { AVISOS.msg = 'Enviando prueba…'; avisosPintar(); await api('POST', '/push/probar'); AVISOS.msg = 'Prueba enviada.'; }
+  catch (e) { AVISOS.msg = 'No se pudo enviar la prueba: ' + (e && e.message ? e.message : 'error'); }
+  avisosPintar();
+}
+async function avisosDesactivar() {
+  try {
+    const sub = await avisosSub();
+    if (sub) { const ep = sub.endpoint; await sub.unsubscribe(); await api('DELETE', '/push/suscribir', { endpoint: ep }); }
+    AVISOS.est = 'off'; AVISOS.msg = '';
+    showToast('Avisos desactivados');
+  } catch (e) {
+    AVISOS.msg = 'No se pudo desactivar: ' + (e && e.message ? e.message : 'error');
+  }
+  avisosPintar();
 }
 function turnosEditor() {
   turnosCerrarPanel();
